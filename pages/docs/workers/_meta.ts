@@ -1,9 +1,10 @@
 export default {
   index: 'Get Started',
   worker_arch: 'Worker Architecture',
+  python: 'Python',
   contributing: {
     // "title": "Contributing",
     type: 'separator',
   },
-  journeys: 'Journey Management'
+  agent_framework: 'Journey Management'
 }
