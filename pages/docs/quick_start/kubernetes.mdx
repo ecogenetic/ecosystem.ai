@@ -4,7 +4,7 @@ ecosystem.Ai can be installed on Kubernetes. This can be tested locally using Mi
 
 ## Environment Variables
 
-A number of environment variables can be used when starting up the ecosystem.Ai Deployments. These can be set in a ConfigMap. In addition, you should create a secret containing your license key.
+A number of [environment variables](/docs/runtime/environment_variables) can be used when starting up the ecosystem.Ai Deployments. These can be set in a ConfigMap. In addition, you should create a secret containing your license key.
 
 <Callout type="note" title="Environment Variable Config Map" emoji='✏️' collapsible>
 ```yaml
@@ -39,7 +39,7 @@ data:
 
 ## Persistent Volume Claims
 
-Ideally you should create a ReadWriteMany PVC to mount to the various ecosystem.Ai Deployments as it makes management easier. This is illustrated here. If you're Kubernetes instance does not support ReadWriteMany PVCs  then you will need to create multiple PVCs.
+Ideally you should create a ReadWriteMany PVC to mount to the various ecosystem.Ai Deployments as it makes management easier. This is illustrated here. If your Kubernetes instance does not support ReadWriteMany PVCs then you will need to create multiple PVCs.
 
 <Callout type="note" title="Persistent Volume Claim" emoji='✏️' collapsible>
 ```yaml
