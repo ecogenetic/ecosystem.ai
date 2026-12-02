@@ -1,0 +1,49 @@
+Current platform train as of **2026-12-01**: Workbench **`2.0.3`** (build **`3536`**, released **2026-11-25**) pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. Earlier 2.0.3 notes: [Workbench 2.0.3](/changelog/workbench-2.0.3).
+
+Builds in this window: **`3374`** (**19 Nov 2026**, Dynamic Engagement settings) and **`3536`** (**25 Nov 2026**). The project and network-selector changes from **30 Nov – 1 Dec** are in the **1 Dec** Workbench image, which still reports build `3536` in `platform/versions.json`.
+
+## Docker Hub (times SAST)
+
+- **`ecosystem-workbench2`** `latest` / `amd64` — **1 Dec 2026, 22:29**
+- **`ecosystem-server`** `latest` / `arm64` — **27 Nov 2026, 16:22**
+- **`ecosystem-runtime-solo`** `097-latest` / `097-arm64` — **30 Nov 2026, 11:37** (same 0.9.7 train)
+- **`ecosystem-modeling`** `latest` / `amd64` — **24 Nov 2026** (new image, EcosystemCode & Modeling UI)
+- **`ecosystem-app-builds`** `latest` / `amd64` — **25 Nov 2026** (new image, App Builds supervisor)
+
+Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docker) and the [Visual Tour](/docs/marketplace/visual-tour).
+
+## 13–17 Nov 2026
+
+- **Google Gemini and Vertex AI.** First-class providers in **Administration → Generative Model** (`gemini`, `vertex_ai`); Gemini 3.x and 2.5 presets in generated agent settings; `/v1/embeddings` forwards to the Gemini / Vertex AI `/embeddings` endpoint when `OLLAMA_BASE_URL` is unset, with **`gemini-embedding-001`** as the default model ([Language Chat Models](/docs/workers/generative#google-gemini-and-vertex-ai)).
+- **Network Selector designer.** Choose the network database, the lookup datasource (MongoDB, Runtime, API, Cassandra, Presto, Trino) and URL, and per-connection **Additional fields**. New routing rows store only the fields you set, so caller values pass through ([Network Selector](/docs/user_guides/network#designer-options-workbench-builds-from-13-nov-2026)).
+- **Repository Push defaults.** Pre-score and post-score classes on a deployment that Inspect had not mapped get a repository path and are written on Push ([Projects](/docs/user_guides/recommender/projects#repository-link-and-setup_projectpy)).
+
+## 18–20 Nov 2026 (build 3374)
+
+- **Dynamic Engagement settings per algorithm.** The Engagement tab shows **Learning Rewards and Priors** only for Ecosystem Rewards (`binaryThompson`), **Cache Duration** only for Bayesian Probabilistic, Q-learning, Network Analysis, and Human Behavioral, and the shared history settings for every algorithm. Switching algorithm removes settings the new one doesn't read and fills in its defaults ([Dynamic Parameters](/docs/configuration/dynamic/parameters#engagement-settings-per-algorithm)).
+- **Reset Options Store.** A **Reset** button deletes all documents in the Options Store collection and keeps its name (`POST /interactions/dynamic/clear-options`) ([Options Store](/docs/configuration/dynamic/options#reset-clear-the-options-store)).
+- **Public API credentials.** The **Internal key** column shows **Missing**, **Expired**, or **No secret** when a linked internal key can't be used. A 401 `Invalid or mismatched token` on public catalog calls means `JWT_ACCESS_TOKEN_SECRET_KEY` differs between ecosystem-server and Workbench ([API Keys](/docs/configuration/workbench_apis/keys#troubleshooting-401-invalid-or-mismatched-token)).
+
+## 24–27 Nov 2026 (build 3536)
+
+- **License key wording.** Marketplace installers and these docs now say: obtain your license key (`MASTER_KEY`) from [https://ecosystem.ai](https://ecosystem.ai) ([Marketplace Terms](/docs/marketplace/terms)).
+- **Data Agents SSO.** Sign-in with Microsoft (Active Directory) returns to the Data Agents `/oauth-callback` page ([Data Agents](/docs/modules/data_agents)).
+
+## 30 Nov – 1 Dec 2026
+
+- **setup_project.py sets up network selectors.** When a project has an active `PostScoreNetwork` deployment and an enabled Network Selector config, the generated script also creates the network configuration and nodes. If a config is left out, the file is still written and the Repositories panel shows a warning ([Projects](/docs/user_guides/recommender/projects#repository-link-and-setup_projectpy)).
+- **One class file, several deployments.** The same repository file can be the pre-score, post-score, or reward class on more than one deployment. Push writes it once.
+- **Network deployment naming.** New selector deployments use a `-network` suffix (`{project}-network`). Existing `_network` deployments are kept.
+- **Network versioning fix.** The deployment version on a Network Selector config is no longer overwritten by a repository update.
+
+### What to pin
+```json
+{ "runtime": "0.9.7.0", "workbench": "2.0.3", "server": "0.7.9.0" }
+```
+
+Feedback endpoint is **`POST /response`**, not `/responses`.
+
+## Contributors
+- [@jayvanzyl](https://github.com/jayvanzyl)
+- [@eric](https://github.com/ericnewby)
+- [@ecosystem](https://github.com/ecogenetic)

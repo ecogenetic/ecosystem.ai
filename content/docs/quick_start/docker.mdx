@@ -24,6 +24,8 @@ The YAML file is a Docker Compose configuration file which defines multiple Dock
 
 - [`ecosystem-grafana`](https://hub.docker.com/r/ecosystemai/ecosystem-grafana): This service runs the `ecosystemai/ecosystem-grafana:arm64` Docker image. Grafana is a tool for visualizing data, and this service exposes port 3000.
 
+- **Optional Platform 2.0 images (not in this compose file):** [`ecosystemai/ecosystem-modeling`](https://hub.docker.com/r/ecosystemai/ecosystem-modeling) (EcosystemCode & Modeling UI, port `5174`) and [`ecosystemai/ecosystem-app-builds`](https://hub.docker.com/r/ecosystemai/ecosystem-app-builds) (App Builds supervisor, port `9099`) are published on Docker Hub with tags `latest` (arm64) and `amd64`, last refreshed 24 and 25 Nov 2026. The marketplace stacks run them as `code.<baseDomain>` and `builds.<baseDomain>`. See the [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour).
+
 All services use the environment variable `ECOSYSTEM_API_KEY`, which has to be provided when you start the Docker Compose stack. Other environment variables are contextual to each service.
 
 The `networks` field defines a network used by the services. In this case, the `ecosystem` network is marked as `external`, which indicates that the network has been created outside of this Docker Compose file and needs to already exist before the command docker-compose up is run. If other ecosystem.Ai services are running on the same network, they will be able to communicate with these services.

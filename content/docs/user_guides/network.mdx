@@ -183,3 +183,14 @@ Named shared configs live in Workbench under **Project → Projects → Network 
 - Live tests require explicit confirmation against already-deployed campaigns and disclose that `/invocations` writes normal contact logs.
 - Rename is **Clone as new name**. Delete is blocked while any project is assigned.
 - Project Generate remains an entry point; after create, **Manage Network Selector** opens the named config editor.
+
+### Designer options (Workbench builds from 13 Nov 2026)
+
+- **Network database.** Each config picks the Mongo database for its `network` / `network_config` collections. The default is still `master`. Saving with another database points the collections and the selector deployment at it and seeds the new database. Collections already in the old database are left where they are.
+- **Lookup from Data Source.** Next to the lookup key, database, and collection, the selector step sets the lookup datasource: MongoDB (default), Runtime, API, Cassandra, Presto, or Trino. Runtime and API lookups also take a URL (for example `http://ecosystem-runtime:8091`). The switch key is never copied into the lookup key.
+- **Additional fields per connection.** Each target row has an **Additional fields** panel for `subcampaign`, `channel`, `userid`, `customer`, `params`, and number of offers. Targets no longer default `channel` to `app`.
+- **Pass-through routing rows.** A new `network` document is written with only `campaign`, `url`, and `value`. The other fields are stored only when you fill them in for that connection, so the caller's values pass through to the node runtime (see [Lookup Passthrough](#lookup-passthrough-default-and-no-logging-router)). Leave number of offers empty to pass the Runtime Console **# Offers** through to the child.
+- **Deployment naming.** From 1 Dec 2026, new selector deployments are named `{project}-network` (hyphen, for example `Online_Recommender-network`). Existing `_network` deployments keep working and are not renamed. Config names (`{project_id}_network`) and collection names keep the underscore.
+- **Version kept on repository update.** The deployment version you set on a config (for example `001`) is no longer overwritten when the project is updated from a linked repository.
+
+When the project is linked to a Git repository, `setup_project.py` can recreate the selector's network collections on the target server. See [Projects — Repository link](/docs/user_guides/recommender/projects#repository-link-and-setup_projectpy).

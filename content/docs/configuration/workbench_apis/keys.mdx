@@ -22,7 +22,7 @@ Use this tab for notebooks, partner apps, Campaign Management, and MCP clients t
 
 | Sub-tab | What it shows |
 | --- | --- |
-| **Credentials** | Issued keys: name, owner, status (`active` / `revoked` / `expired`), last used, copy/rotate/revoke |
+| **Credentials** | Issued keys: name, owner, status (`active` / `revoked` / `expired`), internal key, last used, copy/rotate/revoke |
 | **Public APIs** | Live catalog from `GET /api/v1/admin/public-api-credentials/catalog`. **Accessible** / **Locked** badges follow the scopes on the selected credential |
 
 ### Create Public Credential
@@ -70,6 +70,24 @@ Content-Type: application/json
 ```
 
 Interactive check: open `http://localhost:8004/` and paste the public key.
+
+### Internal key status
+
+The **Internal key** column on **Credentials** shows the state of the internal API key linked to each public credential (only the key name is shown, never the secret):
+
+| Shown | Meaning |
+| --- | --- |
+| *key name* (or **Linked**) | Linked and usable |
+| **Missing** | The linked internal key no longer exists. Link another key |
+| **Expired** · *name* | The linked internal key has expired. Link a current key or extend it |
+| **No secret** · *name* | The linked key record has no secret stored. Recreate or relink it |
+| **None** | No internal key linked. Public-key-only calls need a linked key, or send a Workbench JWT |
+
+A public key whose linked internal key shows red can authenticate at the gateway but fail on private backend calls.
+
+### Troubleshooting: 401 `Invalid or mismatched token`
+
+If `GET /public/v1/catalogs` (or another public catalog call) returns **401 `Invalid or mismatched token`** with a valid public key, ecosystem-server and Workbench are signing and verifying JWTs with different secrets. Set the **`JWT_ACCESS_TOKEN_SECRET_KEY`** environment variable to the **same value** on ecosystem-server and on the Workbench backend, then restart both. From 15–18 Nov 2026 builds, ecosystem-server prefers this environment variable over the secret in its properties file. Check that the credential's **Internal key** column shows a linked key, not **Missing** or **Expired**.
 
 ### Resource bindings
 
