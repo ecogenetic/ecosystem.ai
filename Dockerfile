@@ -5,6 +5,9 @@ FROM node:25-slim AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+# npm ci runs prepare, which applies the Nextra patch. Copy that script first;
+# the rest of the source is not in the image yet, and .git is not in the build context.
+COPY scripts/patch-nextra-layout-schema.mjs scripts/patch-nextra-layout-schema.mjs
 
 RUN npm ci
 

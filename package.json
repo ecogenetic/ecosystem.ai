@@ -12,7 +12,7 @@
     "lint": "eslint --cache --ignore-path .gitignore --max-warnings 0 .",
     "lint:prettier": "prettier --cache --check --ignore-path .gitignore --ignore-path .prettierignore .",
     "prettier": "pnpm lint:prettier --write",
-    "prepare": "husky && node scripts/patch-nextra-layout-schema.mjs"
+    "prepare": "husky; if [ -f scripts/patch-nextra-layout-schema.mjs ]; then node scripts/patch-nextra-layout-schema.mjs; fi"
   },
   "homepage": "https://ecosystem.ai",
   "dependencies": {
