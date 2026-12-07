@@ -15,7 +15,7 @@ Purchases and deployments of **ecosystem.Ai Platform 2.0** on **Microsoft Azure 
 
 ## What You Agree to at Install Time
 
-- **License Key (`MASTER_KEY`)**: You supply an ecosystem.Ai license key at deployment time. Evaluation keys are intended for the `T0` evaluation preset; production keys are issued by ecosystem.Ai (`sales@ecosystem.ai`) or your certified partner.
+- **License Key (`MASTER_KEY`)**: You supply an ecosystem.Ai license key at deployment time. Obtain `MASTER_KEY` from [ecosystem.ai](https://ecosystem.ai). Evaluation keys are intended for the `T0` evaluation preset.
 - **In-Perimeter Data Sovereignty**: All 10 containers deploy into **your** Azure subscription, AWS account, or Google Cloud project. Customer features, embedded MongoDB 9.0 databases (`ecosystem-server:54445`), H2O models, and interaction logs remain inside your cloud perimeter.
 - **Cloud LLM Configuration**: Outbound generative AI calls use the provider, endpoint URL, model, and credential you configure at install time or in Workbench 2 Administration.
 - **Clean Resource Deletion**: Deleting the Azure Resource Group / Managed Application, AWS CloudFormation stack / Helm release, or Google Cloud GKE application + PVC removes the Kubernetes workloads, load balancers, and managed storage created for that deployment.
