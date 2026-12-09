@@ -113,6 +113,8 @@ Networks job tools are documented with the [Networks API](/docs/modules/networks
 
 **Administration → MCP Tools** publishes operator-defined tools backed by an entity collection, a saved Custom Pipeline, or a saved Python enrichment script. Definitions are stored in `mcp_tools` (`:McpTool` in the platform ontology). **MCP Prompts** exposes saved prompt templates alongside built-in tools.
 
+Each row on the **MCP Tools** list has a **Test** button (administrators only). It opens a short chat in which the Workbench default LLM can answer directly or call that one tool, then summarises the result. The tool call is shown in the chat with **Detail** and **JSON** views of the result. A tool can be tested before it is enabled. The test still asks for `confirm=true` before it writes data or runs a pipeline or script, and the model only sets it when you ask it to write or run.
+
 ### Audit
 
 Every HTTP `/mcp` call appends an immutable row to `mcp_access_log` (timestamp, category, tool or method, actor, outcome, redacted detail). This log is operator-only and is not exposed through the public API gateway.

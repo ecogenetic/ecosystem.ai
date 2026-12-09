@@ -33,6 +33,10 @@ Rows come from the Workbench agent catalog registry. Coverage is `wired`, `parti
 
 Open a row for capabilities, MCP tool names, skills, and a Workbench deep link (`workbench_href`).
 
+### Test an agent
+
+Administrators can try an agent's tools from the catalog: use **Test** on the catalog card or on the agent's detail page (next to **Launch Agent Chat**). The test chat uses the Workbench default LLM and only the tools published on that agent. Each turn either answers directly or calls one of those tools, and the tool result is shown with **Detail** and **JSON** views. Tools that write or run still need `confirm=true`, which the model sets only when you ask it to write or run. Use **Launch Agent Chat** for the full Ecosystem Agent.
+
 ## Ecosystem Agent (`/assistant`)
 
 The operator chat is **Claude Agent** branding (not “Claude Code Agent”). Model traffic always goes through Workbench `POST /v1/messages` → the **default** LLM (`LLMService.get_config("default")`). There is no Anthropic API key in the image.
@@ -52,6 +56,8 @@ Policy:
 - Confirm before mutating (`call_endpoint`, `entity`, `update_current_form`)
 - When `[Current form]` is present, `explain_entity` explains it; `update_current_form` patches the open editor; the operator **Saves**
 - Customer conversations stay in EcoGentic
+
+Pages that share the open form with the agent include the entity editors plus **LoRA Recommender**, **Enrichment Modules** (an open saved pipeline or Python script), **Interaction Personality**, **Sentimental Equilibrium**, and the **Network Selector** config editor. On those pages you can ask the agent to review or explain what is open, or to change it: `update_current_form` patches the open editor and you still **Save**. Train, export, and run stay on the page's own buttons.
 
 Private routes:
 

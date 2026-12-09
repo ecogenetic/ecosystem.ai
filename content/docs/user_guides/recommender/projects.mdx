@@ -37,6 +37,14 @@ In <u>Projects</u>, you can either edit one of the existing projects or add a ne
 To view or edit a project, click on the project name. A section will open below the project list with all the project details.
 To create a new project, click **+ Add Project**.
 
+### Generate a project from a prompt
+
+**Generate** on the Projects list opens **Generate Project**. Describe the goal in plain language, click **Generate plan**, and review the proposed deployments, dynamic engagements, data links, and optional synthetic data before anything is created. If a project is already selected, the new deployments are added to it.
+
+- **Name the database.** A phrase such as `Use the database: teaching` puts the deployments, dynamic engagements, and the proposed synthetic data collections in that database. Data requests that name another database on purpose stay where they are.
+- **Name the lookup key.** A phrase such as `using an msisdn as the key` sets the customer lookup key on the generated deployments. Without one, the key stays `customer`.
+- **Saved prompts follow your account.** Prompts saved in **Generate Project**, and in the other generate dialogs that keep saved prompts, are stored against your Workbench user, so they show up in any browser you sign in from. Each dialog keeps its own list of up to 12 prompts.
+
 ![Projects](/images/recommender/1_Projects/1_projects.png)
 
 A section will open below the project list where you can input the details of your new project.
