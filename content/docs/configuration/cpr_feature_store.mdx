@@ -24,6 +24,8 @@ The job writes:
 
 Default target collection: **`logging.ecosystemruntime_flatten`**.
 
+When the job completes, the panel links to each output collection (**Detail flatten**, **By customer**, **By product**, **Response index**) in Data Management. The links use the logging database the job wrote to, so a deployment that logs to a database other than `logging` opens the right collections.
+
 That flatten store feeds [Two-Tower](/docs/modules/two_tower) and [LoRA Recommender](/docs/modules/lora) training in Workbench.
 
 <Callout type="info" title="Workbench only">
