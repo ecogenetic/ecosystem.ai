@@ -48,6 +48,8 @@ logging.collection=ecosystemruntime
 logging.collection.response=ecosystemruntime_response
 ```
 
+The MongoDB connection fields (**MongoDB Connection String**, **MongoDB Server:Port**, **MongoDB User**, and **MongoDB Password**) can be left blank. Saving the project keeps them blank; only empty logging database and collection fields are filled with the defaults above. With no connection user and string, the generated `properties` file has no MongoDB connection block, so the runtime keeps the MongoDB connection it already has from its [environment variables](/docs/runtime/environment_variables) (`MONGO_CONNECT`). **Generate** and **Add Deployment** still fill in the standard connection defaults for a new deployment.
+
 ## Target Scoring Engine
 The endpoints to push the deployment to for the different environments. The endpoint that will be used is defined by the Environment Status setting in the Case configuration section.
 
