@@ -91,6 +91,21 @@ Select this Dynamic Algorithm when you want a behavioral type below. **You must 
 
 All behavioral types require **Lookup Parameters**. Generative also needs `randomisation.prompt` and `randomisation.prompt_parameters`.
 
+### Engagement settings per algorithm
+
+From Workbench builds of 18–20 Nov 2026, the Engagement tab only shows the settings the selected algorithm actually reads. Each value is stored under `randomisation` on the Dynamic Engagement document.
+
+| Panel | Shown for | Settings |
+| --- | --- | --- |
+| **Algorithm Parameters** | Algorithms that have tuning settings | The selected algorithm's own settings, for example `epsilon` (Ecosystem Rewards, Epsilon Greedy), `alpha` / `missing_offers` (Bayesian Probabilistic), Q-Learning rates, PageRank settings (Network Analysis), and the behavioral type's parameters |
+| **Learning Rewards and Priors** | Ecosystem Rewards (`binaryThompson`) only | Success Reward, Fail Reward, Prior Success Reward (`alpha_zero`), Prior Fail Reward (`beta_zero`) |
+| **Rolling and Spatial Settings** | Every algorithm | Calendar, Processing Window, Historical Count, Decay Parameter (gamma), Max Interactions per Customer, and **Test options across segment** with its cross-segment epsilon |
+| **Cache Duration** (in Rolling and Spatial Settings) | Bayesian Probabilistic, Q-learning, Network Analysis, Human Behavioral | Aggregation cache override in milliseconds (`0` ignores it) |
+
+**Switching algorithms.** Changing **Dynamic Algorithm** or the behavioral type rewrites `randomisation`: settings the new selection doesn't read are removed, its defaults are filled in, and your shared history settings are kept. Saving doesn't add the removed settings back.
+
+The Options Store still records the Beta reward fields for every algorithm. Only Ecosystem Rewards uses them to rank offers.
+
 ## Variables
 There are a number of options when configuring variables. An offer/message/nudge/option/etc is needed from the feature store as configured in ```Settings```. If customer level tracking and model convergence is required then use ```params.value``` as it contains the customer number in the contact logs.
 

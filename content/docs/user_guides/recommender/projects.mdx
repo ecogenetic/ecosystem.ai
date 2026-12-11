@@ -61,3 +61,14 @@ Adding Files, Feature Stores, Predictors, Deployments and Analysis files here. Y
 <Callout style="banner" title="">
 As you progress with your recommender configurations, you will link items to the project as they are created. Such as the models, frames, simulations and other elements.
 </Callout>
+
+## Repository link and setup_project.py
+
+A project can be linked to a GitHub or GitLab repository under **Project Identity → Repositories**. Bind the repository (master, repository name, optional branch and project token), **Test** the connection, then use **Link existing repository** → **Inspect** to map files in the repository onto the project's deployments. **Save link and load into project** stores the mapped classes, properties files, and documents on the project. **Push** writes them back to the same paths. **Pull**, **Sync**, and **Resolve** bring remote changes in and let you pick Workbench or Remote for each conflicting path.
+
+Recent behaviour (Workbench builds from mid-November to 1 December 2026):
+
+- **Push writes classes Inspect did not map.** If a deployment has a pre-score or post-score class filled in but Inspect has not mapped a repository file for it, Push now gives it a path and writes it. An existing file with the same name is reused when it isn't mapped to another deployment. Otherwise the path follows the link layout: `src/main/java/com/ecosystem/plugin/customer/` for a Runtime layout, or `plugins/<deployment>/pre|post/` for a Workbench layout. Reward classes are still mapped by the operator.
+- **One class file, several deployments.** The same repository file can be the pre-score, post-score, or reward class on more than one deployment, for example a post-score class shared by several deployments. Inspect suggests the shared path when deployments name the same class file. One file still can't fill two roles on the same deployment, and reuse classes and properties files stay on one deployment. Push writes the shared file once and refuses the push if the deployments hold different text for it.
+- **setup_project.py.** **Create setup_project.py** (or **Update setup_project.py**) in the **Lifecycle** section writes a Python script into the repository. Running it, for example from your CI job against the target server, writes the properties files for every deployment that isn't archived. The script saved on the project always matches the file that was last written.
+- **Network selectors in setup_project.py.** If the project has an active `PostScoreNetwork` deployment and an enabled [Network Selector](/docs/user_guides/network) config, the script also creates the network configuration and its nodes (including nested configs referenced by a target) before it writes properties. If a Network Selector config can't be included, the file is still written and the Repositories panel shows a warning listing each config that was left out.
