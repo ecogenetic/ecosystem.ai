@@ -1,0 +1,37 @@
+Current platform train as of **2026-12-08**: Workbench **`2.0.3`** (build **`3590`**, released **2026-12-06**) pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. Earlier 2.0.3 notes: [Workbench 2.0.3](/changelog/workbench-2.0.3).
+
+The **7 Dec** change to MongoDB connection fields is in the **8 Dec** Workbench image, which still reports build `3590` in `platform/versions.json`.
+
+## Docker Hub (times SAST)
+
+- **`ecosystem-workbench2`** `latest` / `amd64` — **8 Dec 2026, 15:54**
+- **`ecosystem-server`** `latest` — **8 Dec 2026, 20:47**; `arm64` — **8 Dec 2026, 20:30**
+
+Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docker).
+
+## 4–6 Dec 2026 (build 3590)
+
+- **Test an agent or an MCP tool.** Administrators get a **Test** button on **Administration → Agents** (catalog card and detail page) and on each **Administration → MCP Tools** row. The test chat uses the Workbench default LLM and only that agent's or that tool's tools, and shows the tool result with **Detail** and **JSON** views. Writes and runs still need `confirm=true` ([Agents](/docs/configuration/workbench_apis/agents#test-an-agent), [MCP](/docs/configuration/workbench_apis/mcp#admin-published-tools)).
+- **Ecosystem Agent on more pages.** The agent can review, explain, and patch the open form on **LoRA Recommender**, **Enrichment Modules**, **Interaction Personality**, **Sentimental Equilibrium**, and the **Network Selector** editor. You still **Save** ([Agents](/docs/configuration/workbench_apis/agents#ecosystem-agent-assistant)).
+- **Enrichment Modules in the sidebar.** **Data → Enrichment Modules** (`/data/enrich`) opens the enrichment screen directly ([Enrichment](/docs/configuration/data/enrichment)).
+- **Generate Project follows the prompt.** `Use the database: <name>` now also moves the proposed synthetic data collections to that database, and `using <field> as the key` sets the customer lookup key on generated deployments ([Projects](/docs/user_guides/recommender/projects#generate-a-project-from-a-prompt)).
+- **Saved prompts follow your account.** Saved prompts in the generate dialogs are stored against your Workbench user, not only in the browser.
+- **CPR Feature Store links.** The links shown when the job completes use the logging database the job wrote to ([CPR Feature Store](/docs/configuration/cpr_feature_store)).
+
+## 7–8 Dec 2026
+
+- **Blank MongoDB connection fields stay blank.** Saving a project no longer fills in **MongoDB Connection String**, **MongoDB Server:Port**, **MongoDB User**, or **MongoDB Password** on a deployment. Empty logging database and collection fields still get their defaults ([Deployment Parameters](/docs/configuration/deployment/parameters#database-and-logging-database-settings)).
+- **Bedrock endpoint (ecosystem-server).** When `CHAT_SERVER` points at Bedrock's OpenAI-compatible endpoint (ending in `/openai` or `/openai/v1`), Bedrock Converse calls now go to the runtime root URL instead of failing.
+- **Marketplace sandbox MongoDB.** The App Builds sandbox database is MongoDB **9.0.8** on all three marketplaces; the docs now say so ([Visual Tour](/docs/marketplace/visual-tour)).
+
+### What to pin
+```json
+{ "runtime": "0.9.7.0", "workbench": "2.0.3", "server": "0.7.9.0" }
+```
+
+Feedback endpoint is **`POST /response`**, not `/responses`.
+
+## Contributors
+- [@jayvanzyl](https://github.com/jayvanzyl)
+- [@eric](https://github.com/ericnewby)
+- [@ecosystem](https://github.com/ecogenetic)
