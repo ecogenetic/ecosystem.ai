@@ -87,7 +87,7 @@ A public key whose linked internal key shows red can authenticate at the gateway
 
 ### Troubleshooting: 401 `Invalid or mismatched token`
 
-If `GET /public/v1/catalogs` (or another public catalog call) returns **401 `Invalid or mismatched token`** with a valid public key, ecosystem-server and Workbench are signing and verifying JWTs with different secrets. Set the **`JWT_ACCESS_TOKEN_SECRET_KEY`** environment variable to the **same value** on ecosystem-server and on the Workbench backend, then restart both. From 15–18 Nov 2026 builds, ecosystem-server prefers this environment variable over the secret in its properties file. Check that the credential's **Internal key** column shows a linked key, not **Missing** or **Expired**.
+If `GET /public/v1/catalogs` (or another public catalog call) returns **401 `Invalid or mismatched token`** with a valid public key, ecosystem-server and Workbench are signing and verifying JWTs with different secrets. Set the **`JWT_ACCESS_TOKEN_SECRET_KEY`** environment variable to the **same value** on ecosystem-server and on the Workbench backend, then restart both. ecosystem-server prefers this environment variable over the secret in its properties file. Check that the credential's **Internal key** column shows a linked key, not **Missing** or **Expired**.
 
 ### Resource bindings
 

@@ -22,11 +22,11 @@ Workbench and related MCP tools that change data require **`confirm=true`**. Do 
 
 - **Name:** Workbench MCP (`ecosystem-workbench`)
 - **Live endpoints:** `POST https://mewbserver.ecosystem.ai/mcp` and `POST https://me.ecosystem.ai/mcp` (both return the same unauthenticated 401). Local default: `POST http://localhost:8001/mcp`.
-- **Transport:** Streamable HTTP. Docs describe MCP protocol 2026-07-28; the live server negotiated **`2025-11-25`** on initialize (11 Nov 2026, 13:16 SAST). Legacy SSE (`GET /mcp/sse/`, `POST /mcp/messages/`) was removed 26 October 2026.
+- **Transport:** Streamable HTTP. Docs describe MCP protocol 2026-07-28; the live server negotiated **`2025-11-25`** on initialize. Legacy SSE (`GET /mcp/sse/`, `POST /mcp/messages/`) is removed.
 - **Auth:** HTTP headers only, not a query parameter. One credential: `X-API-Key: ewb_public_…`, or `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer <Workbench JWT>`. If Authorization already holds the public key, a JWT may be sent as `X-User-Token`. Mint keys under **Administration → API Keys → Public API Access**; a public key used alone on the gateway needs a linked internal API key. MeWB does **not** advertise MCP OAuth (well-known OAuth URLs on mewbserver also return the credential 401).
 - **Unauthenticated error (live):** HTTP 401, `Content-Type: application/json`, body exactly `{"detail":"Missing credential. Send Authorization: Bearer <jwt> or X-API-Key: ewb_public_..."}`.
 - **What it does:** Operator and catalog access to deployments, entities, enrichment, outreach, ontology, runtime testing, simulations, and `call_endpoint` into `/api/v1` and `/public/v1`. Calls are logged to `mcp_access_log`.
-- **Live authenticated test (11 Nov 2026, 13:16 SAST):** `initialize` HTTP 200, `notifications/initialized` HTTP 202, `tools/list` HTTP 200. Server: **Ecosystem Workbench** 1.0.0. **`tools/list` returned 97 tools.** Server instructions: with no catalog agent selected, every tool is available; the operator can `list agents`, `use <agent id>`, then `clear` (`list_catalog_agents`, `select_catalog_agent`, `clear_catalog_agent`); how-to questions use `explain_catalog_agent`. Resource mentioned by the server: `ecosystem://agents`.
+- **Live authenticated test:** `initialize` HTTP 200, `notifications/initialized` HTTP 202, `tools/list` HTTP 200. Server: **Ecosystem Workbench** 1.0.0. **`tools/list` returned 97 tools.** Server instructions: with no catalog agent selected, every tool is available; the operator can `list agents`, `use <agent id>`, then `clear` (`list_catalog_agents`, `select_catalog_agent`, `clear_catalog_agent`); how-to questions use `explain_catalog_agent`. Resource mentioned by the server: `ecosystem://agents`.
 - **Documented resources (not separately listed in that `tools/list` response):** `ecosystem://deployments`, `ecosystem://deployment/{name}`. Per-deployment snippets: `GET /api/v1/deployments/{name}/mcp`.
 - **Related:** REST info (JWT) `GET /api/v1/mcp/`. In-process mode is the Ecosystem Agent at `/assistant` (session JWT, no public key). stdio harness: Python package `ecosystem_workbench_mcp` for Hermes / desktop. Cursor config uses a `headers` map on the `/mcp` URL.
 - **Health (open):** `GET https://mewbserver.ecosystem.ai/public/v1/health` → `{"status":"healthy","version":"1.0.0"}`.
@@ -34,7 +34,7 @@ Workbench and related MCP tools that change data require **`confirm=true`**. Do 
 
 ### Live Workbench tools (97)
 
-Grouped by family from live `tools/list` (11 Nov 2026, 13:16 SAST):
+Grouped by family from live `tools/list`:
 
 **Catalog and environment:** `list_api_catalog`, `describe_environment`, `call_endpoint`
 
@@ -123,7 +123,7 @@ This is **not** Workbench MCP auth.
 
 `GET /v1/models` is OpenAI-compatible.
 
-| Host | List endpoint (live) | Auth observed on GET | Models returned 11 Nov 2026 |
+| Host | List endpoint (live) | Auth observed on GET | Models returned |
 | --- | --- | --- | --- |
 | Workbench app gateway | `GET https://me.ecosystem.ai/api/v1/models` and `GET https://me.ecosystem.ai/v1/models` (both 200) | Open on GET | `qwen.qwen3-coder-next` (`owned_by`: bedrock) |
 | MeWB catalog host | `GET https://mewbserver.ecosystem.ai/v1/models` | HTTP 401, same missing-credential message as Workbench MCP | Not listed without a Workbench JWT or public key |
@@ -142,7 +142,7 @@ On Workbench, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/m
 
 ## Gaps (label explicitly)
 
-- Authenticated Workbench `initialize` and `tools/list` succeeded on 11 Nov 2026 at 13:16 SAST against `POST https://mewbserver.ecosystem.ai/mcp` with a Workbench public key in the `X-API-Key` header: HTTP 200 / 202 / 200, **97 tools**, server protocol `2025-11-25`. `POST https://me.ecosystem.ai/mcp` was not re-tested with this key (it previously returned the same unauthenticated 401 as mewbserver).
+- Authenticated Workbench `initialize` and `tools/list` succeeded against `POST https://mewbserver.ecosystem.ai/mcp` with a Workbench public key in the `X-API-Key` header: HTTP 200 / 202 / 200, **97 tools**, server protocol `2025-11-25`. `POST https://me.ecosystem.ai/mcp` was not re-tested with this key (it previously returned the same unauthenticated 401 as mewbserver).
 - Modeling Data / AI / Algorithms / Modeling **tool names were not live-listed** (403 without a token).
 - **No public Runtime or sidecar MCP host** is published on the four ecosystem.ai hosts checked.
 - Campaign Outreach Agent and Network Selector Agent appear in the live product catalog; see [Agents](/docs/workers/agents) for operator context.

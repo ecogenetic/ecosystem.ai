@@ -71,7 +71,7 @@ Enrich data with date related features for example day of week, month, year etc.
 
 On **Data → Enrichment**, operators can run **Python scripts**, **custom pipelines**, **Foreign Key 1:N**, and **Foreign Key N:1** against a selected `database.collection`.
 
-As of Workbench **2.0.3** build **3283** (12 Nov 2026):
+On Workbench **2.0.3**:
 
 - **Run** starts a **background job** instead of blocking the browser until the gateway times out. The UI polls `GET /api/v1/enrichment/jobs/{job_id}` (and the header **Jobs** menu lists queued, running, and stalled work) until the job reaches `Completed` or `Failed`.
 - **Syntax check** (`dry_run: true` on `POST /api/v1/enrichment/python/run`) still returns on the same request.
