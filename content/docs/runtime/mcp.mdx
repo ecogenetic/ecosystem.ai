@@ -165,7 +165,7 @@ The Workbench backend exposes deployments, enrichment, catalog escape-hatch (`ca
 | Setting | Default | Notes |
 | --- | --- | --- |
 | Streamable HTTP | `POST http://localhost:8001/mcp` | **Preferred** for Cursor, Claude Desktop, MCP Inspector |
-| Legacy SSE | `GET /mcp/sse/`, `/mcp/messages/` | **Removed** (Workbench, Oct 2026) — use Streamable HTTP only |
+| Legacy SSE | `GET /mcp/sse/`, `/mcp/messages/` | **Removed** — use Streamable HTTP only |
 | REST info | `GET /api/v1/mcp/` | Tool list and connection hints (requires JWT) |
 
 **HTTP `/mcp` auth:** one credential — JWT **or** `X-API-Key: ewb_public_...` (same rule as the public API gateway). See [Workbench MCP](/docs/configuration/workbench_apis/mcp).

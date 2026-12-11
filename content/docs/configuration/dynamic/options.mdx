@@ -48,7 +48,7 @@ The Options Store is generated in the Variables tab of the Dynamic Interaction c
 Use the `Generate` button to generate a new options store from the settings. Defaults are extracted from defined Feature Store and the Options Store will be generated. Use the `Update` button if you have an existing options store that needs updating. It will not re-generate the options store, but only add or update the options that are out of date. All scores will be retained and defaults will be used for added options only.
 
 ### Reset (clear) the Options Store
-Workbench builds from 19 Nov 2026 add a **Reset** button next to **Options Store Collection/Table** on the Dynamic Interaction configuration. After you confirm, it deletes **all documents** in that collection but keeps the collection name, so you can **Generate** into it again. This can't be undone. The button is only enabled when both the Options Store database and collection are set. The Workbench API behind it is `POST /interactions/dynamic/clear-options`.
+A **Reset** button sits next to **Options Store Collection/Table** on the Dynamic Interaction configuration. After you confirm, it deletes **all documents** in that collection but keeps the collection name, so you can **Generate** into it again. This can't be undone. The button is only enabled when both the Options Store database and collection are set. The Workbench API behind it is `POST /interactions/dynamic/clear-options`.
 
 ### Python
 The Options Store can also be Updated or Generated using the python package. The following example shows how to update the Options Store using the python package. Here we include we give an example of updating the set up Feature Store from an Offer Matrix and then updating the Options Store.

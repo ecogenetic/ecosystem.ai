@@ -10,4 +10,6 @@ alwaysApply: true
 - `/invocations` `params` is a JSON **string**.
 - Do not invent algorithm `approach` / `sub_approach` IDs. Match `ecosystem-runtime` / `ECOSYSTEM_ALGORITHMS.md`.
 - Dev server: `pnpm dev` on port 3333. Preview doc edits; there is no unit-test suite.
+- Describe current product behavior. Do not stamp a feature with a calendar phrase such as "builds from 24 Nov 2026".
+- Commits and docs use the repo identity (`ecosystem.Ai` / `jay@ecosystem.ai`). Never `Cursor Agent`, `cursoragent`, or `cursoragent@cursor.com`.
 - Components: shadcn/ui patterns, `cn()` from `lib/utils.ts`.

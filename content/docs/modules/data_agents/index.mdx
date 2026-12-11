@@ -20,7 +20,7 @@ The SPA stores `ecosystem_auth` and sends `Authorization: Bearer`. Login proxies
 <Callout type="info" title="Enterprise SSO">
 Microsoft Entra ID, on-premises LDAP, and corporate auto-SSO are configured on **ecosystem-server** and shared with Workbench. See [Active Directory & SSO](/docs/configuration/workbench_apis/active_directory) for provider setup, group-to-role mapping, and verification endpoints (Data Agents API `:54324` exposes the same `/api/v1/auth/providers` proxy as Workbench).
 
-In Data Agents builds from 24 Nov 2026, the login page offers **Sign in with Microsoft (Active Directory)** when Entra ID is enabled on ecosystem-server, and follows auto-SSO when it is configured. After the identity provider signs you in, the browser comes back to the Data Agents **`/oauth-callback`** page, which completes the session and opens the page you started from. Login errors no longer show internal connection details.
+The login page offers **Sign in with Microsoft (Active Directory)** when Entra ID is enabled on ecosystem-server, and follows auto-SSO when it is configured. After the identity provider signs you in, the browser comes back to the Data Agents **`/oauth-callback`** page, which completes the session and opens the page you started from. Login errors no longer show internal connection details.
 </Callout>
 
 ## Where it fits

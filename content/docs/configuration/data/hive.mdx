@@ -7,10 +7,10 @@ import { Callout } from 'nextra/components'
 
 # Apache Hive
 
-**ecosystem-server** (Nov 2026) adds **Apache Hive** as a Data Management connector. Operators register a HiveServer2 **JDBC** connection, then run SQL to explore tables and prepare data — the same operator workflow as [Presto](/docs/configuration/data/presto) (connection registry plus a SQL work area).
+**ecosystem-server** adds **Apache Hive** as a Data Management connector. Operators register a HiveServer2 **JDBC** connection, then run SQL to explore tables and prepare data — the same operator workflow as [Presto](/docs/configuration/data/presto) (connection registry plus a SQL work area).
 
 <Callout type="info" title="Build requirement">
-Hive Data Management requires a **ecosystem-server** image built after the Apache Hive integration landed (public **`ecosystemai/ecosystem-server`** images were refreshed **10 Nov 2026**). Upgrade server before expecting the Hive menu.
+Hive Data Management needs an **ecosystem-server** image that includes the Apache Hive integration. Upgrade the server if the Hive menu is missing.
 </Callout>
 
 ## Register a connection

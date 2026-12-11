@@ -5,9 +5,9 @@ description: The release notes of the ecosystem runtime from version 0.9.0.0
 
 # ecosystem.Ai runtime release history
 
-## 0.9.7.x (Oct 2026)
+## 0.9.7.x
 
-Patch line on the 0.9.7 train (Workbench pins **0.9.7.0**; container tags **`097-latest`** / **`097-arm64`** refreshed **9 Nov 2026** on Docker Hub; earlier pushes 24 Oct, 3 Nov, and 5 Nov 2026).
+Patch line on the 0.9.7 train. Workbench pins **0.9.7.0**. Container tags are **`097-latest`** and **`097-arm64`**. Pin by tag or digest in production.
 
 ### New functionality
 - **SQL Server stored procedures** — `SqlServerWorker`, `POST /callSqlServerProcedure`, env `SQLSERVER_URL`, `SQLSERVER_USER`, `SQLSERVER_PASSWORD`, properties `sqlserver.*`, `mssql-jdbc` **13.6.0**. See [SQL Server](/docs/configuration/data/sqlserver).
@@ -15,7 +15,7 @@ Patch line on the 0.9.7 train (Workbench pins **0.9.7.0**; container tags **`097
 
 ## 0.9.7.0
 
-Current Runtime pin (`pom.xml` / Workbench `platform/versions.json`). Version opened 2025-12-15; still the 2026 line.
+Current Runtime pin (`pom.xml` / Workbench `platform/versions.json`).
 
 ### New functionality
 - Runs on **Java 25** (Amazon Corretto 25; production images `amazoncorretto:25-alpine-full`)
