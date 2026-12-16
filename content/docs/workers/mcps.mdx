@@ -7,6 +7,8 @@ import { Callout } from 'nextra/components'
 
 # MCPs
 
+This is the overview of every MCP surface. Detailed setup lives on [Configuration → MCP](/docs/configuration/workbench_apis/mcp) (Workbench) and [Runtime → MCP Support](/docs/runtime/mcp) (Runtime).
+
 ecosystem.Ai exposes MCP on the path `/mcp` in more than one place. The surfaces are **not interchangeable**: a Workbench `ewb_public_…` key does not unlock Runtime scoring tools, and the Runtime `MASTER_KEY` is not a Workbench key.
 
 | Surface | Where it runs | Use it for | Details |
@@ -28,7 +30,7 @@ Workbench MCP tools that change data require **`confirm=true`**. Do not run live
 - **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer <Workbench JWT>`. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. See [API Keys](/docs/configuration/workbench_apis/keys).
 - **Missing credential:** HTTP 401 with a JSON `detail` message that names the accepted headers.
 - **Resources:** `ecosystem://deployments`, `ecosystem://deployment/{name}`, `ecosystem://agents`. Per-deployment client snippets: `GET /api/v1/deployments/{name}/mcp`.
-- **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/workers/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
+- **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/configuration/workbench_apis/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
 - **In-app mode:** the [Ecosystem Agent](/docs/workers/agent_framework/claude-agent) at `/assistant` uses the same tools in-process with the session JWT. External clients attach over HTTP.
 
 Example client configuration (any MCP client that supports Streamable HTTP with headers):
@@ -93,6 +95,6 @@ The exact tool list depends on your Workbench version. Call `tools/list` to see 
 
 ## Related
 
-- [Agents](/docs/workers/agents) — the product agent catalog that uses these tools
+- [Agents](/docs/configuration/workbench_apis/agents) — the product agent catalog that uses these tools
 - [Public APIs](/docs/configuration/workbench_apis/public) — the REST gateway behind `call_endpoint`
 - [Ontology for agents](/docs/ontology/agents) — ground tool calls before invoke and response

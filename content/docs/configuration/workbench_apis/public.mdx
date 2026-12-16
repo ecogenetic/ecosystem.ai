@@ -67,6 +67,7 @@ The Python SDK's `login()` is **optional** when you call with a scoped public ke
 | `spend-personality:configs` / `spend-personality:runs` | Spend Personality configs, pipeline, drift |
 | `money-personality:runs` | Money Personality process |
 | `sentimental-equilibrium:runs` | Sentimental equilibrium process |
+| `interaction-personality:configs` / `interaction-personality:runs` | Interaction Personality configs, process, and event ingestion |
 | `two-tower:configs` / `two-tower:train` | Two-Tower configs, train, export, batch-score |
 | `lora:configs` / `lora:train` | LoRA Recommender configs, train, export, batch-score |
 | `data-management:read` / `data-management:write` | Mongo Data Management (optional credential bindings `database_names`, `collection_refs` as `db.collection`) |
@@ -147,6 +148,53 @@ Needs `spend-personality:configs`, `spend-personality:runs`, and `jobs:read` (pl
 | `POST` | `/public/v1/sentimental-equilibrium/process` | `sentimental-equilibrium:runs` | Start the Workbench contact-rate batch from prediction logs (or a field map / Mongo pipeline); poll jobs. Writes `recommended_engagement_rate` and `rate_adjustment`. Live Dynamic Engagement `arm_reward` for `sentimentalEquilibrium` is a separate offer-rank number — see [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium). |
 
 The ecosystem-server munge option `sentiment` is retired. Callers that still hit that path receive an error pointing at Workbench `POST /api/v1/algorithms/sentimental-equilibrium/process` (public gateway path above).
+
+## Interaction Personality
+
+Needs `interaction-personality:configs` and `interaction-personality:runs`, plus `jobs:read` to poll async jobs.
+
+| Method | Path | Scope | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/public/v1/interaction-personality/configs` | `interaction-personality:configs` | List saved configurations |
+| `POST` | `/public/v1/interaction-personality/configs` | `interaction-personality:configs` | Create or upsert a configuration |
+| `GET` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Read one configuration |
+| `PUT` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Update a configuration |
+| `DELETE` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Delete a configuration |
+| `POST` | `/public/v1/interaction-personality/process` | `interaction-personality:runs` | Start scoring from a saved `config_id` or the configuration JSON; poll `GET /public/v1/jobs/{job_id}` |
+| `POST` | `/public/v1/interaction-personality/events` | `interaction-personality:runs` | Enqueue one interaction event or a small batch into the configuration's input collection; returns `202` before the write is acknowledged |
+| `POST` | `/public/v1/interaction-personality/events/flush` | `interaction-personality:runs` | Wait until queued events for a `user_id` have been inserted |
+
+The configuration JSON carries `input`, `output`, `interaction_name`, `visit_timeout`, `success_words`, `thresholds` and `weights`. See [Interaction Personality](/docs/modules/interaction_personality).
+
+Example body for `POST /public/v1/interaction-personality/process`:
+
+```json
+{ "config_id": "my_interaction_config", "processing_limit": 0 }
+```
+
+Example body for `POST /public/v1/interaction-personality/events`:
+
+```json
+{
+  "input": {
+    "database": "interaction",
+    "collection": "interactions",
+    "campaign_field": "tracking_name",
+    "customer_field": "user_id"
+  },
+  "interaction_name": "my_interaction_config",
+  "events": [
+    {
+      "user_id": "customer-1",
+      "tracking_name": "my_interaction_config",
+      "tracking_sequence": 1,
+      "time_stamp": "2026-01-01 12:00:00",
+      "event": "click",
+      "sub_event": "purchase"
+    }
+  ]
+}
+```
 
 ## Two-Tower
 
