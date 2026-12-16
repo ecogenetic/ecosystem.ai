@@ -35,7 +35,11 @@ const nonPermanentRedirects = [
   ...[].map((path) => [path, path + '/overview']),
 ]
 
-const permanentRedirects = []
+const permanentRedirects = [
+  ['/docs/documentation', '/docs'],
+  ['/docs/documentation/:path*', '/docs'],
+  ['/README', '/docs'],
+]
 
 const withNextra = nextra({
   latex: {

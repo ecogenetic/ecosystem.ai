@@ -52,7 +52,7 @@ Curated agent templates (visible in MCP Playground and `prompts/list`):
 
 Call `prompts/get` with `name` and optional `arguments` to render a prompt message with substituted values.
 
-For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorithms/selection-guide` (full `ECOSYSTEM_ALGORITHMS.md`).
+For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorithms/selection-guide` (the full algorithm selection guide).
 
 ### Tools
 
@@ -60,7 +60,7 @@ For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorith
 
 **Runtime ontology (agent grounding):** `lookupRuntimeConcept`, `getClosedLoopRecipe`, `validateInvokeRequest`, `validateResponseRequest`
 
-**Algorithm selection:** `askAboutAlgorithms` — recommends `approach` / `sub_approach` from natural-language questions using `ECOSYSTEM_ALGORITHMS.md`
+**Algorithm selection:** `askAboutAlgorithms` — recommends `approach` / `sub_approach` from natural-language questions using the algorithm selection guide
 
 Use ontology tools **before** `invoke` / `response` to validate payloads against the [Runtime Closed Loop](/docs/ontology/runtime) vocabulary. Dashboard walkthrough: [Ontology for agents](/docs/ontology/agents).
 
@@ -152,7 +152,7 @@ Read-only tools (`tools/list`, `listCampaigns`, ontology validators, `invoke`, `
 - `ecosystem://campaigns`, `ecosystem://config`
 - Dynamic: `ecosystem://campaign/{id}`, `.../config`, `.../metrics`, `.../models`
 - **Runtime ontology:** `ontology://runtime`, `ontology://runtime/closed-loop`, `ontology://runtime/examples`, `ontology://runtime/concept/{localName}` (e.g. `InvocationRequest`)
-- **Algorithms:** `ecosystem://algorithms/selection-guide` — `ECOSYSTEM_ALGORITHMS.md` for approach / sub_approach selection
+- **Algorithms:** `ecosystem://algorithms/selection-guide` — algorithm selection guide for approach / sub_approach selection
 
 ---
 
