@@ -139,8 +139,35 @@ Spend Personality processing also mounts data, scores, schedule, runs, health, p
 | Path | Purpose |
 | --- | --- |
 | `POST /v1/messages` | Anthropic-compatible proxy → Workbench default LLM |
+| `POST /v1/chat/completions` | OpenAI-compatible chat completions; `model: "ecogentic-1.0"` runs an EcoGentic journey (see below) |
 | `GET /v1/models`, `GET /models`, `GET /api/v1/models` | Model catalog |
 | `/api/v1/llm` | LLM config and prompt library |
+
+#### EcoGentic journeys on `POST /v1/chat/completions`
+
+A request to `POST /v1/chat/completions` with `"model": "ecogentic-1.0"` and no `tools` is handled by Workbench as an EcoGentic customer-journey conversation, and the reply comes back in the OpenAI chat completion format. The call needs a Workbench JWT, like the other private routes.
+
+```bash
+curl -s -X POST http://localhost:8001/v1/chat/completions \
+  -H "Authorization: Bearer <workbench-jwt>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "ecogentic-1.0",
+    "messages": [{"role": "user", "content": "What is my balance?"}],
+    "ecosystem": {"user_id": "cust-1", "agent_id": "Conversational Banking", "agent_version": "2.1"}
+  }'
+```
+
+| `ecosystem` field | Meaning |
+| --- | --- |
+| `agent_id` | EcoGentic agent **name** (not a database id). Omit it to use the configured default EcoGentic agent. |
+| `agent_version` | Agent version to use. Required when `agent_id` names an agent other than the default. |
+| `user_id` | Conversation subject. It must match the signed-in caller, unless an admin credential sends the request on behalf of a customer. |
+
+- The last message must be a `user` message with content.
+- With `"stream": true`, the completed reply is returned as `chat.completion.chunk` server-sent events ending in `data: [DONE]`. The reply is framed as chunks after it is complete; it is not generated token by token.
+- Requests that include `tools` are not sent to the journey. They use the configured tool-capable model instead.
+- Errors come back as `{"error": {"message": ..., "type": "ecogentic_error", "code": ...}}`. For example, an unknown agent and version returns **404**, a missing `agent_version` or user message returns **400**, a `user_id` that does not match the caller returns **403**, and a journey runtime that does not reply in time returns **504**.
 
 External Claude Code must set `ANTHROPIC_BASE_URL` to the Workbench host **root** (port 8001), not Anthropic SaaS. Leave `ANTHROPIC_API_KEY` empty. See [Agents](/docs/configuration/workbench_apis/agents).
 

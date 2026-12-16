@@ -218,6 +218,33 @@ networks:
 
 [Additional variables](/docs/runtime/environment_variables) can be set for the runtime engine.
 
+## Registration email (ecosystem-server)
+
+Public sign-up on ecosystem-server sends the new user a set-password email. The SMTP settings for that email come from one environment variable, **`USER_EMAIL`**, whose value is a single JSON object:
+
+```bash
+USER_EMAIL='{"smtp":"smtp.example.com","port":587,"login":"mailer@example.com","password":"<smtp-password>","admin":"admin@example.com","cc":"","rule":"user_only"}'
+```
+
+Keep the value in single quotes in `.env` or your shell, so the JSON is not parsed as a command.
+
+| Field | Meaning |
+| --- | --- |
+| `smtp` | SMTP host |
+| `port` | SMTP port, for example `587` |
+| `login` | SMTP username, also used as the From address |
+| `password` | SMTP password (for Gmail, an app password, not the account password) |
+| `admin` | Recipient when `rule` is `super_only`, and the copied recipient when `rule` is `user_and_super` |
+| `cc` | Cc address stored with the settings |
+| `rule` | `super_only` (send to `admin`), `user_only` (send to the person who registered), or `user_and_super` (send to them and copy `admin`) |
+
+- When `USER_EMAIL` is set, it is the only mail configuration, and `user.email` in `ecosystem.properties` is not read.
+- When `USER_EMAIL` is unset or blank, `user.email` in `ecosystem.properties` (or the file named by `ECOSYSTEM_PROP_FILE`) is used.
+- If `USER_EMAIL` is set but is not a JSON object, the server does not fall back to the properties file.
+- There are no separate per-field `EMAIL_*` variables.
+
+Restart ecosystem-server after changing the variable.
+
 ## After the stack is up
 
 1. Change the default Workbench password (`admin@ecosystem.ai` / `password`).
