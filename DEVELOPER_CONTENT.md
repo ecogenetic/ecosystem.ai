@@ -3074,7 +3074,7 @@ Here is a simplified example of the projects meta-data.
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime2:8091",
                 "models_path": "/data/deployed/",
-                "mongo_connect": ",
+                "mongo_connect": "",
                 "data_path": "/data/",
                 "runtime_path": "http://ecosystem-runtime:8091",
                 "build_server_path": "",
@@ -3083,9 +3083,9 @@ Here is a simplified example of the projects meta-data.
                 "scoring_engine_path_test": "http://ecosystem-runtime1:8091",
                 "git_repo_path_branch": "abtesting",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -4985,17 +4985,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime2:8092",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
                 "git_repo_path_branch": "spendpersonality",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -5109,17 +5109,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime2:8092",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
                 "git_repo_path_branch": "spendpersonality",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -5238,17 +5238,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime3:8093",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime3:8093",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime3:8093",
                 "git_repo_path_branch": "spendpersonality",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -5356,17 +5356,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality0.08&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality0.08",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime4:8094",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
                 "git_repo_path_branch": "spendpersonality0.08",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -5481,17 +5481,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality0.09.2&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality0.09.2",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime:8091",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
                 "git_repo_path_branch": "spendpersonality0.09.2",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -5599,17 +5599,17 @@ Here's a snapshot of what a comprehensive project configuration might look like,
                 "mongo_server_port": "ecosystem-server:54445",
                 "scoring_engine_path_prod": "http://ecosystem-runtime5:8095",
                 "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin",
+                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
                 "data_path": "/data/",
-                "build_server_path": "http://ecosystem:REDACTED@build.ecosystem.ai:8080/job/ecosystem-runtime/buildWithParameters?token=114a827a8ada36685a1f3958a6059cd677&BRANCH=spendpersonality0.09.2&EMAIL=user@ecosystem.ai&CONTAINER_NAME=ecosystem-runtime-spendpersonality0.09.2",
+                "build_server_path": "<JENKINS_URL>",
                 "scoring_engine_path_dev": "http://ecosystem-runtime5:8095",
                 "aws_container_resource": "",
                 "scoring_engine_path_test": "http://ecosystem-runtime5:8095",
                 "git_repo_path_branch": "spendpersonality0.09.2",
                 "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "REDACTED",
+                "mongo_ecosystem_password": "<your-password>",
                 "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "https://github.com/ecogenetic/ecosystem-runtime.git"
+                "git_repo_path": "<your-git-repo-url>"
             },
             "updated_by": "admin@ecosystem.ai",
             "options": {
@@ -6276,7 +6276,7 @@ Summary: Set up a tabular PyTorch MLP on the notebooks sidecar or the MLRun trai
 
 # PyTorch Static Scoring
 
-A generic PyTorch classifier or regressor uses the same campaign slot as an H2O MOJO. Workbench stores the operator record on a **Predictor**. A deployment of type `pytorch` pushes `mojo.key=api:pytorch:…`. The runtime scores that HTTP process through `ApiModelClient`. It does not load a `.pt` file into the JVM.
+A generic PyTorch classifier or regressor uses the same campaign slot as an H2O MOJO. Workbench stores the operator record on a **Predictor**. A deployment of type `pytorch` pushes `mojo.key=api:pytorch:…`. The runtime scores that HTTP process through its API model client. It does not load a `.pt` file into the JVM.
 
 Two-Tower and LoRA stay embedding models (`similarity` / `lora`). See the [Two-Tower PyTorch page](/docs/modules/two_tower/pytorch) for embedding export and the optional live user embed.
 
@@ -6928,7 +6928,7 @@ Protocol: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specifi
 | --- | --- | --- |
 | **In-process** | Ecosystem Agent `/assistant` (`tool_profile: operator`) | Session JWT inside Workbench. No public API key |
 | **HTTP `POST /mcp`** | Cursor, Claude Code, Agent SDK | One credential: JWT **or** public key (`X-API-Key` or Bearer `ewb_public_…`) |
-| **stdio `ecosystem_workbench_mcp`** | Hermes / desktop | Harness mints JWT; `EWB_PUBLIC_API_KEY` in env or `~/.herm/mcp/ecosystem-public.env` |
+| **stdio `ecosystem_workbench_mcp`** | Desktop agent hosts | Harness mints a JWT from `EWB_PUBLIC_API_KEY` in the environment |
 
 Vite `:5270` does **not** proxy `/mcp`. Clients must hit the backend port (or nginx). `MCP_PUBLIC_BASE_URL` default `http://localhost:8001`.
 
@@ -7018,7 +7018,7 @@ Each row on the **MCP Tools** list has a **Test** button (administrators only). 
 
 ### Audit
 
-Every HTTP `/mcp` call appends an immutable row to `mcp_access_log` (timestamp, category, tool or method, actor, outcome, redacted detail). This log is operator-only and is not exposed through the public API gateway.
+Every HTTP `/mcp` call is written to an operator-only audit log (timestamp, category, tool or method, actor, outcome). The audit log is not exposed through the public API gateway.
 
 ## Runtime builtin MCP (do not confuse)
 
@@ -7068,7 +7068,7 @@ Local health (no JWT): `GET http://localhost:8001/health`. Root: `GET http://loc
 
 1. User signs in via Workbench login (local password, On-Premises Active Directory LDAP/LDAPS bind, or Microsoft Entra ID OIDC SSO — see [Active Directory & SSO](/docs/configuration/workbench_apis/active_directory)).
 2. JWT is stored as the session (`ecosystem_auth`).
-3. Frontend calls `/api/v1/…` (Vite proxies to `:8001` in local `frontend/run.sh`).
+3. Frontend calls `/api/v1/…`.
 4. `JWTAuthMiddleware` rejects missing/invalid tokens on protected routes.
 
 There is **no in-code Mongo URI**. Set `MONGODB_URI`. Python **3.14**.
@@ -11254,9 +11254,8 @@ Summary: Install MLRun Community Edition on Docker Desktop Kubernetes alongside 
 The Workbench2 MLRun module ships with an **opt-in** Helm install of
 the official MLRun Community Edition (CE) chart. CE provides the
 MLRun project store, Web UI, and MinIO-backed artifact bucket; the
-**custom trainer sidecar continues to handle compute**. This is the
-coexistence model adopted in
-[ADR 0006 §Phase 5](https://github.com/ecosystem-ai/ecosystem-workbench2/blob/main/docs/adr/0006-k8s-deploy-and-model-training.md).
+**custom trainer sidecar continues to handle compute**. CE and the
+trainer sidecar run side by side.
 
 ## Why coexistence (not replacement)?
 
@@ -13066,7 +13065,7 @@ Use the following OpenAI CustomGPT API to access the spend personality scores:
   },
   "servers": [
     {
-      "url": "https://bank-score.ecosystem.ai"
+      "url": "https://<runtime-host>"
     }
   ],
   "paths": {
@@ -14499,7 +14498,7 @@ if (SimilarityScorer.isSimilarity(predictModelMojoResult, params)) {
 1. precomputed vector from the configured user embedding collection — a single
    indexed point read keyed by `run_id` and the configured customer key;
 2. otherwise, if `predictor.twotower.user.embed` is configured, a **live call**
-   to the PyTorch sidecar (`ApiModelClient.embed(...)`).
+   to the PyTorch sidecar (API model client embed call).
 
 Item vectors come from the configured item embedding collection, keyed by
 `run_id` and the configured offer key (or from an `embedding` field on the offer
@@ -14566,7 +14565,7 @@ the offer catalogue is finite and can be re-exported after training.
 Live embed calls carry explicit deadlines so a hung sidecar can never block
 `/invocations` threads: connect timeout 3s, read timeout 10s, overridable with
 the JVM flags `-Dembed.connect.timeout.ms` / `-Dembed.read.timeout.ms`. On a
-timeout the runtime logs `ApiModelClient:E006` and falls back as if no user
+timeout the runtime logs an API model client timeout (`E006`) and falls back as if no user
 embedding was resolved.
 
 ## Scale and data-quality behavior
@@ -17197,7 +17196,6 @@ Longer local guide: [Local Installation](/docs/local). Compose detail: [Docker C
 | Surface | Port | Notes |
 | --- | --- | --- |
 | Workbench (Docker / marketplace) | **80** / mapped path | Default login `admin@ecosystem.ai` / `password` — change it |
-| Workbench 2 local SPA | **5270** | `frontend/run.sh` |
 | Workbench private API | **8001** | Workbench MCP Streamable HTTP `POST /mcp` |
 | Server | **3001** | Modeling APIs |
 | Runtime | **8091** | Scoring; builtin MCP is `POST {RUNTIME}/mcp` on this port. Local debug often **8099** |
@@ -18109,20 +18107,20 @@ spec:
             mongo.secure.data=true
             mongo.secure.workbench=true
             mongo.ecosystem.user=ecosystem_user
-            mongo.ecosystem.password=REDACTED
+            mongo.ecosystem.password=<your-password>
             mongo.profiles.user=ecosystem_user
-            mongo.profiles.password=REDACTED
+            mongo.profiles.password=<your-password>
             # this is primary connection string
             #user.profiles=profilesMaster
             user.profiles=ecosystem_meta
-            mongo.connect=mongodb://ecosystem_user:REDACTED@127.0.0.1:54445/?authSource=admin
-            #mongo.connect=mongodb://ecosystem_user:REDACTED@ecosystem-mongo:54445/?authSource=admin
+            mongo.connect=mongodb://ecosystem_user:<your-password>@127.0.0.1:54445/?authSource=admin
+            #mongo.connect=mongodb://ecosystem_user:<your-password>@ecosystem-mongo:54445/?authSource=admin
             # prediction server
             prediction.server.h2o.mode=local
             prediction.server.h2o=http://127.0.0.1:54321
             prediction.server.pytorch={"train_model":"http://ecosystem-worker-pytorch:5010/train_model","training_status":"http://ecosystem-worker-pytorch:5010/get_model","download_model":"http://ecosystem-worker-pytorch:5010/download_model","get_model":"http://ecosystem-worker-pytorch:5010/get_model","load_model":"http://ecosystem-worker-pytorch:5000/load_model","get_current_model":"http://ecosystem-worker-pytorch:5000/get_current_model","score_document_info_formatted_h2o":"http://ecosystem-worker-pytorch:5000/score_document_info_formatted_h2o"}
-            prediction.server.orbit={"server":"http://ecosystem-worker-orbit:5100/","connect":"mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin"}
-            prediction.server.prophet={"server":"http://ecosystem-worker-prophet:5110/","connect":"mongodb://ecosystem_user:REDACTED@ecosystem-server:54445/?authSource=admin"}
+            prediction.server.orbit={"server":"http://ecosystem-worker-orbit:5100/","connect":"mongodb://ecosystem_user:<your-password>@ecosystem-server:54445/?authSource=admin"}
+            prediction.server.prophet={"server":"http://ecosystem-worker-prophet:5110/","connect":"mongodb://ecosystem_user:<your-password>@ecosystem-server:54445/?authSource=admin"}
             prediction.server.ecosystem=http://127.0.0.1:8080
             model.list.generative={"default":{"model":"llama3.2", "url":"http://host.docker.internal:11434/api/chat"}}
             # data and model storage
@@ -18812,7 +18810,7 @@ info:
   description: API that obtains spending personality insights and pushes responses once customer values are returned.
   version: "1.0.0"
 servers:
-  - url: https://bankruntime2.ecosystem.ai
+  - url: https://<runtime-host>
 paths:
   /invocations:
     post:
@@ -19060,7 +19058,7 @@ info:
   description: API that obtains spending personality insights and pushes responses once customer values are returned.
   version: "1.0.0"
 servers:
-  - url: https://bankruntime2.ecosystem.ai
+  - url: https://<runtime-host>
 paths:
   /invocations:
     post:
@@ -21070,7 +21068,7 @@ Here is an example of a log message:
 {
     "server": {
         "hostname": "1267d1abfa6d",
-        "address": "172.19.0.10",
+        "address": "<runtime-container-ip>",
         "port": "8093",
         "version": "0.9.4.0"
     },
@@ -21200,14 +21198,14 @@ On accepted return action this message will be logged in the system:
 {
     "server": {
         "hostname": "1267d1abfa6d",
-        "address": "172.19.0.10",
+        "address": "<runtime-container-ip>",
         "port": "8093",
         "version": "0.9.4.0"
     },
     "response_log": {
         "server": {
             "hostname": "1267d1abfa6d",
-            "address": "172.19.0.10",
+            "address": "<runtime-container-ip>",
             "port": "8093",
             "version": "0.9.4.0"
         },
@@ -21563,7 +21561,7 @@ Configure the public base URL with `MCP_PUBLIC_BASE_URL` (default `http://localh
 | --- | --- | --- |
 | **In-process** | In-app Claude Operator (`tool_profile: operator`) | Same tool implementations as HTTP; no public API key required |
 | **HTTP `POST /mcp`** | External Claude Code / Agent SDK | JWT or `X-API-Key` |
-| **stdio `ecosystem_workbench_mcp`** | Hermes / desktop | Typed tools; optional alongside HTTP |
+| **stdio `ecosystem_workbench_mcp`** | Desktop agent hosts | Typed tools; optional alongside HTTP |
 
 External attach does **not** require Workbench’s in-image Agent SDK bundled CLI — the client brings its own. In-app Operator readiness (`GET /api/v1/claude-agent/status`) does require the bundled binary (Debian slim image).
 
@@ -21671,9 +21669,9 @@ See [MLFlow integration](/docs/runtime/mlflowintegration) for model refresh via 
 | **MCP Inspector (modern)** | Yes (dual-era, tools + prompts) | Yes | No |
 | **Cursor / Claude Desktop (remote)** | Yes (with `url`) | Yes | No |
 | **Custom cURL / Langflow HTTP/JSON** | Yes | REST `/api/v1/mcp/*` | Custom FastAPI only |
-| **Hermes / stdio** | No | Use `ecosystem_workbench_mcp` SDK | No |
+| **Desktop / stdio** | No | Use `ecosystem_workbench_mcp` SDK | No |
 
-**stdio harness:** the `ecosystem_workbench_mcp` Python package exposes Workbench public APIs over stdio for local agent hosts (Hermes, Cursor `command` config). That is separate from the HTTP `/mcp` servers above.
+**stdio harness:** the `ecosystem_workbench_mcp` Python package exposes Workbench public APIs over stdio for local agent hosts (for example an MCP client `command` config). That is separate from the HTTP `/mcp` servers above.
 
 ---
 
@@ -22528,7 +22526,7 @@ public class PostScoreNetwork extends PostScoreNetworkSuper {
              *   "params": "{}",
              *   "value": "married",
              *   "userid": "ecosystem_network",
-             *   "url": "http://customer.ecosystem.ai:8091",
+             *   "url": "http://<runtime-host>:8091",
              *   "customer": "281db655-d667-4671-a715-8402c29d7d11"
              * }
              */
@@ -22972,8 +22970,8 @@ public class PreScoreDynamic extends PreScoreSuper {
 
     /**
      * getPostPredict
-     * example setting in properties file (look for dynamic_lookup: 'dynamic_lookup_just4u'):
-     * predictor.param.lookup={predictor:'justforyou',mojo:1,database:'mongodb',db:'vodacom',table:'fs_score_all_estore_gsm_recommender_rel_1',dynamic_lookup: 'dynamic_lookup_just4u',lookup:{"value":123,"key":"msisdn"},result:{parm1:'field1', parm2:'field2'}}
+     * example setting in properties file (look for dynamic_lookup: 'dynamic_lookup_my_predictor'):
+     * predictor.param.lookup={predictor:'my_predictor',mojo:1,database:'mongodb',db:'my_database',table:'my_feature_table',dynamic_lookup: 'dynamic_lookup_my_predictor',lookup:{"value":123,"key":"customer"},result:{parm1:'field1', parm2:'field2'}}
      * @param params
      * @param session
      * @return
@@ -24702,7 +24700,7 @@ Example:
     "params": "{}",
     "value": "married",
     "userid": "ecosystem_network",
-    "url": "http://customer.ecosystem.ai:8091",
+    "url": "http://<runtime-host>:8091",
     "customer": "281db655-d667-4671-a715-8402c29d7d11"
   }
 }
@@ -24721,7 +24719,7 @@ Example:
   "in_params": "{}",
   "value": "married",
   "userid": "ecosystem_network",
-  "url": "http://customer.ecosystem.ai:8091",
+  "url": "http://<runtime-host>:8091",
   "customer": "281db655-d667-4671-a715-8402c29d7d11"
 }
 ```
@@ -25465,8 +25463,8 @@ Copy the text below from the pom.xml file
    <mirrors>
      <mirror>
          <id>ecosystem-repo</id>
-         <name>Maven Repository Manager running on customer.ecosystem.ai</name>
-         <url>https://maven.ecosystem.ai</url>
+         <name>Maven repository manager</name>
+         <url><your-maven-repository-url></url>
          <mirrorOf>ecosystem-repo</mirrorOf>
      </mirror>
    </mirrors>
@@ -25512,7 +25510,7 @@ Open the maven menu in IntelliJ and reload the project.
 ![Reload Maven project](/images/local_dev_setup/13_reload-project.png)
 
 If you receive errors after running this step there are a couple of troubleshooting steps:
-- Confirm that you can access https://maven.ecosystem.ai/ in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
+- Confirm that you can access <your-maven-repository-url> in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
 - Navigate to the directory you created the settings.xml file and delete the repository and wrapper folders if they are present. Then in the maven menu in IntelliJ select Execute Maven Goal and run `mvn -U clean install`.
 ![Maven clean install](/images/local_dev_setup/14_mvn-clean.png)
 Once you have completed the troubleshooting steps select Reload All Maven Projects from the Maven menu.
@@ -27092,7 +27090,7 @@ Calling the `agent_configs` endpoint (`GET /api/v1/entities/agent_configs` or `G
 
 **Do not mix agent products:** **Ecosystem Agent** (`/assistant`) is the Workbench operator. **EcoGentic** is customer conversational journeys. **Data Agents** specialists are a separate analytics product. Do not mix those chats.
 
-## Product catalog (13 agents)
+## Product catalog
 
 Rows are shown in **Administration → Agents** on a live Workbench. Coverage is `wired` or `partial` as in the UI.
 
@@ -27106,33 +27104,28 @@ Rows are shown in **Administration → Agents** on a live Workbench. Coverage is
 | Intelligent Sales Agent | `intelligent-sales` | Revenue Optimization | wired | List and trigger campaigns. Do not run live campaign sends from a discovery client without an explicit ask. |
 | Campaign Outreach Agent | — | Revenue Optimization | wired | Outreach setup via Workbench MCP outreach tools (`list_outreach_templates`, `inspect_outreach_campaign`, `build_outreach_campaign`, `configure_outreach_campaign`, `run_outreach_campaign`). Mutating tools need `confirm=true`. Do not run live email/WhatsApp/SMS sends. |
 | Real-Time Recommender Agent | `real-time-recommender` | Revenue Optimization | wired | Score a customer on a Workbench deployment (`score_customer`) and send feedback (`send_feedback`). Production apps should still use Runtime `POST /invocations` and `POST /response`. |
-| Network Selector Agent | — | Revenue Optimization | wired | Live Workbench MCP: `list_network_selector_configs`, `explain_network_selector`, `plan_network_selector`, `validate_network_selector`, `save_network_selector`, `fix_network_selector`, `assign_network_selector`, `unassign_network_selector`, `clone_network_selector`, `remove_network_selector`, `test_network_selector`. Mutating tools need `confirm=true`. |
+| Network Selector Agent | — | Revenue Optimization | wired | Workbench MCP: `list_network_selector_configs`, `explain_network_selector`, `plan_network_selector`, `validate_network_selector`, `save_network_selector`, `fix_network_selector`, `assign_network_selector`, `unassign_network_selector`, `clone_network_selector`, `remove_network_selector`, `test_network_selector`. Mutating tools need `confirm=true`. |
 | Dynamic Experimentation Agent | `dynamic-experimentation` | Revenue Optimization | partial | Dynamic Engagement entities; `explain_algorithms` and `explain_convergence`. |
 | Runtime Testing Agent | `runtime-testing` | Runtime | wired | Isolated business test suites; MCP tools such as `start_runtime_testing_run` (`confirm=true`), `list_runtime_testing_runs`, `get_runtime_testing_run`. |
 | Ecosystem Agent | `claude-operator` | Platform | wired | In-app Workbench operator at `/assistant`. Uses in-process MCP (session JWT, no public key). External clients attach over HTTP `POST /mcp` instead. Model traffic goes through Workbench `POST /v1/messages` to the default LLM. See [Claude Operator](/docs/workers/agent_framework/claude-agent). |
 | EcoGentic | `ecogentic` | Platform | wired | Customer conversational journeys (the platform for Conversational Agent configs). See [Journeys](/docs/workers/agent_framework/journeys). |
 
-Individual agent configuration records are private to the server running them. The product catalog above and the [MCP tool list](/docs/workers/mcps) remain the public surface.
+## Where to find agents in Workbench
 
-## Discovery and operator APIs
-
-| Surface | URL / path | Auth |
+| Surface | Path | Auth |
 | --- | --- | --- |
-| Product catalog UI | `https://me.ecosystem.ai/admin/agents` | Workbench session JWT |
-| Ecosystem Agent chat | `https://me.ecosystem.ai/assistant` | Session JWT; no public API key |
-| Readiness | `GET https://me.ecosystem.ai/api/v1/claude-agent/status` | JWT |
-| Operator / Campaign Management turns | `POST /api/v1/claude-agent/…` | JWT; private, not on the public catalog |
+| Agents catalog | `{WORKBENCH_URL}/admin/agents` (**Administration → Agents**) | Workbench session |
+| Ecosystem Agent chat | `{WORKBENCH_URL}/assistant` | Workbench session; no public API key |
+| Agent status | `GET {WORKBENCH_API}/api/v1/claude-agent/status` | Workbench JWT |
 
-## Other documented agents (not in the 13-row catalog)
+## Related agent products
 
-These capabilities are documented elsewhere; they are **not** additional rows in **Administration → Agents**.
+These are documented on their own pages and are **not** rows in **Administration → Agents**.
 
-- **Campaign Agent** — Campaign Management operator on Workbench, `tool_profile: campaign_management`. Uses a read-only Workbench MCP subset plus CM tools. Needs a Workbench public credential, not a private Grafana JWT. Documented in Campaign Management / Claude Agent guides.
-- **Data Agents** — A separate analytics product. Do not mix Data Agents specialist chats with Ecosystem Agent or EcoGentic. No public Data Agents chat or MCP URL was advertised on the live me / meserver / mewbserver / modelingserver hosts during catalog verification.
-- **Technical Assistant** — Modeling-server chat: `POST https://modelingserver.ecosystem.ai/api/modeling/assistant/technical-chat`. Platform JWT. Page-aware assistant with MCP-backed execution on the modeling host.
-- **Studio sessions** — Modeling-server studio chat: `POST https://modelingserver.ecosystem.ai/api/studio/sessions/{sessionId}/messages`. Platform JWT. Server-side intent routing and MCP tool execution.
+- **Campaign Agent** — the Campaign Management operator. It uses a read-only subset of Workbench MCP plus Campaign Management tools and needs a Workbench public credential. See [Claude Operator](/docs/workers/agent_framework/claude-agent).
+- **Data Agents** — a separate analytics product with its own specialist chats. See [Data Agents](/docs/modules/data_agents). Do not mix Data Agents chats with Ecosystem Agent or EcoGentic.
 
-No additional product-agent catalog was found on meserver or modelingserver beyond the modeling-server assistants above and the OpenAI-compatible model list (models, not agents). See [MCPs](/docs/workers/mcps) for model list endpoints.
+For the MCP tools these agents call, see [MCPs](/docs/workers/mcps).
 
 ---
 
@@ -27203,36 +27196,48 @@ Workers are integration and processing components around the Runtime and Server:
 
 Source: `docs/workers/mcps.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/mcps
-Summary: Workbench, Runtime, modeling-server, and Domain Catalog MCP surfaces — auth, endpoints, and live Workbench tool families
+Summary: Model Context Protocol (MCP) surfaces on ecosystem.Ai — Workbench MCP, Runtime builtin MCP, and the Runtime MCP sidecar, with endpoints, auth, and tool families
 
 # MCPs
 
-Several hosts expose MCP on the path `/mcp`. They are **not interchangeable**: a Workbench `ewb_public_…` key does not unlock Runtime scoring tools, and a modeling-server MCP OAuth token is not what MeWB accepts.
+ecosystem.Ai exposes MCP on the path `/mcp` in more than one place. The surfaces are **not interchangeable**: a Workbench `ewb_public_…` key does not unlock Runtime scoring tools, and the Runtime `MASTER_KEY` is not a Workbench key.
 
-| Surface | Doc depth |
-| --- | --- |
-| [Configuration → MCP](/docs/configuration/workbench_apis/mcp) | Workbench vs Runtime comparison, Cursor config, stdio harness |
-| [Runtime MCP](/docs/runtime/mcp) | Builtin Java MCP on the scoring engine |
+| Surface | Where it runs | Use it for | Details |
+| --- | --- | --- | --- |
+| **Workbench MCP** | Workbench API, `POST {WORKBENCH_API}/mcp` | Deployments, entities, enrichment, ontology, simulations, runtime testing, outreach | [Configuration → MCP](/docs/configuration/workbench_apis/mcp) |
+| **Runtime builtin MCP** | Every Runtime, `POST {RUNTIME_URL}/mcp` (0.9.7+) | Score, close the loop, campaign admin, runtime ontology | [Runtime → MCP Support](/docs/runtime/mcp) |
+| **Runtime MCP sidecar** | Optional Python image next to a Runtime | MLFlow model refresh and custom FastAPI routes | [Runtime → MCP Support](/docs/runtime/mcp) |
 
-**Mutating tools:** Workbench and related MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from discovery clients without an explicit operator ask.
+Replace `{WORKBENCH_API}` with your Workbench API base URL (local default `http://localhost:8001`) and `{RUNTIME_URL}` with your Runtime base URL (default port `8091`).
+
+**Mutating tools:** Workbench MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from a discovery client without an explicit operator request.
 
 ## Workbench MCP
 
-- **Name:** Workbench MCP (`ecosystem-workbench`)
-- **Live endpoints:** `POST https://mewbserver.ecosystem.ai/mcp` and `POST https://me.ecosystem.ai/mcp` (both return the same unauthenticated 401). Local default: `POST http://localhost:8001/mcp`.
-- **Transport:** Streamable HTTP. Docs describe MCP protocol 2026-07-28; the live server negotiated **`2025-11-25`** on initialize. Legacy SSE (`GET /mcp/sse/`, `POST /mcp/messages/`) is removed.
-- **Auth:** HTTP headers only, not a query parameter. One credential: `X-API-Key: ewb_public_…`, or `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer `. If Authorization already holds the public key, a JWT may be sent as `X-User-Token`. Mint keys under **Administration → API Keys → Public API Access**; a public key used alone on the gateway needs a linked internal API key. MeWB does **not** advertise MCP OAuth (well-known OAuth URLs on mewbserver also return the credential 401).
-- **Unauthenticated error (live):** HTTP 401, `Content-Type: application/json`, body exactly `{"detail":"Missing credential. Send Authorization: Bearer <jwt> or X-API-Key: ewb_public_..."}`.
-- **What it does:** Operator and catalog access to deployments, entities, enrichment, outreach, ontology, runtime testing, simulations, and `call_endpoint` into `/api/v1` and `/public/v1`. Calls are logged to `mcp_access_log`.
-- **Live authenticated test:** `initialize` HTTP 200, `notifications/initialized` HTTP 202, `tools/list` HTTP 200. Server: **Ecosystem Workbench** 1.0.0. **`tools/list` returned 97 tools.** Server instructions: with no catalog agent selected, every tool is available; the operator can `list agents`, `use <agent id>`, then `clear` (`list_catalog_agents`, `select_catalog_agent`, `clear_catalog_agent`); how-to questions use `explain_catalog_agent`. Resource mentioned by the server: `ecosystem://agents`.
-- **Documented resources (not separately listed in that `tools/list` response):** `ecosystem://deployments`, `ecosystem://deployment/{name}`. Per-deployment snippets: `GET /api/v1/deployments/{name}/mcp`.
-- **Related:** REST info (JWT) `GET /api/v1/mcp/`. In-process mode is the Ecosystem Agent at `/assistant` (session JWT, no public key). stdio harness: Python package `ecosystem_workbench_mcp` for Hermes / desktop. Cursor config uses a `headers` map on the `/mcp` URL.
-- **Health (open):** `GET https://mewbserver.ecosystem.ai/public/v1/health` → `{"status":"healthy","version":"1.0.0"}`.
-- **Catalog UI:** [https://mewbserver.ecosystem.ai/](https://mewbserver.ecosystem.ai/).
+- **Endpoint:** `POST {WORKBENCH_API}/mcp`. Local default: `POST http://localhost:8001/mcp`.
+- **Transport:** Streamable HTTP. The legacy SSE endpoints (`GET /mcp/sse/`, `POST /mcp/messages/`) are removed.
+- **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer `. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. See [API Keys](/docs/configuration/workbench_apis/keys).
+- **Missing credential:** HTTP 401 with a JSON `detail` message that names the accepted headers.
+- **Resources:** `ecosystem://deployments`, `ecosystem://deployment/{name}`, `ecosystem://agents`. Per-deployment client snippets: `GET /api/v1/deployments/{name}/mcp`.
+- **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/workers/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
+- **In-app mode:** the [Ecosystem Agent](/docs/workers/agent_framework/claude-agent) at `/assistant` uses the same tools in-process with the session JWT. External clients attach over HTTP.
 
-### Live Workbench tools (97)
+Example client configuration (any MCP client that supports Streamable HTTP with headers):
 
-Grouped by family from live `tools/list`:
+```json
+{
+  "mcpServers": {
+    "ecosystem-workbench": {
+      "url": "{WORKBENCH_API}/mcp",
+      "headers": { "X-API-Key": "ewb_public_<your-key>" }
+    }
+  }
+}
+```
+
+### Workbench tool families
+
+The exact tool list depends on your Workbench version. Call `tools/list` to see what your server exposes.
 
 **Catalog and environment:** `list_api_catalog`, `describe_environment`, `call_endpoint`
 
@@ -27262,86 +27267,26 @@ Grouped by family from live `tools/list`:
 
 ## Runtime builtin MCP
 
-- **Name:** Runtime builtin MCP (Java `ecosystem-runtime`, 0.9.7+)
-- **Endpoint:** `POST {RUNTIME_BASE}/mcp` — typically port `8091`. Example: `POST http://localhost:8091/mcp`. **No hosted public Runtime MCP URL was found** on me, meserver, mewbserver, or modelingserver. Clients must point at the customer’s Runtime host.
-- **Transport:** JSON-RPC on `POST /mcp`. Send `Accept: application/json, text/event-stream`. Supports legacy (2024-11-05) and modern (2026-07-28, including `server/discover`). Per-request SSE is allowed; deprecated `GET /mcp` + `POST /mcp/message` still exists for old clients.
-- **Auth:** Read-only tools (`tools/list`, `listCampaigns`, ontology validators, `invoke`, `response`) work without a key unless Spring `--security` is enabled. Mutating tools (`campaignCreate`, `campaignDelete`, `generateClass`, `updateProperties*`, `learningTrigger`) need Runtime `MASTER_KEY` as `X-API-KEY` or `Authorization: Bearer {MASTER_KEY}`. That key is **not** a Workbench `ewb_public_…` key.
-- **What it does:** Score campaigns and close the learning loop: `listCampaigns` → `validateInvokeRequest` → `invoke` → `validateResponseRequest` → `response`. Also campaign admin, runtime ontology, and `askAboutAlgorithms`.
-- **Tools (docs):** Scoring and campaigns — `listCampaigns`, `invoke`, `response`, `updateProperties`, `updatePropertiesJson`, `generateClass`, `campaignCreate`, `campaignGet`, `campaignDelete`, `configGet`, `learningTrigger`. Ontology — `lookupRuntimeConcept`, `getClosedLoopRecipe`, `validateInvokeRequest`, `validateResponseRequest`. Algorithms — `askAboutAlgorithms`. Resources include `ecosystem://campaigns`, `ecosystem://config`, `ontology://runtime`, `ecosystem://algorithms/selection-guide`.
-- **REST equivalents:** `POST {RUNTIME_BASE}/invocations`, `POST {RUNTIME_BASE}/response`, plus `/ontology/runtime` catalog and validators.
+- **Endpoint:** `POST {RUNTIME_URL}/mcp` on the same port as `/invocations` (default `8091`). Example: `POST http://localhost:8091/mcp`. Point clients at your own Runtime host.
+- **Transport:** JSON-RPC on `POST /mcp`. Send `Accept: application/json, text/event-stream`. Supports MCP 2024-11-05 and 2026-07-28 (including `server/discover`). The deprecated `GET /mcp` + `POST /mcp/message` pair remains for older clients.
+- **Auth:** read-only tools (`tools/list`, `listCampaigns`, ontology validators, `invoke`, `response`) work without a key unless Runtime security is enabled. Mutating tools (`campaignCreate`, `campaignDelete`, `generateClass`, `updateProperties*`, `learningTrigger`) need the Runtime `MASTER_KEY` as `X-API-KEY` or `Authorization: Bearer <MASTER_KEY>`.
+- **Closed loop:** `getClosedLoopRecipe` → `listCampaigns` → `validateInvokeRequest` → `invoke` → `validateResponseRequest` → `response`.
+- **Tools:** scoring and campaigns — `listCampaigns`, `invoke`, `response`, `updateProperties`, `updatePropertiesJson`, `generateClass`, `campaignCreate`, `campaignGet`, `campaignDelete`, `configGet`, `learningTrigger`. Ontology — `lookupRuntimeConcept`, `getClosedLoopRecipe`, `validateInvokeRequest`, `validateResponseRequest`. Algorithms — `askAboutAlgorithms`.
+- **Resources:** `ecosystem://campaigns`, `ecosystem://config`, `ontology://runtime`, `ecosystem://algorithms/selection-guide`.
+- **REST equivalents:** `POST {RUNTIME_URL}/invocations`, `POST {RUNTIME_URL}/response`, and the `/ontology/runtime` catalog and validators. See [API Access](/docs/runtime/access).
 
 ## Runtime MCP sidecar
 
-- **Name:** Runtime MCP sidecar
-- **Image:** `ecosystemai/ecosystem-runtime-mcp` (example tag `arm64`)
-- **Endpoint:** FastAPI `/mcp` on the sidecar port (default `8092`). Not the Java JSON-RPC server and not Workbench MCP. **No public hosted sidecar URL** was found on the four live hosts checked.
-- **What it does:** MLFlow model download into Runtime (`/refresh`) and custom FastAPI routers compiled from a Workbench deployment API tab. OpenAPI at `/docs`.
-- **Auth / env:** Configured with `RUNTIME_URL`, `PORT`, `MLFLOW_TRACKING_URI`, `RUNTIME_CONFIG`, `MONGO_CONNECT`. Auth follows that sidecar deployment; it is not the Workbench public-key scheme.
+- **Image:** `ecosystemai/ecosystem-runtime-mcp` (`latest` or `arm64`).
+- **Endpoint:** FastAPI `/mcp` on the sidecar port (default `8092`). OpenAPI at `/docs`. This is not the Java JSON-RPC server and not Workbench MCP.
+- **What it does:** downloads MLFlow models into the Runtime (`/refresh`) and serves custom FastAPI routers compiled from a Workbench deployment's API tab. See [MLFlow Integration](/docs/runtime/mlflowintegration).
+- **Configuration:** `RUNTIME_URL`, `PORT`, `MLFLOW_TRACKING_URI`, `RUNTIME_CONFIG`, `MONGO_CONNECT`. Auth follows your sidecar deployment; it does not use Workbench public keys.
 
-## Modeling-server MCP (Data, AI, Modeling, Algorithms)
+## Related
 
-Host: [https://modelingserver.ecosystem.ai/api/](https://modelingserver.ecosystem.ai/api/) (OpenAPI 3.1, platform version 0.7.9). Base path `/api`. The same path set exists on [https://meserver.ecosystem.ai/](https://meserver.ecosystem.ai/) (`/api/mcp/…`), but meserver’s OAuth discovery currently advertises `http://localhost:3002/api`, which is not usable for external clients. **Prefer modelingserver for OAuth metadata.**
-
-Unauthenticated calls to these MCP paths return **HTTP 403** with an empty body (not MeWB’s JSON 401). OpenAPI marks a global JWT security scheme. MCP clients should use **MCP OAuth** (bearer token in the Authorization header) or a platform JWT. Scopes: `mcp:tools`, `mcp:read`, `mcp:write`. Bearer method: header only.
-
-| Name | What it does (OpenAPI tag) | Primary endpoints (prefix `https://modelingserver.ecosystem.ai/api`) |
-| --- | --- | --- |
-| MCP: Data Server | MongoDB, data munging, and transformations | `GET /mcp/data/info`, `GET /mcp/data/health`, `POST /mcp/data/tools/list`, `POST /mcp/data/tools/call`, SSE `GET\|POST /mcp/data/sse`, `POST /mcp/data/message` |
-| MCP: AI Server | Chat, embeddings, and predictions | `GET /mcp/ai/info`, `GET /mcp/ai/health`, `POST /mcp/ai/tools/list`, `POST /mcp/ai/tools/call`, SSE `GET\|POST /mcp/ai/sse`, `POST /mcp/ai/message` |
-| MCP: Modeling Server | UML modeling, code generation, and cloud deployment | Streamable HTTP JSON-RPC at `POST /mcp/modeling` (session id in `Mcp-Session-Id`); also `GET /mcp/modeling/info`, `GET /mcp/modeling/health`, `POST /mcp/modeling/tools/list`, `POST /mcp/modeling/tools/call`, SSE `GET\|POST /mcp/modeling/sse`, `POST /mcp/modeling/message` |
-| MCP: Algorithms Server | ML algorithms, forecasting, and pipeline processing | `GET /mcp/algorithms/info`, `GET /mcp/algorithms/health`, `POST /mcp/algorithms/tools/list`, `POST /mcp/algorithms/tools/call`, SSE `GET\|POST /mcp/algorithms/sse`, `POST /mcp/algorithms/message` |
-
-Live `/info` and `/health` were not readable without a token (403), so **individual tool names were not listed** from the running modeling MCP servers.
-
-## MCP OAuth (modeling / ecosystem-server)
-
-This is **not** Workbench MCP auth.
-
-- **Discovery:** [https://modelingserver.ecosystem.ai/api/.well-known/oauth-authorization-server](https://modelingserver.ecosystem.ai/api/.well-known/oauth-authorization-server) (200)
-- **Protected resource:** [https://modelingserver.ecosystem.ai/api/.well-known/oauth-protected-resource](https://modelingserver.ecosystem.ai/api/.well-known/oauth-protected-resource) (200)
-- **Issuer / resource:** `https://modelingserver.ecosystem.ai/api`
-- **Authorize:** `https://modelingserver.ecosystem.ai/api/oauth/authorize` (OAuth 2.1 authorization code + PKCE S256)
-- **Token:** `https://modelingserver.ecosystem.ai/api/oauth/token` (grants: `authorization_code`, `refresh_token`; client auth: `client_secret_post`, `client_secret_basic`, `none`)
-- **Register:** `https://modelingserver.ecosystem.ai/api/oauth/register` (RFC 7591 dynamic client registration)
-- **Scopes:** `mcp:tools`, `mcp:read`, `mcp:write`
-- **Token use:** `Authorization: Bearer <access_token>` against the modeling MCP resources above
-- **Docs:** [https://modelingserver.ecosystem.ai/api/docs](https://modelingserver.ecosystem.ai/api/docs)
-
-**meserver OAuth caveat:** `https://meserver.ecosystem.ai/api/.well-known/oauth-authorization-server` returns 200 but names issuer and endpoints at `http://localhost:3002/api`. Do not point external clients at those localhost URLs.
-
-## Domain Catalog MCP
-
-- **Endpoints:** `POST https://ontology.ecosystem.ai/catalog/mcp` and `POST https://ontology.ecosystem.ai/data/mcp`
-- **Live check:** GET returns HTTP 405 with `Allow: POST` and `{"detail":"Method Not Allowed"}`, so the POST MCP routes exist. Authenticated `tools/list` was not run in catalog verification. Earlier code review found no inbound auth on these routes (CORS only); treat that as unverified against a live POST.
-- **What it does:** Domain Catalog / data ontology MCP used with the ontology download surface on ontology.ecosystem.ai. Related public (no JWT) modeling-server catalog APIs are tagged “Modeling: Domain Catalog” in the OpenAPI spec.
-
-## OpenAI-compatible model list and LLM gateway
-
-`GET /v1/models` is OpenAI-compatible.
-
-| Host | List endpoint (live) | Auth observed on GET | Models returned |
-| --- | --- | --- | --- |
-| Workbench app gateway | `GET https://me.ecosystem.ai/api/v1/models` and `GET https://me.ecosystem.ai/v1/models` (both 200) | Open on GET | `qwen.qwen3-coder-next` (`owned_by`: bedrock) |
-| MeWB catalog host | `GET https://mewbserver.ecosystem.ai/v1/models` | HTTP 401, same missing-credential message as Workbench MCP | Not listed without a Workbench JWT or public key |
-| meserver | `GET https://meserver.ecosystem.ai/api/v1/models` (200). `GET /v1/models` is 404; `GET /api/models` is 403 | Open on the `/api/v1/models` path | 35 models: `ecosystem.Ai`, `ecogentic-1.0`, plus Ollama models `nomic-embed-text:latest`, `gemma4:31b-mlx`, `qwen3.8:27b`, `qwen3.8:27b-mlx`, `qwen38-27b-m1-64k:latest`, `gemma4-64k:latest`, `sebdg/emotional_llama:latest`, `granite3.2-vision:2b`, `mistral-small3.2:latest`, `phi4-reasoning:latest`, `gpt-oss:20b`, `muse-glimmer:30b-mlx`, `qwen3.6:35b-a3b-coding-nvfp4`, `qwen3.6:latest`, `gemma4:31b`, `qwen3.6:27b`, `qwen3.6:35b-a3b-nvfp4`, `phi3:mini`, `mistral-small3.1:24b`, `llama3.1:latest`, `llama3.2:latest`, `qwen3:14b`, `mistral:latest`, `llama3.2-vision:11b`, `gemma3:12b`, `phi4:14b`, `deepseek-r1:8b`, `mistral:7b`, `phi3:3.8b`, `deepscaler:1.5b`, `deepseek-coder:6.7b`, `deepseek-coder-v2:16b`, `deepseek-r1:14b` |
-| modelingserver | `GET https://modelingserver.ecosystem.ai/api/v1/models` (200). `GET /api/models` is 403 | Open on the `/api/v1/models` path | `ecosystem.Ai`, `ecogentic-1.0` |
-
-Related LLM endpoints on modelingserver (documented; POST not tested in catalog compile):
-
-- `POST https://modelingserver.ecosystem.ai/api/v1/chat/completions` — OpenAI chat completions (streaming and non-streaming)
-- `POST https://modelingserver.ecosystem.ai/api/v1/responses` — OpenAI Responses API compatibility
-- `POST https://modelingserver.ecosystem.ai/api/v1/messages` — Anthropic Messages compatibility
-- `POST https://modelingserver.ecosystem.ai/api/v1/embeddings` — OpenAI embeddings (forwarded to Ollama `/api/embed`)
-- `POST https://modelingserver.ecosystem.ai/api/modeling/llm/chat/completions` — metered completions; docs say JWT and usage recording
-
-On Workbench, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/messages` uses the Workbench default LLM.
-
-## Gaps (label explicitly)
-
-- Authenticated Workbench `initialize` and `tools/list` succeeded against `POST https://mewbserver.ecosystem.ai/mcp` with a Workbench public key in the `X-API-Key` header: HTTP 200 / 202 / 200, **97 tools**, server protocol `2025-11-25`. `POST https://me.ecosystem.ai/mcp` was not re-tested with this key (it previously returned the same unauthenticated 401 as mewbserver).
-- Modeling Data / AI / Algorithms / Modeling **tool names were not live-listed** (403 without a token).
-- **No public Runtime or sidecar MCP host** is published on the four ecosystem.ai hosts checked.
-- Campaign Outreach Agent and Network Selector Agent appear in the live product catalog; see [Agents](/docs/workers/agents) for operator context.
+- [Agents](/docs/workers/agents) — the product agent catalog that uses these tools
+- [Public APIs](/docs/configuration/workbench_apis/public) — the REST gateway behind `call_endpoint`
+- [Ontology for agents](/docs/ontology/agents) — ground tool calls before invoke and response
 
 ---
 
@@ -27994,7 +27939,7 @@ Workbench **`2.0.3`** (build **`3216`**) pinning Runtime **`0.9.7.0`**, Server *
 - **[CPR Feature Store](/docs/configuration/cpr_feature_store)** (Runtime flatten for Two-Tower / LoRA)
 - **Personality Drift** analytics and built-in dashboard templates (`personality_drift`, `campaign_measurement`)
 - **Single-credential** public API and HTTP MCP auth (public key **or** JWT)
-- **Streamable-HTTP-only** Workbench MCP (legacy SSE removed); admin-published MCP tools, prompts, and `mcp_access_log` audit
+- **Streamable-HTTP-only** Workbench MCP (legacy SSE removed); admin-published MCP tools, prompts, and an MCP access audit log
 - **Campaign Outreach Agent** and outreach MCP tools
 - **Ontology** catalog updates
 
