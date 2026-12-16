@@ -43,6 +43,8 @@ const permanentRedirects = [
   ['/docs/local/docker', '/docs/quick_start/local_setup'],
   ['/docs/quick_start/marketplace', '/docs/marketplace'],
   ['/docs/workers/agents', '/docs/configuration/workbench_apis/agents'],
+  ['/docs/runtime/model_convergence', '/docs/user_guides/model_convergence'],
+  ['/docs/configuration/algorithms/baysianprobabilistic', '/docs/configuration/algorithms/bayesianprobabilistic'],
 ]
 
 const withNextra = nextra({
