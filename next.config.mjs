@@ -39,6 +39,9 @@ const permanentRedirects = [
   ['/docs/documentation', '/docs'],
   ['/docs/documentation/:path*', '/docs'],
   ['/README', '/docs'],
+  ['/docs/local', '/docs/quick_start/local_setup'],
+  ['/docs/local/docker', '/docs/quick_start/local_setup'],
+  ['/docs/quick_start/marketplace', '/docs/marketplace'],
 ]
 
 const withNextra = nextra({

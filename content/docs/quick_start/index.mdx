@@ -17,7 +17,7 @@ import {
 
 # Quick Start
 
-Get from zero to a ranked offer and a recorded response. Workbench configures campaigns; the **Runtime** (Client Pulse Responder) scores them in real time. Learning only happens if you close the loop.
+Get from zero to a ranked offer and a recorded response in four steps: install, log in, create and push a deployment, then score and close the loop. Workbench configures campaigns; the **Runtime** (Client Pulse Responder) scores them in real time. Learning only happens if you close the loop.
 
 <Callout type="info" title="Try before you install">
 Hosted demo: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai). Point the [Runtime Dashboard](/docs/runtime/dashboard) **Runtime URL** at that host (or at your local Runtime on **8091** / **8099**) and Invoke a campaign.
@@ -36,7 +36,57 @@ Current Workbench train: **2.0.3** (pins Runtime **0.9.7.0**, Server **0.7.9.0**
 
 Product differences live in **plugins and properties**, not `if (product == …)` in the Runtime. See [architecture](/docs/runtime).
 
-## Closed loop (required)
+All image tags, chart versions and default ports: [Versions & Images](/docs/quick_start/versions).
+
+## Step 1. Install the stack
+
+<GuideCardGrid columns={2}>
+  <GuideCard
+    href="/docs/quick_start/local_setup"
+    title="Local setup"
+    description="Clone the compose repo, Docker Desktop, start.sh."
+    icon={<Zap className="h-5 w-5" strokeWidth={1.75} />}
+  />
+  <GuideCard
+    href="/docs/marketplace"
+    title="Marketplace"
+    description="AWS, Azure and Google Cloud Marketplace installs."
+    icon={<Cloud className="h-5 w-5" strokeWidth={1.75} />}
+  />
+  <GuideCard
+    href="/docs/quick_start/docker"
+    title="Docker Compose"
+    description="Service map: Workbench, Server, Runtime, Notebooks."
+    icon={<Server className="h-5 w-5" strokeWidth={1.75} />}
+  />
+  <GuideCard
+    href="/docs/quick_start/kubernetes"
+    title="Kubernetes / OpenShift"
+    description="Cluster install and environment maps."
+    icon={<Boxes className="h-5 w-5" strokeWidth={1.75} />}
+  />
+</GuideCardGrid>
+
+Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShift](/docs/quick_start/openshift). After containers are up: [Post-install](/docs/quick_start/post_install).
+
+<Callout type="warning" title="Keys and secrets">
+Copy `ecosystem_env.txt` to `.env`. Set `ECOSYSTEM_API_KEY` (license). `OPENAI_API_KEY` is only needed for generative paths. Do not commit `.env`.
+</Callout>
+
+## Step 2. Log in
+
+Open Workbench on port **80** (local) or your Workbench URL (Marketplace). A local Docker Compose install starts with `admin@ecosystem.ai` / `password`; change it immediately. Platform 2.0 installs use the initial admin password you set at install. Then follow [Post Install](/docs/quick_start/post_install) to set up Notebooks and Grafana.
+
+## Step 3. Create a project and push a deployment
+
+1. In Workbench, create or open a **project** and **deployment**. See [Projects](/docs/user_guides/recommender/projects) and [Deployments](/docs/configuration/deployment).
+2. Choose predictor type: Dynamic Engagement (named `approach` / `sub_approach`), static H2O, or Two-Tower (`predictor.model.type=similarity` — not a bandit approach). Catalog: [Algorithms](/docs/configuration/algorithms).
+3. Set pre-score / post-score / reward plugins. Single-class custom Java can **Compile** (JIT `/generateClass` from Runtime 0.9.6.0). Multi-class plugins still need a build pipeline.
+4. **Push** the deployment to the Runtime ([Push Your Deployment](/docs/runtime/deployment)). Confirm `/ping` and the campaign on the dashboard.
+
+Do not invent algorithm IDs. Python `create_online_learning(..., algorithm="ecosystem_rewards")` is a **document type**, not the scoring `approach`.
+
+## Step 4. Score and close the loop
 
 ```
 Your app or dashboard
@@ -73,7 +123,7 @@ Full contract: [API Access](/docs/runtime/access).
 
 ![Runtime Dashboard — invoke a campaign and accept an offer](/images/runtime/dashboard.png)
 
-## First score (after install, or on the demo)
+### First score
 
 1. Open the [Runtime Dashboard](/docs/runtime/dashboard). Default Runtime port is **8091** (local `run_local.sh` often **8099**).
 2. Pick an **ACTIVE** campaign, set customer / channel / number of offers, **Invoke**.
@@ -105,41 +155,6 @@ Full contract: [API Access](/docs/runtime/access).
 
 ![Campaign Testing — properties-driven BDD report](/images/runtime/campaign-testing.png)
 
-## Install the stack
-
-<GuideCardGrid columns={2}>
-  <GuideCard
-    href="/docs/quick_start/local_setup"
-    title="Local setup"
-    description="Clone the compose repo, Docker Desktop, start.sh."
-    icon={<Zap className="h-5 w-5" strokeWidth={1.75} />}
-  />
-  <GuideCard
-    href="/docs/quick_start/marketplace"
-    title="Marketplace"
-    description="AWS or Azure listings for platform and modules."
-    icon={<Cloud className="h-5 w-5" strokeWidth={1.75} />}
-  />
-  <GuideCard
-    href="/docs/quick_start/docker"
-    title="Docker Compose"
-    description="Service map: Workbench, Server, Runtime, Notebooks."
-    icon={<Server className="h-5 w-5" strokeWidth={1.75} />}
-  />
-  <GuideCard
-    href="/docs/quick_start/kubernetes"
-    title="Kubernetes / OpenShift"
-    description="Cluster install and environment maps."
-    icon={<Boxes className="h-5 w-5" strokeWidth={1.75} />}
-  />
-</GuideCardGrid>
-
-Longer local guide: [Local Installation](/docs/local). Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShift](/docs/quick_start/openshift). After containers are up: [Post-install](/docs/quick_start/post_install).
-
-<Callout type="warning" title="Keys and secrets">
-Copy `ecosystem_env.txt` to `.env`. Set `ECOSYSTEM_API_KEY` (license). `OPENAI_API_KEY` is only needed for generative paths. Do not commit `.env`.
-</Callout>
-
 ## Ports (typical)
 
 | Surface | Port | Notes |
@@ -162,15 +177,6 @@ There are **three** MCP-related surfaces. They share the path `/mcp` but are not
 | Workbench MCP | Workbench API **8001** `POST /mcp` | Deployments, enrichment, operator tools |
 | Runtime MCP sidecar | Optional Python image | MLFlow refresh, custom FastAPI |
 
-## Configure a campaign
-
-1. In Workbench, create or open a **project** and **deployment**.
-2. Choose predictor type: Dynamic Engagement (named `approach` / `sub_approach`), static H2O, or Two-Tower (`predictor.model.type=similarity` — not a bandit approach). Catalog: [Algorithms](/docs/configuration/algorithms).
-3. Set pre-score / post-score / reward plugins. Single-class custom Java can **Compile** (JIT `/generateClass` from Runtime 0.9.6.0). Multi-class plugins still need a build pipeline.
-4. **Push** the deployment to the Runtime. Confirm `/ping` and the campaign on the dashboard.
-
-Do not invent algorithm IDs. Python `create_online_learning(..., algorithm="ecosystem_rewards")` is a **document type**, not the scoring `approach`.
-
 ## Agents
 
 Runtime **0.9.7+** exposes ontology REST (`GET /ontology/runtime/...`) and MCP tools so agents validate payloads before scoring.
@@ -181,7 +187,7 @@ Walkthrough: [Ontology for agents](/docs/ontology/agents). Prompts such as `runt
 
 ## What 0.9.7 / Workbench 2 added
 
-Use these after the stack is up — they are the operator surfaces that used to be missing from this page.
+Use these operator surfaces after the stack is up.
 
 | Capability | Where |
 | --- | --- |
