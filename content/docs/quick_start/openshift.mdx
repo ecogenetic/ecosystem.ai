@@ -355,7 +355,7 @@ oc expose svc pythonserver --port=8010
 
 ## Workbench and Runtime Deployments
 
-The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. In this case we start up the workbench on port 8008.
+The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. Workbench 2 (`ecosystem-workbench2`) listens on port 5270.
 
 A single runtime Deployment is created. Separate Deployments should be created for each use case that needs to be pushed to a runtime. The replica count is not specified in the runtime Deployment, this assumes that a HorizontalPodAutoscaler will be created for the runtime. Alternatively the replica count can be set at a volume that can handle the anticipated load.
 
@@ -369,8 +369,8 @@ metadata:
 data:  
   default.conf: |
     server {
-        listen 8008 default_server;
-        listen [::]:8008 default_server;
+        listen 5270 default_server;
+        listen [::]:5270 default_server;
 
         root /usr/share/nginx/html;
 
@@ -393,21 +393,21 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ecosystem-workbench
+  name: ecosystem-workbench2
   namespace: ecosystem
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: ecosystem-workbench
+      app: ecosystem-workbench2
   template:
     metadata:
       labels:
-        app: ecosystem-workbench
+        app: ecosystem-workbench2
     spec:
       containers:
-      - name: ecosystem-workbench
-        image: docker.io/ecosystemai/ecosystem-workbench:latest
+      - name: ecosystem-workbench2
+        image: docker.io/ecosystemai/ecosystem-workbench2:amd64
         volumeMounts:
         - name: nginx-config
           mountPath: "/etc/nginx/conf.d"
@@ -426,7 +426,7 @@ spec:
                 name: ecosystem-env
                 key: WORKBENCH_PORT
         ports:
-          - containerPort: 8008
+          - containerPort: 5270
             name: http
       volumes:
       - name: nginx-config
@@ -495,8 +495,8 @@ spec:
 ```bash
 oc apply -f workbench-runtime-deployment-openshift.yaml
 
-oc expose deployment ecosystem-workbench --port=8008
-oc expose svc ecosystem-workbench --port=8008
+oc expose deployment ecosystem-workbench2 --port=5270
+oc expose svc ecosystem-workbench2 --port=5270
 
 oc expose deployment ecosystem-runtime1 --port=8091
 oc expose svc ecosystem-runtime1 --port=8091

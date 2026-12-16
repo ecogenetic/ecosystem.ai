@@ -4,7 +4,7 @@ import { generateStaticParamsFor } from 'nextra/pages'
 const siteUrl = 'https://developer.ecosystem.ai'
 
 /** Utility and unpublished pages kept out of the sitemap. */
-const EXCLUDED = ['404', 'pricing', 'subscribe', 'unsubscribe']
+const EXCLUDED = ['404', 'subscribe', 'unsubscribe']
 
 /** Pre-render at build time; URL list comes from Nextra static params. */
 export const dynamic = 'force-static'
