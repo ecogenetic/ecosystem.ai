@@ -43,7 +43,7 @@ const menuItems: {
       },
       {
         name: 'Local Install',
-        href: '/docs/local',
+        href: '/docs/quick_start/local_setup',
       },
     ],
   },

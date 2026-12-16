@@ -1,7 +1,6 @@
 export default {
   index: 'Get Started',
   quick_start: 'Quick Start',
-  local: 'Local Installation',
   marketplace: 'Marketplace Apps',
   configuration: 'Configuration',
   user_guides: 'User Guides',
