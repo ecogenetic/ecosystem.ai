@@ -55,7 +55,7 @@
   <text x="475" y="412" font-size="11" fill="#151515">• H2O AutoML (:54321)</text>
 
   <rect x="680" y="335" width="205" height="95" rx="6" fill="#FFFFFF" stroke="#003B5C" stroke-width="1.5"/>
-  <text x="695" y="358" font-size="13" font-weight="bold" fill="#003B5C">ecosystem-workbench</text>
+  <text x="695" y="358" font-size="13" font-weight="bold" fill="#003B5C">ecosystem-workbench2</text>
   <text x="695" y="378" font-size="11" fill="#151515">• React Operator SPA (:5270)</text>
   <text x="695" y="395" font-size="11" fill="#151515">• FastAPI Backend (:8001)</text>
   <text x="695" y="412" font-size="11" fill="#151515">• Public API (:8004)</text>

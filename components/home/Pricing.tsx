@@ -490,17 +490,7 @@ export default function Pricing({ isPricingPage = false }: { isPricingPage?: boo
             </div>
             <PricingFAQ />
           </>
-        ) : (
-          <>
-            <div className="text-center mt-10">
-              For a detailed comparison and FAQ, see our{' '}
-              <Link href="/pricing" className="underline">
-                pricing page
-              </Link>
-              .
-            </div>
-          </>
-        )}
+        ) : null}
       </div>
     </HomeSection>
   )

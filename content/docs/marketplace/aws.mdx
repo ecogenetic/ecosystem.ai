@@ -32,6 +32,8 @@ The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or
 
 ## Option B: Install into an Existing Amazon EKS Cluster via Helm
 
+Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing and use the chart version it publishes for your subscription.
+
 ```bash
 # 1. Authenticate Helm to AWS Marketplace ECR
 aws ecr get-login-password --region us-east-1 | \
@@ -40,7 +42,6 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
-  --version 2.0.28 \
   --namespace ecosystem --create-namespace \
   --set-string global.masterKey="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
