@@ -1,20 +1,14 @@
----
-title: Intro
-description: Comprehensive guide on how to contribute to our documentation
----
+# Contributing
 
-# Contributing to the Documentation
+This guide was previously published on the site at /docs/documentation. It now lives in the repository so the public docs stay focused on the product.
 
 Contributions to the documentation are welcome! This guide explains how to contribute to the ecosystem.Ai documentation by writing and formatting new documentation. Our website is built with Nextra 3 and our docs use the `.mdx` format (augmented markdown).
 
 ### When to Write a Doc vs. a Blog Post
 
-<Callout type="info" title="Blog vs Docs">
-Consider publishing a blog post when a document is an extension of an existing one, relates to a specific situation, or requires external maintenance (features not actively used by the team).
-
-**See: [Contributing to Blog](/blog/2024-04-17_blog_guide)**
-
-</Callout>
+> **Blog vs Docs**
+>
+> Consider publishing a blog post when a document is an extension of an existing one, relates to a specific situation, or requires external maintenance (features not actively used by the team).
 
 ## Creating New Documents
 
@@ -32,16 +26,16 @@ To create a new document:
   - Use `##` for main sections.
   - Use `###` for sub-sections within a section.
 - Use `**` to make text **bold** and highlight important information (do not use in place of a heading).
-- Use URL paths to link to other documents (e.g., `/docs/documentation` points the current [doc](/docs/documentation)).
+- Use URL paths to link to other documents (e.g., `/docs/documentation` points the current [doc](https://developer.ecosystem.ai/docs)).
 - You can use HTML, TS, and JS to add additional features to a document.
 - Ensure any HTML has closing tags (e.g., `<img src="" />` or `<a href="link"></a>`).
 - Do not use HTML comments; instead, use [Markdown comments](https://gist.github.com/jonikarppinen/47dc8c1d7ab7e911f4c9?permalink_comment_id=4272770#gistcomment-4272770) **only if the text is actually hidden**.
 
 ### Docs Resources
 
-<Callout type="tip" title="Docs Resources">
-
-See some integrated components examples:
+> **Docs Resources**
+>
+> See some integrated components examples:
 
 - [Components Examples](/docs/documentation/examples)
 
@@ -50,8 +44,6 @@ For more information, refer to:
 - [Nextra](https://nextra.site/docs/docs-theme/start)
 - [Nextra 3](https://the-guild.dev/blog/nextra-3#intro)
 - [MDX](https://mdxjs.com/)
-
-</Callout>
 
 ## Document Metadata
 
@@ -80,7 +72,6 @@ Whenever possible, upload assets (e.g., images) to GitHub instead of storing the
 see the following example in action here: [User Guides](/docs/user_guides)
 
 ```mdx filename="Example"
-import Image from 'next/image'
 
 <div style={{padding: "20px", display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column"}}>
   <div className="image-light-theme">
@@ -95,27 +86,26 @@ import Image from 'next/image'
 
 ### How to Upload Images and Videos on GitHub
 
-<Callout title="Method A" emoji="🅰️" collapsible>
-    - Go to the ecosystem.Ai repository
+> **Method A**
+>
+> - Go to the ecosystem.Ai repository
     - Find a random conversation or PR
     - Paste an image from your clipboard into the text input box. It will automatically be converted into a URL.
     - Copy and paste the resulting URL in your document. (Then exit the page without actually posting the comment.😉)
 
     ![image](https://github.com/ecogenetic/developer/assets/32828263/c1612f93-a6c0-4af7-9965-9f83872cff00)
 
-</Callout>
-
-<Callout title="Method B" emoji="🅱️" collapsible>
-    - Upload directly from the web UI:
+> **Method B**
+>
+> - Upload directly from the web UI:
 
     ![image](https://github.com/ecogenetic/developer/assets/32828263/4f138ab4-31a5-4fae-a459-5335e5ff25a8)
 
-</Callout>
-
 ## Test the Docs
 
-<Callout type="warning" title="Before you submit">
-### Review carefully before submitting your PR
+> **Before you submit**
+>
+> ### Review carefully before submitting your PR
 
 Before submitting a PR for your blog post, **always** test to ensure everything looks and functions as intended.
 
@@ -131,4 +121,31 @@ Before submitting a PR for your blog post, **always** test to ensure everything 
 2. Start the dev server with `pnpm dev`
 3. Test the build by running `pnpm build` followed by `pnpm start`
 
-</Callout>
+## Authoring notes
+
+### Author profiles
+
+- Profiles located in `pages\authors`
+  - create a mdx file named with your authorid
+  - look at the other profiles for examples
+- Authors Profile pics in: `public\images\people`
+- Supported socials for authors (react-social-icons):
+  ![Socials](https://camo.githubusercontent.com/bb10ce76806a2db855ae9411682342b31f2857ce8ab62b8c0a46d3c3cdb77fdf/68747470733a2f2f7374617469632e72656163742d736f6369616c2d69636f6e732e636f6d2f726561646d652d696d6167652e706e67)
+
+### Changelogs/Blog Headers example
+
+⚠️ Title, Screenshot and author is automatically populated in the changelog/blog
+
+```markdown
+---
+date: 2024-04-01
+title: ecosystem.Ai v0.7.900
+description: The v0.7.900 release of ecosystem.Ai
+authorid: ecosystemai
+ogImage: /images/changelog/2024-04-01-v0.6.304.png
+---
+
+import { ChangelogHeader } from "@/components/changelog/ChangelogHeader";
+
+<ChangelogHeader />
+```

@@ -17,10 +17,6 @@ export default {
   workers: 'Workers',
   opensource: 'Open Source',
   ontology: 'Ontology',
-  contributing2: {
-    type: 'separator',
-  },
-  documentation: 'Documentation',
   other: {
     // "title": "Other",
     type: 'separator',

@@ -31,7 +31,7 @@ Different channels can be used to access the scores. This is useful when using t
 The number of responses to return. This is useful when using the API to return multiple scores. For data lookup options only one response is returned.
 
 #### Debug (optional)
-Add top-level `"debug": "true"` on `/invocations` to receive a sibling `debug` object with operator-facing `explanations`, pipeline errors, Mongo status, and sanitized params when scoring fails silently. Workbench Test renders those explanations. Use for developer diagnostics only — omit in production traffic. See [Runtime integration guide](https://github.com/ecogenetic/ecosystem-runtime/blob/main/ECOSYSTEM_INTEGRATION_RUNTIME.md#debug-response-opt-in).
+Add top-level `"debug": "true"` on `/invocations` to receive a sibling `debug` object with operator-facing `explanations`, pipeline errors, Mongo status, and sanitized params when scoring fails silently. Workbench Test renders those explanations. Use for developer diagnostics only — omit in production traffic.
 
 #### The `params` field
 `params` on `/invocations` is a JSON **string**, not a nested object. With the Score API selected, encode one of the following objects as that string (`"{}"` or `'{"input":[...],"value":[...]}'`).
