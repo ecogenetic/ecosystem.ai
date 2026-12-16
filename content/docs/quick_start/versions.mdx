@@ -1,6 +1,6 @@
 ---
 title: Versions & Images
-description: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions for AWS and Google Cloud, and the default ports, in one place.
+description: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions, the AWS Marketplace listing, and the default ports, in one place.
 ---
 
 import { Callout } from 'nextra/components'
@@ -26,11 +26,11 @@ Release notes: [Changelog](/changelog).
 
 ## Docker Compose (local install)
 
-The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags; the ARM64 file uses the `arm64` tags.
+The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags (Workbench: `amd64`); the ARM64 file uses the `arm64` tags (Workbench: `latest`). Workbench 2 is `ecosystem-workbench2`.
 
 | Service | x86 / Windows image | ARM64 image | Host ports |
 | --- | --- | --- | --- |
-| Workbench | `ecosystemai/ecosystem-workbench:latest` | `ecosystemai/ecosystem-workbench:arm64` | `80` |
+| Workbench | `ecosystemai/ecosystem-workbench2:amd64` | `ecosystemai/ecosystem-workbench2:latest` | `5270` |
 | Server (with MongoDB) | `ecosystemai/ecosystem-server:latest` | `ecosystemai/ecosystem-server:arm64` | `3001`, `54445`, `54321` |
 | Runtime | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
 | Notebooks | `ecosystemai/ecosystem-notebooks:latest` | `ecosystemai/ecosystem-notebooks:arm64` | `5111` (→ 8000), `8010` |
@@ -50,13 +50,15 @@ Environment variables for these files: [Docker Compose → Environment variables
 
 Pin a version tag (for example `0.9.7.0`) in production so a re-pushed `latest` does not change a running deployment.
 
+Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use them for new installs; use the tags above.
+
 ## Kubernetes and Helm (Platform 2.0.1)
 
 **ecosystem.Ai Platform 2.0** is application version **2.0.1**. Each cloud publishes its own chart version:
 
 | Target | Chart | Chart version | App version |
 | --- | --- | --- | --- |
-| AWS EKS | `oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform` | **2.0.28** | 2.0.1 |
+| AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
 | Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.5** | 2.0.1 |
 | Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
 

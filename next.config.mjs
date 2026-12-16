@@ -45,6 +45,7 @@ const permanentRedirects = [
   ['/docs/workers/agents', '/docs/configuration/workbench_apis/agents'],
   ['/docs/runtime/model_convergence', '/docs/user_guides/model_convergence'],
   ['/docs/configuration/algorithms/baysianprobabilistic', '/docs/configuration/algorithms/bayesianprobabilistic'],
+  ['/pricing', '/docs'],
 ]
 
 const withNextra = nextra({
