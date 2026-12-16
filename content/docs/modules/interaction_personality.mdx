@@ -1,0 +1,37 @@
+---
+title: Interaction Personality
+description: Score usage personalities from interaction events in Workbench — configurations, processing, event ingestion, and the public API.
+---
+
+import { Callout } from 'nextra/components'
+
+# Interaction Personality
+
+**Interaction Personality** scores a usage personality for each customer from their interaction events (for example app, web or USSD journeys). It sits next to [Spend Personality](/docs/modules/spend_personality) and [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium) under **Solutions** in Workbench.
+
+## In Workbench
+
+- **Path:** **Solutions → Interaction Personality** (`/interaction-personality`). Create a configuration with **New** (`/interaction-personality/new`) or edit one from the list.
+- **Configuration:** the editor sets the input collection and field names, the output collection, the interaction name, the visit timeout, success words, and the band thresholds and weights (sliders).
+- **Process:** reads the interaction events from MongoDB, splits them into visits using the visit timeout, and writes visit-duration and personality collections to the output database.
+
+The [Ecosystem Agent](/docs/configuration/workbench_apis/agents) can read and patch an open Interaction Personality form; you still **Save** it.
+
+## Configuration fields
+
+| Field | Meaning |
+| --- | --- |
+| `input` | Source database and collection, plus the campaign (interaction) field and customer field |
+| `output` | Destination for the duration and personality collections |
+| `interaction_name` | The interaction or journey to score |
+| `visit_timeout` | Gap that ends one visit and starts the next |
+| `success_words` | Event values that count as a successful outcome |
+| `thresholds` / `weights` | Band boundaries and weights used to assign the personality |
+
+## Public API
+
+All eight endpoints are on the Workbench public gateway under `/public/v1/interaction-personality` and need the scopes `interaction-personality:configs` and `interaction-personality:runs` (plus `jobs:read` to poll jobs). See [Public APIs → Interaction Personality](/docs/configuration/workbench_apis/public#interaction-personality) and create a key under [API Keys](/docs/configuration/workbench_apis/keys).
+
+<Callout type="info" title="Streaming events">
+Use `POST /public/v1/interaction-personality/events` to add events as they happen, and `POST /public/v1/interaction-personality/events/flush` when you need to be sure a customer's events are written before you call **process**.
+</Callout>
