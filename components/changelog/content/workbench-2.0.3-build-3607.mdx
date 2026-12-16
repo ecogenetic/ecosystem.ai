@@ -1,4 +1,4 @@
-Workbench **`2.0.3`** (build **`3607`**) pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. Earlier 2.0.3 notes: [Workbench 2.0.3 (build 3590)](/changelog/workbench-2.0.3-build-3590).
+Workbench **`2.0.3`** pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. Earlier 2.0.3 notes: [Workbench 2.0.3 (build 3590)](/changelog/workbench-2.0.3-build-3590).
 
 ## Images
 
@@ -11,10 +11,9 @@ Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docke
 
 - **Native `ecogentic-1.0` on chat completions.** `POST /v1/chat/completions` with `"model": "ecogentic-1.0"` and no `tools` runs an EcoGentic customer-journey conversation in Workbench and returns an OpenAI-format chat completion. `ecosystem.agent_id` and `ecosystem.agent_version` pick the agent; without `agent_id` the default EcoGentic agent is used. `ecosystem.user_id` must match the caller unless an admin credential sends the request for a customer. `stream: true` returns the completed reply as `chat.completion.chunk` events ([Private APIs](/docs/configuration/workbench_apis/private#ecogentic-journeys-on-post-v1chatcompletions)).
 
-## Sign-in and registration (ecosystem-server)
+## Registration email (ecosystem-server)
 
 - **Registration email settings.** The SMTP settings for the set-password email sent by public sign-up come from one environment variable, **`USER_EMAIL`**, holding a single JSON object. When it is set, `user.email` in `ecosystem.properties` is not read; the properties object is used only when `USER_EMAIL` is unset or blank. The separate per-field `EMAIL_*` variables are not read ([Docker Compose](/docs/quick_start/docker#registration-email-ecosystem-server)).
-- **Public sign-up does not open a session.** `POST /auth/sign-up` sends the set-password email and returns **201** with no token. If the email cannot be sent, nothing is saved and the response is **503**. An email that is already registered returns **409**. An account with no password set cannot log in until the password is set from the email.
 
 ## Workbench session
 
