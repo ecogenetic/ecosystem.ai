@@ -86,7 +86,7 @@ if (SimilarityScorer.isSimilarity(predictModelMojoResult, params)) {
 1. precomputed vector from the configured user embedding collection — a single
    indexed point read keyed by `run_id` and the configured customer key;
 2. otherwise, if `predictor.twotower.user.embed` is configured, a **live call**
-   to the PyTorch sidecar (`ApiModelClient.embed(...)`).
+   to the PyTorch sidecar (API model client embed call).
 
 Item vectors come from the configured item embedding collection, keyed by
 `run_id` and the configured offer key (or from an `embedding` field on the offer
@@ -157,7 +157,7 @@ the offer catalogue is finite and can be re-exported after training.
 Live embed calls carry explicit deadlines so a hung sidecar can never block
 `/invocations` threads: connect timeout 3s, read timeout 10s, overridable with
 the JVM flags `-Dembed.connect.timeout.ms` / `-Dembed.read.timeout.ms`. On a
-timeout the runtime logs `ApiModelClient:E006` and falls back as if no user
+timeout the runtime logs an API model client timeout (`E006`) and falls back as if no user
 embedding was resolved.
 
 ## Scale and data-quality behavior

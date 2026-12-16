@@ -7,7 +7,7 @@ import { Callout } from 'nextra/components'
 
 # PyTorch Static Scoring
 
-A generic PyTorch classifier or regressor uses the same campaign slot as an H2O MOJO. Workbench stores the operator record on a **Predictor**. A deployment of type `pytorch` pushes `mojo.key=api:pytorch:…`. The runtime scores that HTTP process through `ApiModelClient`. It does not load a `.pt` file into the JVM.
+A generic PyTorch classifier or regressor uses the same campaign slot as an H2O MOJO. Workbench stores the operator record on a **Predictor**. A deployment of type `pytorch` pushes `mojo.key=api:pytorch:…`. The runtime scores that HTTP process through its API model client. It does not load a `.pt` file into the JVM.
 
 Two-Tower and LoRA stay embedding models (`similarity` / `lora`). See the [Two-Tower PyTorch page](/docs/modules/two_tower/pytorch) for embedding export and the optional live user embed.
 
