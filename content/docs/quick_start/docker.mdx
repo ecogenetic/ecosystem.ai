@@ -8,6 +8,8 @@ After `start.sh` (or `docker compose up`), log in on port **80**, then follow [P
 
 ## Service map
 
+The example below is the ARM64 file. The x86 and Windows files use the same services with `latest` tags and three Runtimes. All tags: [Versions & Images](/docs/quick_start/versions).
+
 The YAML file defines multiple Docker services on a common network named `ecosystem`. Here is a breakdown of what each segment of code means:
 
 The YAML file is a Docker Compose configuration file which defines multiple Docker services to be run together, connected by a common network named 'ecosystem'. Here is a breakdown of what each segment of code means:
@@ -30,17 +32,7 @@ All services use the environment variable `ECOSYSTEM_API_KEY`, which has to be p
 
 The `networks` field defines a network used by the services. In this case, the `ecosystem` network is marked as `external`, which indicates that the network has been created outside of this Docker Compose file and needs to already exist before the command docker-compose up is run. If other ecosystem.Ai services are running on the same network, they will be able to communicate with these services.
 
-The following environment variables have to be set before running the Docker Compose stack:
-```
-DATA_PATH=
-OPENAI_API_KEY=
-ECOSYSTEM_API_KEY=
-```
-
-An optional variable is used to assign an initial password on startup.
-```
-INITIAL_PASSWORD=
-```
+Set `DATA_PATH`, `ECOSYSTEM_API_KEY` and (for generative features) `OPENAI_API_KEY` in `.env` before starting the stack. See [Environment variables](#environment-variables).
 
 Here is an example of a Docker Compose file for ecosystem.Ai:
 ```yaml
@@ -217,6 +209,26 @@ networks:
 ```
 
 [Additional variables](/docs/runtime/environment_variables) can be set for the runtime engine.
+
+## Environment variables
+
+The install repository's `.env` template (`ecosystem_env.txt`) defines three variables. Copy it to `.env` in your platform folder before running `start.sh`, `start_x86.sh` or `start.bat`.
+
+| Variable | Required | Used by | Meaning |
+| --- | --- | --- | --- |
+| `ECOSYSTEM_API_KEY` | Yes | Server (as `MASTER_KEY`) | Your ecosystem.Ai license key |
+| `DATA_PATH` | Yes | Server (mounted at `/data`) | Host folder for data, for example `./data` |
+| `OPENAI_API_KEY` | Only for generative features | Server | LLM provider key |
+
+These variables are optional and are **not** passed to the containers by the install repository's compose files. To use one, add it to `.env` **and** to the `environment:` block of the service that reads it:
+
+| Variable | Service | Meaning |
+| --- | --- | --- |
+| `USER_EMAIL` | ecosystem-server | SMTP settings for the registration email. See [Registration email](#registration-email-ecosystem-server). |
+| `INITIAL_PASSWORD` | ecosystem-server | Initial admin password. Used by the Platform 2.0 compose and Marketplace installs; without it the local install keeps the default login. |
+| `ECOSYSTEM_PROP_FILE` | ecosystem-server | Path to an alternative `ecosystem.properties` file |
+
+Kubernetes ConfigMap variables (`ECOSYSTEM_SERVER_IP`, `ECOSYSTEM_SERVER_PORT`, `WORKBENCH_IP`, `WORKBENCH_PORT`, `MONGO_RS_HOST`) are covered on [Kubernetes](/docs/quick_start/kubernetes). Runtime variables are on [Runtime → Environment Variables](/docs/runtime/environment_variables). Image tags for each platform: [Versions & Images](/docs/quick_start/versions).
 
 ## Registration email (ecosystem-server)
 

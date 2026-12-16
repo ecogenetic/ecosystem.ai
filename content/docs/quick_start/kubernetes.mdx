@@ -19,7 +19,7 @@ After the ingress is ready, each service runs at root `/` on its own dedicated s
 
 Marketplace install steps: [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
 
-The manifests below are component examples for a local cluster such as Minikube. For the 2.0.1 stack, use the Helm chart `ecosystem-platform` version `2.0.1` instead of assembling these samples by hand.
+The manifests below are component examples for a local cluster such as Minikube. For Platform 2.0 (app version 2.0.1), use the `ecosystem-platform` Helm chart for your cloud instead of assembling these samples by hand. Chart versions and image tags: [Versions & Images](/docs/quick_start/versions).
 
 ecosystem.Ai can be installed on Kubernetes. This can be tested locally using Minikube. Here we give example deployment configurations for the server, workbench, notebooks, runtime and grafana components.
 
@@ -108,7 +108,7 @@ spec:
     spec:
       containers:
       - name: ecosystem-server
-        image: docker.io/ecosystemai/ecosystem-server-mongo8:arm64
+        image: docker.io/ecosystemai/ecosystem-server:arm64
         imagePullPolicy: Always
         env:
           - name: MASTER_KEY
