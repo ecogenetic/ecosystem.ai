@@ -23,7 +23,8 @@ The first step in using Virtual Variables is to configure them in the deployment
 3. Configure the rules for creating your variable. This can either be done by bucketing a field in the customer feature store or by concatenating a number of fields in the customer feature store.
 4. Update the Deployment to save your changes.
 There should now be a `virtual_variables` object saved in the JSON settings of the Deployment.
-```json                
+```json
+{
 "virtual_variables": [
                     {
                         "name": "segment_one",
@@ -64,6 +65,7 @@ There should now be a `virtual_variables` object saved in the JSON settings of t
                         ]
                     }
                 ]
+}
 ```
 
 Defining a virtual variable does **not** train by itself. The runtime derives the `name` into `featuresObj` after customer lookup (discretize: default once, first inclusive `from`/`to` match wins; concatenate: space-join, skip nulls). Training uses those labels only when you select the **name** as Contextual Variable One/Two and/or a Dynamic Recommender training field, and Generate Options applies the same rules so seeded options match score-time labels.

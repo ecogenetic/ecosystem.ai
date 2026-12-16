@@ -22,7 +22,7 @@ Below we give more details on implementing each of these steps.
 There are a number of different [Dynamic Interaction algorithms](/docs/configuration/dynamic) available, which are described in detail in the Dynamic Models section of the documentation. Here we give a brief overview of the algorithms:
 1. **$\epsilon$-greedy**: This is the simplest algorithm. A portion ($\epsilon$) of the recommendations are made at random, with the remainder being the best performing offer, given the values of the contextual variables. This is a good algorithm to use when you want to explore your prediction space and have a clean set of data to use for further modelling or when you want the behaviour of the algorithm to be as explainable as possible.
 2. **[Ecosystem Rewards](/docs/configuration/algorithms/ecosystemrewards)**: This algorithm uses a Thompson Sampling approach to rank offers. A Beta distribution is generated and updated for each option and combination of contextual variable values and options are scored by sampling from the Beta distributions. The Ecosystem Rewards algorithm provides a good balance between learning and explainability, and it has more optionality in how historical data is used in the learning process than the other algorithms.
-3. **[Bayesian Probabilistic](/docs/configuration/algorithms/baysianprobabilistic)**: This algorithm uses a Naive Bayes model to score options, with a number of approaches available to impact how missing data in the Naive Bayes training is handled. This algorithm has less focus on balancing exploration and exploitation and instead uses a larger number of features to aim to improve the prediction accuracy. While still explainable, this algorithm is less interpretable than the Ecosystem Rewards and $\epsilon$-greedy algorithms.
+3. **[Bayesian Probabilistic](/docs/configuration/algorithms/bayesianprobabilistic)**: This algorithm uses a Naive Bayes model to score options, with a number of approaches available to impact how missing data in the Naive Bayes training is handled. This algorithm has less focus on balancing exploration and exploitation and instead uses a larger number of features to aim to improve the prediction accuracy. While still explainable, this algorithm is less interpretable than the Ecosystem Rewards and $\epsilon$-greedy algorithms.
 4. **[Q-learning](/docs/configuration/algorithms/qlearning)**: The Q-learning algorithm allows for specific rewards and policies to be taken into account. However, it is the most complex algorithm to implement as the reward function must be implemented using the java plugin system.
 
 While one of these algorithms should be selected initially, it is possible to test multiple algorithms in parallel using the [Network Runtime](/docs/user_guides/network) and then select the best performing algorithm based on the results of the tests. This is described in more detail in the last section of this lesson.
@@ -275,8 +275,9 @@ If you want to add a check to confirm that any contextual variables are being co
 ```
 
 <Callout type="tip" title="Note">
-    The online learning process for the Dynamic Interaction configuration expects specific structures to be present in the logging collections and API responses. If you are following the templates provided and using the `getTopScores` structure in your post scoring logic then these structures will be automatically generated. If not using the `getTopScores` method you will need to ensure the the logging collections contain a `final_offers` array with the following structure:
+    The online learning process for the Dynamic Interaction configuration expects specific structures to be present in the logging collections and API responses. If you are following the templates provided and using the `getTopScores` structure in your post scoring logic then these structures will be automatically generated. If not using the `getTopScores` method you will need to ensure the the logging collections contain a `final_result` array with the following structure:
 ```json
+{
     "final_result": [
         {
             "result": {
@@ -321,10 +322,11 @@ If you want to add a check to confirm that any contextual variables are being co
             "rank": 1
         }
     ]
+}
 ```
     Additionally, the predictor in the logs should be the same as the name of the Dynamic Interaction configuration and the name of the Deployment Configuration:
 ```json
-    "predictor": "offer_recommend_dynamic"
+{ "predictor": "offer_recommend_dynamic" }
 ```
 </Callout>
 
