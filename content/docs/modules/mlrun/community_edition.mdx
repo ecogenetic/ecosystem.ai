@@ -10,9 +10,8 @@ import { Callout } from 'nextra/components'
 The Workbench2 MLRun module ships with an **opt-in** Helm install of
 the official MLRun Community Edition (CE) chart. CE provides the
 MLRun project store, Web UI, and MinIO-backed artifact bucket; the
-**custom trainer sidecar continues to handle compute**. This is the
-coexistence model adopted in
-[ADR 0006 §Phase 5](https://github.com/ecosystem-ai/ecosystem-workbench2/blob/main/docs/adr/0006-k8s-deploy-and-model-training.md).
+**custom trainer sidecar continues to handle compute**. CE and the
+trainer sidecar run side by side.
 
 ## Why coexistence (not replacement)?
 

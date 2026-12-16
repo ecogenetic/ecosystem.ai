@@ -15,7 +15,7 @@ Calling the `agent_configs` endpoint (`GET /api/v1/entities/agent_configs` or `G
 **Ecosystem Agent** (`/assistant`) is the Workbench operator. **EcoGentic** is customer conversational journeys. **Data Agents** specialists are a separate analytics product. Do not mix those chats.
 </Callout>
 
-## Product catalog (13 agents)
+## Product catalog
 
 Rows are shown in **Administration → Agents** on a live Workbench. Coverage is `wired` or `partial` as in the UI.
 
@@ -29,30 +29,26 @@ Rows are shown in **Administration → Agents** on a live Workbench. Coverage is
 | Intelligent Sales Agent | `intelligent-sales` | Revenue Optimization | wired | List and trigger campaigns. Do not run live campaign sends from a discovery client without an explicit ask. |
 | Campaign Outreach Agent | — | Revenue Optimization | wired | Outreach setup via Workbench MCP outreach tools (`list_outreach_templates`, `inspect_outreach_campaign`, `build_outreach_campaign`, `configure_outreach_campaign`, `run_outreach_campaign`). Mutating tools need `confirm=true`. Do not run live email/WhatsApp/SMS sends. |
 | Real-Time Recommender Agent | `real-time-recommender` | Revenue Optimization | wired | Score a customer on a Workbench deployment (`score_customer`) and send feedback (`send_feedback`). Production apps should still use Runtime `POST /invocations` and `POST /response`. |
-| Network Selector Agent | — | Revenue Optimization | wired | Live Workbench MCP: `list_network_selector_configs`, `explain_network_selector`, `plan_network_selector`, `validate_network_selector`, `save_network_selector`, `fix_network_selector`, `assign_network_selector`, `unassign_network_selector`, `clone_network_selector`, `remove_network_selector`, `test_network_selector`. Mutating tools need `confirm=true`. |
+| Network Selector Agent | — | Revenue Optimization | wired | Workbench MCP: `list_network_selector_configs`, `explain_network_selector`, `plan_network_selector`, `validate_network_selector`, `save_network_selector`, `fix_network_selector`, `assign_network_selector`, `unassign_network_selector`, `clone_network_selector`, `remove_network_selector`, `test_network_selector`. Mutating tools need `confirm=true`. |
 | Dynamic Experimentation Agent | `dynamic-experimentation` | Revenue Optimization | partial | Dynamic Engagement entities; `explain_algorithms` and `explain_convergence`. |
 | Runtime Testing Agent | `runtime-testing` | Runtime | wired | Isolated business test suites; MCP tools such as `start_runtime_testing_run` (`confirm=true`), `list_runtime_testing_runs`, `get_runtime_testing_run`. |
 | Ecosystem Agent | `claude-operator` | Platform | wired | In-app Workbench operator at `/assistant`. Uses in-process MCP (session JWT, no public key). External clients attach over HTTP `POST /mcp` instead. Model traffic goes through Workbench `POST /v1/messages` to the default LLM. See [Claude Operator](/docs/workers/agent_framework/claude-agent). |
 | EcoGentic | `ecogentic` | Platform | wired | Customer conversational journeys (the platform for Conversational Agent configs). See [Journeys](/docs/workers/agent_framework/journeys). |
 
-Individual agent configuration records are private to the server running them. The product catalog above and the [MCP tool list](/docs/workers/mcps) remain the public surface.
 
-## Discovery and operator APIs
+## Where to find agents in Workbench
 
-| Surface | URL / path | Auth |
+| Surface | Path | Auth |
 | --- | --- | --- |
-| Product catalog UI | `https://me.ecosystem.ai/admin/agents` | Workbench session JWT |
-| Ecosystem Agent chat | `https://me.ecosystem.ai/assistant` | Session JWT; no public API key |
-| Readiness | `GET https://me.ecosystem.ai/api/v1/claude-agent/status` | JWT |
-| Operator / Campaign Management turns | `POST /api/v1/claude-agent/…` | JWT; private, not on the public catalog |
+| Agents catalog | `{WORKBENCH_URL}/admin/agents` (**Administration → Agents**) | Workbench session |
+| Ecosystem Agent chat | `{WORKBENCH_URL}/assistant` | Workbench session; no public API key |
+| Agent status | `GET {WORKBENCH_API}/api/v1/claude-agent/status` | Workbench JWT |
 
-## Other documented agents (not in the 13-row catalog)
+## Related agent products
 
-These capabilities are documented elsewhere; they are **not** additional rows in **Administration → Agents**.
+These are documented on their own pages and are **not** rows in **Administration → Agents**.
 
-- **Campaign Agent** — Campaign Management operator on Workbench, `tool_profile: campaign_management`. Uses a read-only Workbench MCP subset plus CM tools. Needs a Workbench public credential, not a private Grafana JWT. Documented in Campaign Management / Claude Agent guides.
-- **Data Agents** — A separate analytics product. Do not mix Data Agents specialist chats with Ecosystem Agent or EcoGentic. No public Data Agents chat or MCP URL was advertised on the live me / meserver / mewbserver / modelingserver hosts during catalog verification.
-- **Technical Assistant** — Modeling-server chat: `POST https://modelingserver.ecosystem.ai/api/modeling/assistant/technical-chat`. Platform JWT. Page-aware assistant with MCP-backed execution on the modeling host.
-- **Studio sessions** — Modeling-server studio chat: `POST https://modelingserver.ecosystem.ai/api/studio/sessions/{sessionId}/messages`. Platform JWT. Server-side intent routing and MCP tool execution.
+- **Campaign Agent** — the Campaign Management operator. It uses a read-only subset of Workbench MCP plus Campaign Management tools and needs a Workbench public credential. See [Claude Operator](/docs/workers/agent_framework/claude-agent).
+- **Data Agents** — a separate analytics product with its own specialist chats. See [Data Agents](/docs/modules/data_agents). Do not mix Data Agents chats with Ecosystem Agent or EcoGentic.
 
-No additional product-agent catalog was found on meserver or modelingserver beyond the modeling-server assistants above and the OpenAI-compatible model list (models, not agents). See [MCPs](/docs/workers/mcps) for model list endpoints.
+For the MCP tools these agents call, see [MCPs](/docs/workers/mcps).

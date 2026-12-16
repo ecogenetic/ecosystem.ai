@@ -27,7 +27,7 @@ Pointing Cursor at Runtime `:8091/mcp` will not list Workbench `list_api_catalog
 | --- | --- | --- |
 | **In-process** | Ecosystem Agent `/assistant` (`tool_profile: operator`) | Session JWT inside Workbench. No public API key |
 | **HTTP `POST /mcp`** | Cursor, Claude Code, Agent SDK | One credential: JWT **or** public key (`X-API-Key` or Bearer `ewb_public_…`) |
-| **stdio `ecosystem_workbench_mcp`** | Hermes / desktop | Harness mints JWT; `EWB_PUBLIC_API_KEY` in env or `~/.herm/mcp/ecosystem-public.env` |
+| **stdio `ecosystem_workbench_mcp`** | Desktop agent hosts | Harness mints a JWT from `EWB_PUBLIC_API_KEY` in the environment |
 
 Vite `:5270` does **not** proxy `/mcp`. Clients must hit the backend port (or nginx). `MCP_PUBLIC_BASE_URL` default `http://localhost:8001`.
 
@@ -117,7 +117,7 @@ Each row on the **MCP Tools** list has a **Test** button (administrators only). 
 
 ### Audit
 
-Every HTTP `/mcp` call appends an immutable row to `mcp_access_log` (timestamp, category, tool or method, actor, outcome, redacted detail). This log is operator-only and is not exposed through the public API gateway.
+Every HTTP `/mcp` call is written to an operator-only audit log (timestamp, category, tool or method, actor, outcome). The audit log is not exposed through the public API gateway.
 
 ## Runtime builtin MCP (do not confuse)
 
