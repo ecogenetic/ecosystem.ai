@@ -22,8 +22,8 @@ Copy the text below from the pom.xml file
    <mirrors>
      <mirror>
          <id>ecosystem-repo</id>
-         <name>Maven Repository Manager running on customer.ecosystem.ai</name>
-         <url>https://maven.ecosystem.ai</url>
+         <name>Maven repository manager</name>
+         <url><your-maven-repository-url></url>
          <mirrorOf>ecosystem-repo</mirrorOf>
      </mirror>
    </mirrors>
@@ -69,7 +69,7 @@ Open the maven menu in IntelliJ and reload the project.
 ![Reload Maven project](/images/local_dev_setup/13_reload-project.png)
 
 If you receive errors after running this step there are a couple of troubleshooting steps:
-- Confirm that you can access https://maven.ecosystem.ai/ in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
+- Confirm that you can access `<your-maven-repository-url>` in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
 - Navigate to the directory you created the settings.xml file and delete the repository and wrapper folders if they are present. Then in the maven menu in IntelliJ select Execute Maven Goal and run `mvn -U clean install`.
 ![Maven clean install](/images/local_dev_setup/14_mvn-clean.png)
 Once you have completed the troubleshooting steps select Reload All Maven Projects from the Maven menu.

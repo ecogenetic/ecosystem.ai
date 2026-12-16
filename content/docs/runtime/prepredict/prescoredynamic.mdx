@@ -58,8 +58,8 @@ public class PreScoreDynamic extends PreScoreSuper {
 
     /**
      * getPostPredict
-     * example setting in properties file (look for dynamic_lookup: 'dynamic_lookup_just4u'):
-     * predictor.param.lookup={predictor:'justforyou',mojo:1,database:'mongodb',db:'vodacom',table:'fs_score_all_estore_gsm_recommender_rel_1',dynamic_lookup: 'dynamic_lookup_just4u',lookup:{"value":123,"key":"msisdn"},result:{parm1:'field1', parm2:'field2'}}
+     * example setting in properties file (look for dynamic_lookup: 'dynamic_lookup_my_predictor'):
+     * predictor.param.lookup={predictor:'my_predictor',mojo:1,database:'mongodb',db:'my_database',table:'my_feature_table',dynamic_lookup: 'dynamic_lookup_my_predictor',lookup:{"value":123,"key":"customer"},result:{parm1:'field1', parm2:'field2'}}
      * @param params
      * @param session
      * @return
