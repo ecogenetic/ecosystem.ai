@@ -155,7 +155,7 @@ spec:
             mountPath: /config
       containers:
       - name: ecosystem-server
-        image: docker.io/ecosystemai/ecosystem-server:arm64
+        image: docker.io/ecosystemai/ecosystem-server:latest
         imagePullPolicy: IfNotPresent
         env:
           - name: MASTER_KEY

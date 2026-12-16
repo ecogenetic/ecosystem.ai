@@ -6,4 +6,5 @@ export default {
   kubernetes: 'Kubernetes',
   openshift: 'OpenShift',
   post_install: 'Post Install',
+  versions: 'Versions & Images',
 }

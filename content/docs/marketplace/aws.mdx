@@ -40,7 +40,7 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
-  --version 2.0.15 \
+  --version 2.0.28 \
   --namespace ecosystem --create-namespace \
   --set-string global.masterKey="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
