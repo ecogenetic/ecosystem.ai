@@ -14,6 +14,7 @@ export default {
   'runtime-catalog': 'Runtime Catalog',
   'offer-matrix': 'Offer Matrix',
   'customer-features': 'Customer Feature Lookup',
+  'object-types': 'Object Types',
   'link-types': 'Link Types',
   'data-and-ontology': 'Data and Ontology',
   alignments: 'Alignments',

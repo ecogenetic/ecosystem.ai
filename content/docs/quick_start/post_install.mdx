@@ -1,3 +1,7 @@
+---
+description: "After installing: first login, checking each service, Grafana, and where scoring happens."
+---
+
 # Post Install Setup Guide
 
 The base install is Workbench, Server, Runtime, Notebooks, and optional Grafana. Scoring and learning happen on the **Runtime**, not Grafana.
@@ -27,13 +31,7 @@ You need to create a new user account for the Notebooks. The default username is
 The default username and password is `admin@ecosystem.ai` and `password`. Please change the password immediately after install.
 
 to access Grafana, navigate to:
-```web
-http://127.0.0.1:3000
-```
-OR
-```web
-http://localhost:3000
-```
+[http://localhost:3000](http://localhost:3000) (or [http://127.0.0.1:3000](http://127.0.0.1:3000)).
 
 You need to generate a key in your Workbench in order to connect to the ecosystem.Ai server for viewing your data. In the Workbench navigate to the **Management** menu and click on **Generate API Keys**. Click on the **Create New** button, assign a name and description and time duration for valid validation. Copy the key. You can use this key to connect to the ecosystem.Ai server inside Grafana.
 

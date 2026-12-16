@@ -136,7 +136,7 @@ public class PlatformDynamicEngagement extends PostScoreSuper {
 					LOGGER.warn("BEWARE, DEFAULT OFFER GENERATED. IN OPTIONS STORE AND NOT OFFER MATRIX: " + option.getString("optionKey"));
 				}
 
-				/** Test eligibility TODO: CREATE A SEPARATE SUPERCLASS WITH THIS IN IT! */
+				/** Test eligibility */
 				if (locations != null) {
 					try {
 						if (locations.getJSONObject(offer).has("open_times")) {
