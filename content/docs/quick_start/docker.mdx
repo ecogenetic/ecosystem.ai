@@ -6,9 +6,9 @@ description: "Docker Compose reference for Workbench, Server, Runtime, Notebooks
 
 Docker Compose starts Workbench, Server, Runtime, Notebooks, and optional Grafana on one `ecosystem` network. Scoring is the Runtime on **8091** (`POST /invocations`, then `POST /response`). Grafana on **3000** is infra charts, not the [Runtime Dashboard](/docs/runtime/dashboard).
 
-After `start.sh` (or `docker compose up`), log in on port **80**, then follow [Post-install](/docs/quick_start/post_install) and score a campaign. Hosted demo if you are not running locally: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
+After `start.sh` (or `docker compose up`), log in on port **5270**, then follow [Post-install](/docs/quick_start/post_install) and score a campaign. Hosted demo if you are not running locally: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
 
-**Ports in this file:** Workbench **80**, Server **3001**, first Runtime **8091**, extra Runtimes **8092–8095**, Notebooks **5111** / **8010**, Grafana **3000**. Port **8092** here is a second scoring Runtime, not MCP. Builtin MCP is `POST http://127.0.0.1:8091/mcp`. Overview: [Quick Start](/docs/quick_start).
+**Ports in this file:** Workbench **5270**, Server **3001**, first Runtime **8091**, extra Runtimes **8092–8095**, Notebooks **5111** / **8010**, Grafana **3000**. Port **8092** here is a second scoring Runtime, not MCP. Builtin MCP is `POST http://127.0.0.1:8091/mcp`. Overview: [Quick Start](/docs/quick_start).
 
 ## Service map
 
@@ -20,7 +20,7 @@ The YAML file is a Docker Compose configuration file which defines multiple Dock
 
 - All container services are part of the `ecosystem` network. This allows them to communicate with each other.
 
-- [`ecosystem-workbench`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench): This service runs the Docker image `ecosystemai/ecosystem-workbench:arm64` and is named `ecosystem-workbench` on creation. It restarts unless manually stopped. It depends on other services which are specified in `depends_on`. Environment variables such as 'IP' and 'PORT' are set here - these are passed into the container on start-up. Note that arm64 is the architecture of the image, and `latest` is for x86 or AMD.
+- [`ecosystem-workbench2`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench2): This service runs the Docker image `ecosystemai/ecosystem-workbench2:latest` (ARM64) and is named `ecosystem-workbench2` on creation. It restarts unless manually stopped. It depends on other services which are specified in `depends_on`. Environment variables such as 'IP' and 'PORT' are set here - these are passed into the container on start-up. For Workbench 2, `latest` is the ARM64 image and `amd64` is for x86 or AMD; for the other services, `arm64` is the ARM64 image and `latest` is for x86 or AMD.
 
 - [`ecosystem-server`](https://hub.docker.com/r/ecosystemai/ecosystem-server): Runs the `ecosystemai/ecosystem-server:arm64` Docker image. This service exposes several ports, uses several environment variables, and mounts the local directory specified by `DATA_PATH` to `/data` inside the container. Database files and other accessible data files are stored in this directory.
 
@@ -41,9 +41,9 @@ Set `DATA_PATH`, `ECOSYSTEM_API_KEY` and (for generative features) `OPENAI_API_K
 Here is an example of a Docker Compose file for ecosystem.Ai:
 ```yaml
 services:
-  ecosystem-workbench:
-    image: ecosystemai/ecosystem-workbench:arm64
-    container_name: ecosystem-workbench
+  ecosystem-workbench2:
+    image: ecosystemai/ecosystem-workbench2:latest
+    container_name: ecosystem-workbench2
     restart: unless-stopped
     environment:
       IP: ${SERVER}
@@ -51,7 +51,7 @@ services:
     networks:
       - ecosystem
     ports:
-      - "80:80"
+      - "5270:5270"
     depends_on:
       - ecosystem-server
       - ecosystem-runtime-solo

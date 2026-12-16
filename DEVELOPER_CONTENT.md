@@ -7039,6 +7039,8 @@ The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or
 
 ## Option B: Install into an Existing Amazon EKS Cluster via Helm
 
+Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing and use the chart version it publishes for your subscription.
+
 ```bash
 # 1. Authenticate Helm to AWS Marketplace ECR
 aws ecr get-login-password --region us-east-1 | \
@@ -7047,7 +7049,6 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
-  --version 2.0.28 \
   --namespace ecosystem --create-namespace \
   --set-string global.masterKey="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
@@ -15941,9 +15942,9 @@ Summary: Docker Compose reference for Workbench, Server, Runtime, Notebooks and 
 
 Docker Compose starts Workbench, Server, Runtime, Notebooks, and optional Grafana on one `ecosystem` network. Scoring is the Runtime on **8091** (`POST /invocations`, then `POST /response`). Grafana on **3000** is infra charts, not the [Runtime Dashboard](/docs/runtime/dashboard).
 
-After `start.sh` (or `docker compose up`), log in on port **80**, then follow [Post-install](/docs/quick_start/post_install) and score a campaign. Hosted demo if you are not running locally: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
+After `start.sh` (or `docker compose up`), log in on port **5270**, then follow [Post-install](/docs/quick_start/post_install) and score a campaign. Hosted demo if you are not running locally: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
 
-**Ports in this file:** Workbench **80**, Server **3001**, first Runtime **8091**, extra Runtimes **8092–8095**, Notebooks **5111** / **8010**, Grafana **3000**. Port **8092** here is a second scoring Runtime, not MCP. Builtin MCP is `POST http://127.0.0.1:8091/mcp`. Overview: [Quick Start](/docs/quick_start).
+**Ports in this file:** Workbench **5270**, Server **3001**, first Runtime **8091**, extra Runtimes **8092–8095**, Notebooks **5111** / **8010**, Grafana **3000**. Port **8092** here is a second scoring Runtime, not MCP. Builtin MCP is `POST http://127.0.0.1:8091/mcp`. Overview: [Quick Start](/docs/quick_start).
 
 ## Service map
 
@@ -15955,7 +15956,7 @@ The YAML file is a Docker Compose configuration file which defines multiple Dock
 
 - All container services are part of the `ecosystem` network. This allows them to communicate with each other.
 
-- [`ecosystem-workbench`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench): This service runs the Docker image `ecosystemai/ecosystem-workbench:arm64` and is named `ecosystem-workbench` on creation. It restarts unless manually stopped. It depends on other services which are specified in `depends_on`. Environment variables such as 'IP' and 'PORT' are set here - these are passed into the container on start-up. Note that arm64 is the architecture of the image, and `latest` is for x86 or AMD.
+- [`ecosystem-workbench2`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench2): This service runs the Docker image `ecosystemai/ecosystem-workbench2:latest` (ARM64) and is named `ecosystem-workbench2` on creation. It restarts unless manually stopped. It depends on other services which are specified in `depends_on`. Environment variables such as 'IP' and 'PORT' are set here - these are passed into the container on start-up. For Workbench 2, `latest` is the ARM64 image and `amd64` is for x86 or AMD; for the other services, `arm64` is the ARM64 image and `latest` is for x86 or AMD.
 
 - [`ecosystem-server`](https://hub.docker.com/r/ecosystemai/ecosystem-server): Runs the `ecosystemai/ecosystem-server:arm64` Docker image. This service exposes several ports, uses several environment variables, and mounts the local directory specified by `DATA_PATH` to `/data` inside the container. Database files and other accessible data files are stored in this directory.
 
@@ -15976,9 +15977,9 @@ Set `DATA_PATH`, `ECOSYSTEM_API_KEY` and (for generative features) `OPENAI_API_K
 Here is an example of a Docker Compose file for ecosystem.Ai:
 ```yaml
 services:
-  ecosystem-workbench:
-    image: ecosystemai/ecosystem-workbench:arm64
-    container_name: ecosystem-workbench
+  ecosystem-workbench2:
+    image: ecosystemai/ecosystem-workbench2:latest
+    container_name: ecosystem-workbench2
     restart: unless-stopped
     environment:
       IP: ${SERVER}
@@ -15986,7 +15987,7 @@ services:
     networks:
       - ecosystem
     ports:
-      - "80:80"
+      - "5270:5270"
     depends_on:
       - ecosystem-server
       - ecosystem-runtime-solo
@@ -16258,7 +16259,7 @@ Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShif
 
 ## Step 2. Log in
 
-Open Workbench on port **80** (local) or your Workbench URL (Marketplace). A local Docker Compose install starts with `admin@ecosystem.ai` / `password`; change it immediately. Platform 2.0 installs use the initial admin password you set at install. Then follow [Post Install](/docs/quick_start/post_install) to set up Notebooks and Grafana.
+Open Workbench on port **5270** (local) or your Workbench URL (Marketplace). A local Docker Compose install starts with `admin@ecosystem.ai` / `password`; change it immediately. Platform 2.0 installs use the initial admin password you set at install. Then follow [Post Install](/docs/quick_start/post_install) to set up Notebooks and Grafana.
 
 ## Step 3. Create a project and push a deployment
 
@@ -16743,13 +16744,13 @@ spec:
 
 ## Workbench and Runtime Deployments
 
-The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. In this case we start up the workbench on port 8008.
+The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. Workbench 2 (`ecosystem-workbench2`) listens on port 5270.
 
 A single runtime Deployment is created. Separate Deployments should be created for each use case that needs to be pushed to a runtime. The replica count is not specified in the runtime Deployment, this assumes that a HorizontalPodAutoscaler will be created for the runtime. Alternatively the replica count can be set at a volume that can handle the anticipated load.
 
 **Workbench and Runtime Deployments:** ```yaml
 ###############################################################################
-# 1) ECOSYSTEM-WORKBENCH (SINGLE INSTANCE)
+# 1) ECOSYSTEM-WORKBENCH2 (SINGLE INSTANCE)
 ###############################################################################
 
 apiVersion: v1
@@ -16760,8 +16761,8 @@ metadata:
 data:  
   default.conf: |
     server {
-        listen 8008 default_server;
-        listen [::]:8008 default_server;
+        listen 5270 default_server;
+        listen [::]:5270 default_server;
 
         root /usr/share/nginx/html;
 
@@ -16784,21 +16785,21 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ecosystem-workbench
+  name: ecosystem-workbench2
   namespace: ecosystem
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: ecosystem-workbench
+      app: ecosystem-workbench2
   template:
     metadata:
       labels:
-        app: ecosystem-workbench
+        app: ecosystem-workbench2
     spec:
       containers:
-      - name: ecosystem-workbench
-        image: docker.io/ecosystemai/ecosystem-workbench:arm64
+      - name: ecosystem-workbench2
+        image: docker.io/ecosystemai/ecosystem-workbench2:latest
         volumeMounts:
         - name: nginx-config
           mountPath: "/etc/nginx/conf.d"
@@ -16817,7 +16818,7 @@ spec:
                 name: ecosystem-env
                 key: WORKBENCH_PORT
         ports:
-          - containerPort: 8008
+          - containerPort: 5270
             name: http
       volumes:
       - name: nginx-config
@@ -16900,11 +16901,11 @@ metadata:
 spec:
   type: LoadBalancer
   selector:
-    app: ecosystem-workbench
+    app: ecosystem-workbench2
   ports:
     - name: http
-      port: 8008
-      targetPort: 8008
+      port: 5270
+      targetPort: 5270
 
 ---
 
@@ -17030,7 +17031,7 @@ git pull
 
     Now that your files are configured and the app started, you can access the app:
 
-    Open [http://localhost](http://localhost) (or [http://127.0.0.1](http://127.0.0.1)) in your browser.
+    Open [http://localhost:5270](http://localhost:5270) (or [http://127.0.0.1:5270](http://127.0.0.1:5270)) in your browser.
 
 ## Post-Install
 
@@ -17392,7 +17393,7 @@ oc expose svc pythonserver --port=8010
 
 ## Workbench and Runtime Deployments
 
-The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. In this case we start up the workbench on port 8008.
+The workbench Deployment utilises a ConfigMap which sets the port on which the workbench starts up. Workbench 2 (`ecosystem-workbench2`) listens on port 5270.
 
 A single runtime Deployment is created. Separate Deployments should be created for each use case that needs to be pushed to a runtime. The replica count is not specified in the runtime Deployment, this assumes that a HorizontalPodAutoscaler will be created for the runtime. Alternatively the replica count can be set at a volume that can handle the anticipated load.
 
@@ -17405,8 +17406,8 @@ metadata:
 data:  
   default.conf: |
     server {
-        listen 8008 default_server;
-        listen [::]:8008 default_server;
+        listen 5270 default_server;
+        listen [::]:5270 default_server;
 
         root /usr/share/nginx/html;
 
@@ -17429,21 +17430,21 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ecosystem-workbench
+  name: ecosystem-workbench2
   namespace: ecosystem
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: ecosystem-workbench
+      app: ecosystem-workbench2
   template:
     metadata:
       labels:
-        app: ecosystem-workbench
+        app: ecosystem-workbench2
     spec:
       containers:
-      - name: ecosystem-workbench
-        image: docker.io/ecosystemai/ecosystem-workbench:latest
+      - name: ecosystem-workbench2
+        image: docker.io/ecosystemai/ecosystem-workbench2:amd64
         volumeMounts:
         - name: nginx-config
           mountPath: "/etc/nginx/conf.d"
@@ -17462,7 +17463,7 @@ spec:
                 name: ecosystem-env
                 key: WORKBENCH_PORT
         ports:
-          - containerPort: 8008
+          - containerPort: 5270
             name: http
       volumes:
       - name: nginx-config
@@ -17529,8 +17530,8 @@ spec:
 **Commands to Create Workbench and Runtime:** ```bash
 oc apply -f workbench-runtime-deployment-openshift.yaml
 
-oc expose deployment ecosystem-workbench --port=8008
-oc expose svc ecosystem-workbench --port=8008
+oc expose deployment ecosystem-workbench2 --port=5270
+oc expose svc ecosystem-workbench2 --port=5270
 
 oc expose deployment ecosystem-runtime1 --port=8091
 oc expose svc ecosystem-runtime1 --port=8091
@@ -17810,7 +17811,7 @@ The default username and password is `admin@ecosystem.ai` and `password`. Please
 
 Source: `docs/quick_start/versions.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/versions
-Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions for AWS and Google Cloud, and the default ports, in one place.
+Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions, and the AWS Marketplace listing, and the default ports, in one place.
 
 # Versions & Images
 
@@ -17831,11 +17832,11 @@ Release notes: [Changelog](/changelog).
 
 ## Docker Compose (local install)
 
-The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags; the ARM64 file uses the `arm64` tags.
+The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags (Workbench: `amd64`); the ARM64 file uses the `arm64` tags (Workbench: `latest`). Workbench 2 is `ecosystem-workbench2`.
 
 | Service | x86 / Windows image | ARM64 image | Host ports |
 | --- | --- | --- | --- |
-| Workbench | `ecosystemai/ecosystem-workbench:latest` | `ecosystemai/ecosystem-workbench:arm64` | `80` |
+| Workbench | `ecosystemai/ecosystem-workbench2:amd64` | `ecosystemai/ecosystem-workbench2:latest` | `5270` |
 | Server (with MongoDB) | `ecosystemai/ecosystem-server:latest` | `ecosystemai/ecosystem-server:arm64` | `3001`, `54445`, `54321` |
 | Runtime | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
 | Notebooks | `ecosystemai/ecosystem-notebooks:latest` | `ecosystemai/ecosystem-notebooks:arm64` | `5111` (→ 8000), `8010` |
@@ -17855,13 +17856,15 @@ Environment variables for these files: [Docker Compose → Environment variables
 
 Pin a version tag (for example `0.9.7.0`) in production so a re-pushed `latest` does not change a running deployment.
 
+Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use them for new installs; use the tags above.
+
 ## Kubernetes and Helm (Platform 2.0.1)
 
 **ecosystem.Ai Platform 2.0** is application version **2.0.1**. Each cloud publishes its own chart version:
 
 | Target | Chart | Chart version | App version |
 | --- | --- | --- | --- |
-| AWS EKS | `oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform` | **2.0.28** | 2.0.1 |
+| AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
 | Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.5** | 2.0.1 |
 | Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
 
