@@ -2,7 +2,7 @@
 
 This file consolidates the ecosystem.Ai developer documentation for search indexing, LLM RAG, and offline reference. Content is derived from the published docs at https://developer.ecosystem.ai. MDX frontmatter, imports, and presentation components have been removed; technical prose, code, tables, and structure are preserved.
 
-Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
+Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
 
 ## Document index
 
@@ -279,6 +279,7 @@ Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Runtime v0.9.7.0](#changelog-v0-9-7-0) — `changelog/v0.9.7.0.mdx` — https://developer.ecosystem.ai/changelog/v0.9.7.0
 - [Workbench 2.0.3 (build 3536)](#changelog-workbench-2-0-3-build-3536) — `changelog/workbench-2.0.3-build-3536.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3536
 - [Workbench 2.0.3 (build 3590)](#changelog-workbench-2-0-3-build-3590) — `changelog/workbench-2.0.3-build-3590.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3590
+- [Workbench 2.0.3 updates](#changelog-workbench-2-0-3-build-3607) — `changelog/workbench-2.0.3-build-3607.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
 - [Workbench 2.0.3](#changelog-workbench-2-0-3) — `changelog/workbench-2.0.3.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3
 - [Workbench 2.0](#changelog-workbench-2-0) — `changelog/workbench-2.0.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0
 - [Three essential steps to detect customer happiness](#blog-2024-06-29-happiness) — `blog/2024-06-29_happiness.mdx` — https://developer.ecosystem.ai/blog/2024-06-29_happiness
@@ -7182,8 +7183,35 @@ Spend Personality processing also mounts data, scores, schedule, runs, health, p
 | Path | Purpose |
 | --- | --- |
 | `POST /v1/messages` | Anthropic-compatible proxy → Workbench default LLM |
+| `POST /v1/chat/completions` | OpenAI-compatible chat completions; `model: "ecogentic-1.0"` runs an EcoGentic journey (see below) |
 | `GET /v1/models`, `GET /models`, `GET /api/v1/models` | Model catalog |
 | `/api/v1/llm` | LLM config and prompt library |
+
+#### EcoGentic journeys on `POST /v1/chat/completions`
+
+A request to `POST /v1/chat/completions` with `"model": "ecogentic-1.0"` and no `tools` is handled by Workbench as an EcoGentic customer-journey conversation, and the reply comes back in the OpenAI chat completion format. The call needs a Workbench JWT, like the other private routes.
+
+```bash
+curl -s -X POST http://localhost:8001/v1/chat/completions \
+  -H "Authorization: Bearer <workbench-jwt>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "ecogentic-1.0",
+    "messages": [{"role": "user", "content": "What is my balance?"}],
+    "ecosystem": {"user_id": "cust-1", "agent_id": "Conversational Banking", "agent_version": "2.1"}
+  }'
+```
+
+| `ecosystem` field | Meaning |
+| --- | --- |
+| `agent_id` | EcoGentic agent **name** (not a database id). Omit it to use the configured default EcoGentic agent. |
+| `agent_version` | Agent version to use. Required when `agent_id` names an agent other than the default. |
+| `user_id` | Conversation subject. It must match the signed-in caller, unless an admin credential sends the request on behalf of a customer. |
+
+- The last message must be a `user` message with content.
+- With `"stream": true`, the completed reply is returned as `chat.completion.chunk` server-sent events ending in `data: [DONE]`. The reply is framed as chunks after it is complete; it is not generated token by token.
+- Requests that include `tools` are not sent to the journey. They use the configured tool-capable model instead.
+- Errors come back as `{"error": {"message": ..., "type": "ecogentic_error", "code": ...}}`. For example, an unknown agent and version returns **404**, a missing `agent_version` or user message returns **400**, a `user_id` that does not match the caller returns **403**, and a journey runtime that does not reply in time returns **504**.
 
 External Claude Code must set `ANTHROPIC_BASE_URL` to the Workbench host **root** (port 8001), not Anthropic SaaS. Leave `ANTHROPIC_API_KEY` empty. See [Agents](/docs/configuration/workbench_apis/agents).
 
@@ -17024,6 +17052,33 @@ networks:
 
 [Additional variables](/docs/runtime/environment_variables) can be set for the runtime engine.
 
+## Registration email (ecosystem-server)
+
+Public sign-up on ecosystem-server sends the new user a set-password email. The SMTP settings for that email come from one environment variable, **`USER_EMAIL`**, whose value is a single JSON object:
+
+```bash
+USER_EMAIL='{"smtp":"smtp.example.com","port":587,"login":"mailer@example.com","password":"<smtp-password>","admin":"admin@example.com","cc":"","rule":"user_only"}'
+```
+
+Keep the value in single quotes in `.env` or your shell, so the JSON is not parsed as a command.
+
+| Field | Meaning |
+| --- | --- |
+| `smtp` | SMTP host |
+| `port` | SMTP port, for example `587` |
+| `login` | SMTP username, also used as the From address |
+| `password` | SMTP password (for Gmail, an app password, not the account password) |
+| `admin` | Recipient when `rule` is `super_only`, and the copied recipient when `rule` is `user_and_super` |
+| `cc` | Cc address stored with the settings |
+| `rule` | `super_only` (send to `admin`), `user_only` (send to the person who registered), or `user_and_super` (send to them and copy `admin`) |
+
+- When `USER_EMAIL` is set, it is the only mail configuration, and `user.email` in `ecosystem.properties` is not read.
+- When `USER_EMAIL` is unset or blank, `user.email` in `ecosystem.properties` (or the file named by `ECOSYSTEM_PROP_FILE`) is used.
+- If `USER_EMAIL` is set but is not a JSON object, the server does not fall back to the properties file.
+- There are no separate per-field `EMAIL_*` variables.
+
+Restart ecosystem-server after changing the variable.
+
 ## After the stack is up
 
 1. Change the default Workbench password (`admin@ecosystem.ai` / `password`).
@@ -17820,6 +17875,8 @@ git pull
         OPENAI_API_KEY=
         ECOSYSTEM_API_KEY=
         ```
+
+    To send the set-password email from public sign-up through your own SMTP server, add `USER_EMAIL` to `.env`. See [Registration email](/docs/quick_start/docker#registration-email-ecosystem-server) on the Docker Compose page.
 
 3. **Start the Application**:
    Find your correct install folder. Run the following command from within the install directory:
@@ -18645,6 +18702,8 @@ After login, open the [Runtime Dashboard](/docs/runtime/dashboard) (Runtime **80
 ### Step 1. Log in to the App Workbench
 
 The default username and password is `admin@ecosystem.ai` and `password`. Please change the password immediately after install.
+
+If a Workbench API call returns **401** or **403**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue.
 
 ### Step 2. Log in to Notebooks
 
@@ -27847,6 +27906,50 @@ Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docke
 - **Blank MongoDB connection fields stay blank.** Saving a project no longer fills in **MongoDB Connection String**, **MongoDB Server:Port**, **MongoDB User**, or **MongoDB Password** on a deployment. Empty logging database and collection fields still get their defaults ([Deployment Parameters](/docs/configuration/deployment/parameters#database-and-logging-database-settings)).
 - **Bedrock endpoint (ecosystem-server).** When `CHAT_SERVER` points at Bedrock's OpenAI-compatible endpoint (ending in `/openai` or `/openai/v1`), Bedrock Converse calls now go to the runtime root URL instead of failing.
 - **Marketplace sandbox MongoDB.** The App Builds sandbox database is MongoDB **9.0.8** on all three marketplaces; the docs now say so ([Visual Tour](/docs/marketplace/visual-tour)).
+
+### What to pin
+```json
+{ "runtime": "0.9.7.0", "workbench": "2.0.3", "server": "0.7.9.0" }
+```
+
+Feedback endpoint is **`POST /response`**, not `/responses`.
+
+## Contributors
+- [@jayvanzyl](https://github.com/jayvanzyl)
+- [@eric](https://github.com/ericnewby)
+- [@ecosystem](https://github.com/ecogenetic)
+
+---
+
+## Workbench 2.0.3 updates
+
+Source: `changelog/workbench-2.0.3-build-3607.mdx`
+URL: https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
+Summary: Native EcoGentic journeys on chat completions, registration email settings in USER_EMAIL, and 403 ending the Workbench session. Pins Runtime 0.9.7.0.
+Date: 2026/12/14
+
+---
+
+Workbench **`2.0.3`** pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. Earlier 2.0.3 notes: [Workbench 2.0.3 (build 3590)](/changelog/workbench-2.0.3-build-3590).
+
+## Images
+
+- **`ecosystem-workbench2`** `latest` / `amd64`
+- **`ecosystem-server`** `latest` and `arm64`
+
+Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docker).
+
+## EcoGentic journeys
+
+- **Native `ecogentic-1.0` on chat completions.** `POST /v1/chat/completions` with `"model": "ecogentic-1.0"` and no `tools` runs an EcoGentic customer-journey conversation in Workbench and returns an OpenAI-format chat completion. `ecosystem.agent_id` and `ecosystem.agent_version` pick the agent; without `agent_id` the default EcoGentic agent is used. `ecosystem.user_id` must match the caller unless an admin credential sends the request for a customer. `stream: true` returns the completed reply as `chat.completion.chunk` events ([Private APIs](/docs/configuration/workbench_apis/private#ecogentic-journeys-on-post-v1chatcompletions)).
+
+## Registration email (ecosystem-server)
+
+- **Registration email settings.** The SMTP settings for the set-password email sent by public sign-up come from one environment variable, **`USER_EMAIL`**, holding a single JSON object. When it is set, `user.email` in `ecosystem.properties` is not read; the properties object is used only when `USER_EMAIL` is unset or blank. The separate per-field `EMAIL_*` variables are not read ([Docker Compose](/docs/quick_start/docker#registration-email-ecosystem-server)).
+
+## Workbench session
+
+- **403 ends the session.** When a Workbench API call returns **403**, Workbench clears the session and returns to `/login`, the same as for **401** ([Post Install](/docs/quick_start/post_install#step-1-log-in-to-the-app-workbench)).
 
 ### What to pin
 ```json
