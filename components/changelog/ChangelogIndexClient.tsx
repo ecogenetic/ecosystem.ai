@@ -3,7 +3,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Video } from '../Video'
-import React from 'react'
+import React, { useState } from 'react'
+
+const PRODUCTS = ['All', 'Workbench', 'Runtime', 'Platform'] as const
 
 interface PageData {
   route: string
@@ -31,7 +33,9 @@ export function ChangelogIndexClient({
   pages: PageData[]
   maxItems?: number
 }) {
+  const [product, setProduct] = useState<(typeof PRODUCTS)[number]>('All')
   const sortedPages = [...pages]
+    .filter(page => product === 'All' || page.frontMatter.product === product)
     .sort(
       (a, b) =>
         new Date(`${String(b.frontMatter.date).replace(/\//g, '-')}T12:00:00Z`).getTime() -
@@ -40,7 +44,21 @@ export function ChangelogIndexClient({
     .slice(0, maxItems)
 
   return (
-    <div className="max-w-6xl mx-auto divide-y divide-primary/10">
+    <div className="max-w-6xl mx-auto">
+      <div className="flex flex-wrap gap-2 pb-4" role="group" aria-label="Filter by product">
+        {PRODUCTS.map(p => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => setProduct(p)}
+            aria-pressed={product === p}
+            className={'rounded-full border px-3 py-1 text-sm transition-colors ' + (product === p ? 'border-primary bg-primary/10 font-medium' : 'border-primary/20 opacity-80 hover:opacity-100')}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+    <div className="divide-y divide-primary/10">
       {sortedPages.map((page, i) => {
         const fm = page.frontMatter
         const pageName = page.route.replace('/changelog/', '')
@@ -81,6 +99,7 @@ export function ChangelogIndexClient({
           </div>
         )
       })}
+    </div>
     </div>
   )
 }

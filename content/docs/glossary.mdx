@@ -1,0 +1,42 @@
+---
+title: Glossary
+description: Canonical product names and the core terms used across the ecosystem.Ai developer documentation.
+---
+
+# Glossary
+
+Use these names when you write about the platform. Each term links to the page that covers it in depth.
+
+## Products
+
+| Canonical name | What it is | Not to be confused with |
+| --- | --- | --- |
+| **ecosystem.Ai Workbench** | The operator UI and API (2.0.x line) where you build projects, configure algorithms and deployments, manage data, and mint API keys. See [Configuration](/docs/configuration). | |
+| **ecosystem.Ai Runtime** | The scoring engine (0.9.x line) that serves deployments. Apps call `POST /invocations` and close the loop with `POST /response`. See [Runtime & Deployment](/docs/runtime). | Workbench, which configures deployments but does not serve production traffic |
+| **ecosystem.Ai Server** | The data and modeling server (0.7.x line) behind Workbench. | Runtime |
+| **Notebooks** | The bundled Jupyter environment for data preparation and the Python clients. | |
+| **Workers** | Agent frameworks and MCP surfaces that let agents call the platform. See [Workers](/docs/workers). | |
+| **Ecosystem Agent** | The in-app Workbench operator chat at `/assistant`. See [Agents](/docs/configuration/workbench_apis/agents). | EcoGentic, Data Agents |
+| **EcoGentic** | Customer-facing conversational journeys. | The Ecosystem Agent operator chat |
+| **Data Agents** | A separate analytics product with specialist agents. See [Data Agents](/docs/modules/data_agents). | Catalog agents in Workbench |
+| **Campaign Management** | The campaign operator product that uses a public Workbench credential. | |
+
+## Platform terms
+
+| Term | Meaning |
+| --- | --- |
+| **Project** | The Workbench container for data, models, and deployments for one use case. See [Projects](/docs/configuration/project). |
+| **Deployment** | A configuration pushed to a Runtime: algorithm, offers, parameters, and plugins. See [Deployment](/docs/runtime/deployment). |
+| **Closed loop** | Scoring with `POST /invocations`, then sending the outcome with `POST /response` so the model learns. `params` is always a JSON **string**. |
+| **Dynamic Engagement** | Online learning algorithms that rank offers and learn from responses. See [Algorithms](/docs/configuration/algorithms). |
+| **Pre-score / post-score plugins** | Java plugins that run before or after scoring in Runtime. Compile them against the Runtime you deploy. |
+| **Virtual variables** | Derived fields that Runtime computes at scoring time. |
+| **Contact Set** | A catalog of customer records used by campaigns and scoring. |
+| **Public API** | The Workbench API gateway under `/public/v1`, called with a public credential and scopes. See [Public APIs](/docs/configuration/workbench_apis/public). |
+| **Private API** | The Workbench session API under `/api/v1`. See [Private APIs](/docs/configuration/workbench_apis/private). |
+| **MCP** | Model Context Protocol tool surfaces on Workbench and Runtime. See [MCPs](/docs/workers/mcps). |
+| **Spend Personality / Money Personality / Interaction Personality** | Personality scoring solutions from transactions, financial behaviour, and interaction events. See [Modules](/docs/modules). |
+| **Sentimental Equilibrium** | Recommended engagement (contact) rate per customer. See [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium). |
+| **Two-Tower / LoRA Recommender** | Embedding-based recommender training and scoring modules. See [Two-Tower](/docs/modules/two_tower) and [LoRA Recommender](/docs/modules/lora). |
+| **Ontology** | The shared concept model used by agents and data mappings. See [Ontology](/docs/ontology). |
+| **Release pin** | Each Workbench build pins a Runtime, Server, and Notebooks version. See [Versions & Images](/docs/quick_start/versions). |
