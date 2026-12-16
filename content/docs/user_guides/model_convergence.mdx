@@ -9,7 +9,7 @@ import { Callout } from 'nextra/components'
 
 This guide covers **behaviour over time** for Dynamic Engagement algorithms: how the options store posterior (and each algorithm’s own score) moves after `/invocations` and `/response`, what counts as a prior, and how operator knobs change both the **score** and the **speed** of arm separation.
 
-It complements the day-one catalog in [Dynamic Interaction Algorithms](/docs/configuration/algorithms) (cold-start tables, prior recipes, algorithm selection). For formulas and options-store fields see the runtime [README_DYNAMIC.md](https://github.com/ecosystemai/ecosystem-runtime/blob/main/README_DYNAMIC.md). For agent-facing cards see [ECOSYSTEM_ALGORITHMS.md](https://github.com/ecosystemai/ecosystem-runtime/blob/main/ECOSYSTEM_ALGORITHMS.md) section 20.
+It complements the day-one catalog in [Dynamic Interaction Algorithms](/docs/configuration/algorithms) (cold-start tables, prior recipes, algorithm selection). Agents can read the same guidance from the Runtime MCP resource `ecosystem://algorithms/selection-guide` (see [MCP Support](/docs/runtime/mcp)).
 
 <Callout type="info" title="Closed loop">
 Scores only move when the runtime sees presentations in `ecosystemruntime` and outcomes in `ecosystemruntime_response`. `POST /invocations` ranks from the options store. `POST /response` with that row’s `uuid` + `offer_name` is what the rolling process counts as a success.

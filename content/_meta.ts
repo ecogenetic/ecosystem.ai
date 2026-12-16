@@ -100,9 +100,4 @@ export default {
       timestamp: false,
     },
   },
-  README: {
-    title: 'readme.md',
-    type: 'page',
-    display: 'hidden',
-  },
 }
