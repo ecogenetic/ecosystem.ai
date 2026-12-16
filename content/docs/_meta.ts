@@ -1,5 +1,6 @@
 export default {
   index: 'Get Started',
+  glossary: 'Glossary',
   quick_start: 'Quick Start',
   marketplace: 'Marketplace Apps',
   configuration: 'Configuration',
