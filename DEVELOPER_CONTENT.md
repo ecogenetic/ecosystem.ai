@@ -2,17 +2,17 @@
 
 This file consolidates the ecosystem.Ai developer documentation for search indexing, LLM RAG, and offline reference. Content is derived from the published docs at https://developer.ecosystem.ai. MDX frontmatter, imports, and presentation components have been removed; technical prose, code, tables, and structure are preserved.
 
-Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
+Corpus: 282 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
 
 ## Document index
 
-- [Bayesian Probabilistic](#docs-configuration-algorithms-baysianprobabilistic) — `docs/configuration/algorithms/baysianprobabilistic.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/baysianprobabilistic
+- [Bayesian Probabilistic](#docs-configuration-algorithms-bayesianprobabilistic) — `docs/configuration/algorithms/bayesianprobabilistic.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/bayesianprobabilistic
 - [Coverage-Aware Thompson](#docs-configuration-algorithms-coveragethompson) — `docs/configuration/algorithms/coveragethompson.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/coveragethompson
 - [Ecosystem Rewards](#docs-configuration-algorithms-ecosystemrewards) — `docs/configuration/algorithms/ecosystemrewards.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/ecosystemrewards
 - [Epsilon Greedy](#docs-configuration-algorithms-epsilongreedy) — `docs/configuration/algorithms/epsilongreedy.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/epsilongreedy
 - [Generative Model](#docs-configuration-algorithms-generativemodel) — `docs/configuration/algorithms/generativemodel.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/generativemodel
 - [Algorithms Overview](#docs-configuration-algorithms-index) — `docs/configuration/algorithms/index.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms
-- [Long-Tail Boost MF](#docs-configuration-algorithms-longtailmf) — `docs/configuration/algorithms/longtailmf.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/longtailmf
+- [Long-Tail Boost MF (WRMF)](#docs-configuration-algorithms-longtailmf) — `docs/configuration/algorithms/longtailmf.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/longtailmf
 - [Loss Aversion](#docs-configuration-algorithms-lossaversion) — `docs/configuration/algorithms/lossaversion.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/lossaversion
 - [Network Analysis](#docs-configuration-algorithms-networkanalysis) — `docs/configuration/algorithms/networkanalysis.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/networkanalysis
 - [Prospect Theory](#docs-configuration-algorithms-prospecttheory) — `docs/configuration/algorithms/prospecttheory.mdx` — https://developer.ecosystem.ai/docs/configuration/algorithms/prospecttheory
@@ -66,14 +66,12 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [MCP](#docs-configuration-workbench-apis-mcp) — `docs/configuration/workbench_apis/mcp.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/mcp
 - [Private APIs](#docs-configuration-workbench-apis-private) — `docs/configuration/workbench_apis/private.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/private
 - [Public APIs](#docs-configuration-workbench-apis-public) — `docs/configuration/workbench_apis/public.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/public
-- [Intro](#docs-documentation-index) — `docs/documentation/index.mdx` — https://developer.ecosystem.ai/docs/documentation
 - [Index](#docs-frontend-angular-index) — `docs/frontend/angular/index.mdx` — https://developer.ecosystem.ai/docs/frontend/angular
 - [Index](#docs-frontend-index) — `docs/frontend/index.mdx` — https://developer.ecosystem.ai/docs/frontend
 - [Index](#docs-frontend-ios-index) — `docs/frontend/ios/index.mdx` — https://developer.ecosystem.ai/docs/frontend/ios
 - [Index](#docs-frontend-python-index) — `docs/frontend/python/index.mdx` — https://developer.ecosystem.ai/docs/frontend/python
+- [Glossary](#docs-glossary) — `docs/glossary.mdx` — https://developer.ecosystem.ai/docs/glossary
 - [Get Started](#docs-index) — `docs/index.mdx` — https://developer.ecosystem.ai/docs
-- [Docker](#docs-local-docker) — `docs/local/docker.mdx` — https://developer.ecosystem.ai/docs/local/docker
-- [Intro](#docs-local-index) — `docs/local/index.mdx` — https://developer.ecosystem.ai/docs/local
 - [AWS Marketplace](#docs-marketplace-aws) — `docs/marketplace/aws.mdx` — https://developer.ecosystem.ai/docs/marketplace/aws
 - [Azure Marketplace](#docs-marketplace-azure) — `docs/marketplace/azure.mdx` — https://developer.ecosystem.ai/docs/marketplace/azure
 - [GCP Marketplace](#docs-marketplace-gcp) — `docs/marketplace/gcp.mdx` — https://developer.ecosystem.ai/docs/marketplace/gcp
@@ -127,6 +125,7 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Time Series Report](#docs-modules-data-agents-reports-time-series) — `docs/modules/data_agents/reports/time_series.mdx` — https://developer.ecosystem.ai/docs/modules/data_agents/reports/time_series
 - [Data Agents Setup](#docs-modules-data-agents-setup) — `docs/modules/data_agents/setup.mdx` — https://developer.ecosystem.ai/docs/modules/data_agents/setup
 - [Modules](#docs-modules-index) — `docs/modules/index.mdx` — https://developer.ecosystem.ai/docs/modules
+- [Interaction Personality](#docs-modules-interaction-personality) — `docs/modules/interaction_personality.mdx` — https://developer.ecosystem.ai/docs/modules/interaction_personality
 - [LoRA Recommender Module](#docs-modules-lora-index) — `docs/modules/lora/index.mdx` — https://developer.ecosystem.ai/docs/modules/lora
 - [LoRA Runtime](#docs-modules-lora-runtime) — `docs/modules/lora/runtime.mdx` — https://developer.ecosystem.ai/docs/modules/lora/runtime
 - [LoRA Training](#docs-modules-lora-training) — `docs/modules/lora/training.mdx` — https://developer.ecosystem.ai/docs/modules/lora/training
@@ -155,6 +154,7 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Index](#docs-modules-spend-personality-index) — `docs/modules/spend_personality/index.mdx` — https://developer.ecosystem.ai/docs/modules/spend_personality
 - [AWS Spend Personality](#docs-modules-spend-personality-install-aws) — `docs/modules/spend_personality/install/aws.mdx` — https://developer.ecosystem.ai/docs/modules/spend_personality/install/aws
 - [Azure Spend Personality](#docs-modules-spend-personality-install-azure) — `docs/modules/spend_personality/install/azure.mdx` — https://developer.ecosystem.ai/docs/modules/spend_personality/install/azure
+- [Install Spend Personality](#docs-modules-spend-personality-install-index) — `docs/modules/spend_personality/install/index.mdx` — https://developer.ecosystem.ai/docs/modules/spend_personality/install
 - [Two-Tower Module — Access & Operations](#docs-modules-two-tower-access) — `docs/modules/two_tower/access.mdx` — https://developer.ecosystem.ai/docs/modules/two_tower/access
 - [Two-Tower Module — API Reference](#docs-modules-two-tower-api) — `docs/modules/two_tower/api.mdx` — https://developer.ecosystem.ai/docs/modules/two_tower/api
 - [Two-Tower Module — Architecture & Theory](#docs-modules-two-tower-concepts) — `docs/modules/two_tower/concepts.mdx` — https://developer.ecosystem.ai/docs/modules/two_tower/concepts
@@ -191,9 +191,9 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Quick Start](#docs-quick-start-index) — `docs/quick_start/index.mdx` — https://developer.ecosystem.ai/docs/quick_start
 - [Kubernetes](#docs-quick-start-kubernetes) — `docs/quick_start/kubernetes.mdx` — https://developer.ecosystem.ai/docs/quick_start/kubernetes
 - [Local Setup](#docs-quick-start-local-setup) — `docs/quick_start/local_setup.mdx` — https://developer.ecosystem.ai/docs/quick_start/local_setup
-- [Marketplace](#docs-quick-start-marketplace) — `docs/quick_start/marketplace.mdx` — https://developer.ecosystem.ai/docs/quick_start/marketplace
 - [Openshift](#docs-quick-start-openshift) — `docs/quick_start/openshift.mdx` — https://developer.ecosystem.ai/docs/quick_start/openshift
 - [Post Install](#docs-quick-start-post-install) — `docs/quick_start/post_install.mdx` — https://developer.ecosystem.ai/docs/quick_start/post_install
+- [Versions & Images](#docs-quick-start-versions) — `docs/quick_start/versions.mdx` — https://developer.ecosystem.ai/docs/quick_start/versions
 - [API Access](#docs-runtime-access) — `docs/runtime/access.mdx` — https://developer.ecosystem.ai/docs/runtime/access
 - [API Configuration Plugin](#docs-runtime-apiconfiguration-index) — `docs/runtime/apiconfiguration/index.mdx` — https://developer.ecosystem.ai/docs/runtime/apiconfiguration
 - [Product Master Plugin](#docs-runtime-apiconfiguration-productmaster) — `docs/runtime/apiconfiguration/productmaster.mdx` — https://developer.ecosystem.ai/docs/runtime/apiconfiguration/productmaster
@@ -206,7 +206,6 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Logging](#docs-runtime-logging) — `docs/runtime/logging.mdx` — https://developer.ecosystem.ai/docs/runtime/logging
 - [MCP Support](#docs-runtime-mcp) — `docs/runtime/mcp.mdx` — https://developer.ecosystem.ai/docs/runtime/mcp
 - [MLFlow Integration](#docs-runtime-mlflowintegration) — `docs/runtime/mlflowintegration.mdx` — https://developer.ecosystem.ai/docs/runtime/mlflowintegration
-- [Model Convergence](#docs-runtime-model-convergence) — `docs/runtime/model_convergence.mdx` — https://developer.ecosystem.ai/docs/runtime/model_convergence
 - [Plugins](#docs-runtime-plugins-index) — `docs/runtime/plugins/index.mdx` — https://developer.ecosystem.ai/docs/runtime/plugins
 - [Post-Predict Plugins](#docs-runtime-plugins-postpredict) — `docs/runtime/plugins/postpredict.mdx` — https://developer.ecosystem.ai/docs/runtime/plugins/postpredict
 - [Pre-Predict Plugins](#docs-runtime-plugins-prepredict) — `docs/runtime/plugins/prepredict.mdx` — https://developer.ecosystem.ai/docs/runtime/plugins/prepredict
@@ -220,7 +219,7 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Pre-Score Basic Plugin](#docs-runtime-prepredict-prescorebasic) — `docs/runtime/prepredict/prescorebasic.mdx` — https://developer.ecosystem.ai/docs/runtime/prepredict/prescorebasic
 - [Pre-Score Dynamic Plugin](#docs-runtime-prepredict-prescoredynamic) — `docs/runtime/prepredict/prescoredynamic.mdx` — https://developer.ecosystem.ai/docs/runtime/prepredict/prescoredynamic
 - [Pre-Score Lookup Plugin](#docs-runtime-prepredict-prescorelookup) — `docs/runtime/prepredict/prescorelookup.mdx` — https://developer.ecosystem.ai/docs/runtime/prepredict/prescorelookup
-- [ecosystem.Ai runtime release notes](#docs-runtime-runtimeversion) — `docs/runtime/runtimeversion.mdx` — https://developer.ecosystem.ai/docs/runtime/runtimeversion
+- [Runtime release history](#docs-runtime-runtimeversion) — `docs/runtime/runtimeversion.mdx` — https://developer.ecosystem.ai/docs/runtime/runtimeversion
 - [Campaign Testing](#docs-runtime-testing) — `docs/runtime/testing.mdx` — https://developer.ecosystem.ai/docs/runtime/testing
 - [Campaign delivery](#docs-user-guides-campaigns-index) — `docs/user_guides/campaigns/index.mdx` — https://developer.ecosystem.ai/docs/user_guides/campaigns
 - [Deployment](#docs-user-guides-dynamic-deployment) — `docs/user_guides/dynamic/deployment.mdx` — https://developer.ecosystem.ai/docs/user_guides/dynamic/deployment
@@ -257,19 +256,18 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Claude Agent](#docs-workers-agent-framework-claude-agent) — `docs/workers/agent_framework/claude-agent.mdx` — https://developer.ecosystem.ai/docs/workers/agent_framework/claude-agent
 - [Agent Framework](#docs-workers-agent-framework-index) — `docs/workers/agent_framework/index.mdx` — https://developer.ecosystem.ai/docs/workers/agent_framework
 - [Journey Management](#docs-workers-agent-framework-journeys) — `docs/workers/agent_framework/journeys.mdx` — https://developer.ecosystem.ai/docs/workers/agent_framework/journeys
-- [Agents](#docs-workers-agents) — `docs/workers/agents.mdx` — https://developer.ecosystem.ai/docs/workers/agents
 - [Language Chat Models](#docs-workers-generative) — `docs/workers/generative.mdx` — https://developer.ecosystem.ai/docs/workers/generative
 - [Workers](#docs-workers-index) — `docs/workers/index.mdx` — https://developer.ecosystem.ai/docs/workers
 - [MCPs](#docs-workers-mcps) — `docs/workers/mcps.mdx` — https://developer.ecosystem.ai/docs/workers/mcps
 - [Python](#docs-workers-python) — `docs/workers/python.mdx` — https://developer.ecosystem.ai/docs/workers/python
 - [Worker Architecture](#docs-workers-worker-arch) — `docs/workers/worker_arch.mdx` — https://developer.ecosystem.ai/docs/workers/worker_arch
 - [Changelog](#changelog) — `changelog.mdx` — https://developer.ecosystem.ai/changelog
-- [⚙️ Config v0.6.304.04](#changelog-config-v0-6-304-04) — `changelog/config_v0.6.304.04.mdx` — https://developer.ecosystem.ai/changelog/config_v0.6.304.04
-- [ecosystem.Ai v0.6.304.04](#changelog-v0-6-304-04) — `changelog/v0.6.304.04.mdx` — https://developer.ecosystem.ai/changelog/v0.6.304.04
-- [ecosystem.Ai v0.6.401.00](#changelog-v0-6-401-00) — `changelog/v0.6.401.00.mdx` — https://developer.ecosystem.ai/changelog/v0.6.401.00
-- [ecosystem.Ai v0.6.500.01](#changelog-v0-6-500-01) — `changelog/v0.6.500.01.mdx` — https://developer.ecosystem.ai/changelog/v0.6.500.01
-- [ecosystem.Ai v0.6.601.00](#changelog-v0-6-601-00) — `changelog/v0.6.601.00.mdx` — https://developer.ecosystem.ai/changelog/v0.6.601.00
-- [ecosystem.Ai v0.7.900.00](#changelog-v0-7-900-00) — `changelog/v0.7.900.00.mdx` — https://developer.ecosystem.ai/changelog/v0.7.900.00
+- [Platform v0.6.304.04 (config)](#changelog-config-v0-6-304-04) — `changelog/config_v0.6.304.04.mdx` — https://developer.ecosystem.ai/changelog/config_v0.6.304.04
+- [Platform v0.6.304.04](#changelog-v0-6-304-04) — `changelog/v0.6.304.04.mdx` — https://developer.ecosystem.ai/changelog/v0.6.304.04
+- [Platform v0.6.401.00](#changelog-v0-6-401-00) — `changelog/v0.6.401.00.mdx` — https://developer.ecosystem.ai/changelog/v0.6.401.00
+- [Platform v0.6.500.01](#changelog-v0-6-500-01) — `changelog/v0.6.500.01.mdx` — https://developer.ecosystem.ai/changelog/v0.6.500.01
+- [Platform v0.6.601.00](#changelog-v0-6-601-00) — `changelog/v0.6.601.00.mdx` — https://developer.ecosystem.ai/changelog/v0.6.601.00
+- [Platform v0.7.900.00](#changelog-v0-7-900-00) — `changelog/v0.7.900.00.mdx` — https://developer.ecosystem.ai/changelog/v0.7.900.00
 - [Runtime v0.9.5.0](#changelog-v0-9-5-0) — `changelog/v0.9.5.0.mdx` — https://developer.ecosystem.ai/changelog/v0.9.5.0
 - [Runtime v0.9.6.0](#changelog-v0-9-6-0) — `changelog/v0.9.6.0.mdx` — https://developer.ecosystem.ai/changelog/v0.9.6.0
 - [Runtime v0.9.6.1.2](#changelog-v0-9-6-1-2) — `changelog/v0.9.6.1.2.mdx` — https://developer.ecosystem.ai/changelog/v0.9.6.1.2
@@ -279,8 +277,8 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Runtime v0.9.7.0](#changelog-v0-9-7-0) — `changelog/v0.9.7.0.mdx` — https://developer.ecosystem.ai/changelog/v0.9.7.0
 - [Workbench 2.0.3 (build 3536)](#changelog-workbench-2-0-3-build-3536) — `changelog/workbench-2.0.3-build-3536.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3536
 - [Workbench 2.0.3 (build 3590)](#changelog-workbench-2-0-3-build-3590) — `changelog/workbench-2.0.3-build-3590.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3590
-- [Workbench 2.0.3 updates](#changelog-workbench-2-0-3-build-3607) — `changelog/workbench-2.0.3-build-3607.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
-- [Workbench 2.0.3](#changelog-workbench-2-0-3) — `changelog/workbench-2.0.3.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3
+- [Workbench 2.0.3 (build 3607)](#changelog-workbench-2-0-3-build-3607) — `changelog/workbench-2.0.3-build-3607.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
+- [Workbench 2.0.3 (build 3216)](#changelog-workbench-2-0-3) — `changelog/workbench-2.0.3.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3
 - [Workbench 2.0](#changelog-workbench-2-0) — `changelog/workbench-2.0.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0
 - [Three essential steps to detect customer happiness](#blog-2024-06-29-happiness) — `blog/2024-06-29_happiness.mdx` — https://developer.ecosystem.ai/blog/2024-06-29_happiness
 - [ecosystem.Ai 2024 Roadmap](#blog-2024-06-30-2024-roadmap) — `blog/2024-06-30_2024_roadmap.mdx` — https://developer.ecosystem.ai/blog/2024-06-30_2024_roadmap
@@ -297,8 +295,8 @@ Corpus: 284 documents. Regenerate with `python3.14 scripts/generate_developer_co
 
 ## Bayesian Probabilistic
 
-Source: `docs/configuration/algorithms/baysianprobabilistic.mdx`
-URL: https://developer.ecosystem.ai/docs/configuration/algorithms/baysianprobabilistic
+Source: `docs/configuration/algorithms/bayesianprobabilistic.mdx`
+URL: https://developer.ecosystem.ai/docs/configuration/algorithms/bayesianprobabilistic
 Summary: Bayesian Probabilistic
 
 # Bayesian Probabilistic
@@ -1301,7 +1299,7 @@ The `approach` field selects the top-level Dynamic Algorithm. When `approach` is
 |------------------|-----------|-------------------|
 | `binaryThompson` | [Ecosystem Rewards (Thompson Sampling)](/docs/configuration/algorithms/ecosystemrewards) | `RollingEcosystemRewards` |
 | `epsilonGreedy` | [Epsilon Greedy](/docs/configuration/algorithms/epsilongreedy) | `RollingEcosystemRewards` |
-| `naiveBayes` | [Bayesian Probabilistic](/docs/configuration/algorithms/baysianprobabilistic) | `RollingNaiveBayes` |
+| `naiveBayes` | [Bayesian Probabilistic](/docs/configuration/algorithms/bayesianprobabilistic) | `RollingNaiveBayes` |
 | `QLearning` | [Q-Learning](/docs/configuration/algorithms/qlearning) | `RollingQLearning` |
 | `Network` | [Network Analysis (PageRank)](/docs/configuration/algorithms/networkanalysis) | `RollingNetwork` |
 | `behaviorAlgos` | Human Behavioral (see behavioral types) | `RollingBehavior` |
@@ -1643,13 +1641,13 @@ For custom formulas, see [Custom Reward Functions](/docs/configuration/dynamic/c
 
 ---
 
-## Long-Tail Boost MF
+## Long-Tail Boost MF (WRMF)
 
 Source: `docs/configuration/algorithms/longtailmf.mdx`
 URL: https://developer.ecosystem.ai/docs/configuration/algorithms/longtailmf
 Summary: Long-Tail Boost Matrix Factorization for dynamic interactions in ecosystem.Ai
 
-# Long-Tail Boost MF
+# Long-Tail Boost MF (WRMF)
 
 **Weighted Regularized Matrix Factorization (WRMF)** on implicit feedback, with a **long-tail reweighting** term that down-weights frequently exposed items so latent collaborative signal is combined with catalog diversity.
 
@@ -3328,7 +3326,7 @@ Different channels can be used to access the scores. This is useful when using t
 The number of responses to return. This is useful when using the API to return multiple scores. For data lookup options only one response is returned.
 
 #### Debug (optional)
-Add top-level `"debug": "true"` on `/invocations` to receive a sibling `debug` object with operator-facing `explanations`, pipeline errors, Mongo status, and sanitized params when scoring fails silently. Workbench Test renders those explanations. Use for developer diagnostics only — omit in production traffic. See [Runtime integration guide](https://github.com/ecogenetic/ecosystem-runtime/blob/main/ECOSYSTEM_INTEGRATION_RUNTIME.md#debug-response-opt-in).
+Add top-level `"debug": "true"` on `/invocations` to receive a sibling `debug` object with operator-facing `explanations`, pipeline errors, Mongo status, and sanitized params when scoring fails silently. Workbench Test renders those explanations. Use for developer diagnostics only — omit in production traffic.
 
 #### The `params` field
 `params` on `/invocations` is a JSON **string**, not a nested object. With the Score API selected, encode one of the following objects as that string (`""` or `'{"input":[...],"value":[...]}'`).
@@ -3825,16 +3823,18 @@ The rewards function can return two different types of rewards: `reward` and `le
 ## Template Rewards Class
 The template rewards class uses configurable Business Logic functions to calculate the rewards. The template checks for an Additional Corpora named `rewards_business_logic`. This collection should contain the name of the function to be called and the output variable to use - to cater for business logic functions which return multiple values. The `type` should also be indicated for each document, this field can be either `reward` or `learning_reward`, depending on whether the reward should impact the scoring or learning of the algorithm. An example of a `rewards_business_logic` collection is shown below:
 ```json
-{
-  "function_name": "doWork",
-  "type": "reward",
-  "output": "reward_value"
-},
-{
-  "function_name": "doWork",
-  "type": "learning_reward",
-  "output": "learning_value"
-}
+[
+  {
+    "function_name": "doWork",
+    "type": "reward",
+    "output": "reward_value"
+  },
+  {
+    "function_name": "doWork",
+    "type": "learning_reward",
+    "output": "learning_value"
+  }
+]
 ```
 When the Additional Corpora is linked to the [Deployment](/docs/configuration/deployment/parameters) it should be configured with `type` as the Key. The BusinessLogicReward class will use the configured Business Logic functions to produce `reward` and `learning_reward` and save the values in `params` for use in the Dynamic Interaction algorithm.
 ```java
@@ -4161,7 +4161,7 @@ Default Dynamic Engagement algorithm. Thompson Sampling with Beta distributions 
 
 Simplest bandit: with probability ε explore randomly, else exploit highest empirical rate. Good for explainable A/B testing.
 
-#### [Bayesian Probabilistic](/docs/configuration/algorithms/baysianprobabilistic) (`naiveBayes`)
+#### [Bayesian Probabilistic](/docs/configuration/algorithms/bayesianprobabilistic) (`naiveBayes`)
 
 Naive Bayes over discrete features. Less focus on explore/exploit; uses Lookup Parameters for inference variables. Runtime uses Bernoulli Naive Bayes.
 
@@ -4232,7 +4232,7 @@ Source: `docs/configuration/dynamic/process.mdx`
 URL: https://developer.ecosystem.ai/docs/configuration/dynamic/process
 Summary: Dynamic Interactions Process
 
-## Dynamic Interactions Process
+# Dynamic Interaction Process
 
 The internal process functions as follows for real-time inference:
 - **Invocations [API](/docs/runtime/access) is called**: When api is called, the engine will have the configuration loaded from startup. On first load certain actions are performed to prepare environment. Housekeeping actions are also performed like [creating indexes](/docs/configuration/dynamic/process#indexes).
@@ -4640,7 +4640,7 @@ Inside a project, the **Deployments** table lists each deployment step (for exam
 
 ## Settings
 
-Here's a snapshot of what a comprehensive project configuration might look like, including many of the options and features to be discussed.
+Here's an abridged snapshot of a comprehensive project configuration. Lists show one or two entries each; a real project has more.
 
 ```json
 {
@@ -4652,42 +4652,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
         {
             "database": "master",
             "collection": "bank_transactions"
-        },
-        {
-            "database": "master",
-            "collection": "bank_transactions_personality"
-        },
-        {
-            "database": "master",
-            "collection": "bank_transactions_personality_bydate"
-        },
-        {
-            "database": "master",
-            "collection": "bank_transactions_personality_options"
-        },
-        {
-            "database": "master",
-            "collection": "bank_transactions_money"
-        },
-        {
-            "database": "master",
-            "collection": "spend_personality__network"
-        },
-        {
-            "database": "master",
-            "collection": "spend_personality__network_config"
-        },
-        {
-            "database": "master",
-            "collection": "spend_personality__network_selector"
-        },
-        {
-            "database": "master",
-            "collection": "spend_personality__network_selector_options"
-        },
-        {
-            "database": "master",
-            "collection": "bank_transactions_reliability"
         }
     ],
     "project_files": [
@@ -4706,24 +4670,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
             "size": 0.18,
             "canRead": true,
             "isDirectory": false
-        },
-        {
-            "name": "spend_personality.txt",
-            "absolutePath": "/data/spend_personality.txt"
-        },
-        {
-            "name": "money_personality.txt",
-            "absolutePath": "/data/money_personality.txt"
-        },
-        {
-            "name": "config",
-            "date": "2024-04-28",
-            "absolutePath": "/data/config"
-        },
-        {
-            "name": "bank_customer__list.csv",
-            "date": "2024-04-28",
-            "absolutePath": "/data/bank_customer__list.csv"
         }
     ],
     "project_networks": [
@@ -4771,12 +4717,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
     "userid": "ecosystem",
     "uuid": "20bdf5c6-be30-4fdd-8c43-4ec1663e6571",
     "project_end_date": "2026-05-02",
-    "undefined": [
-        {
-            "name": "Spend Personality 0.09.1",
-            "date": "2024-04-15"
-        }
-    ],
     "project_cpr_client_analytics": [
         {
             "name": "spend_personality_590",
@@ -4792,10 +4732,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
         },
         {
             "name": "Postgres-bank_transactions",
-            "date": "2024-03-30"
-        },
-        {
-            "name": "Postgres-bank_transactions-drop",
             "date": "2024-03-30"
         }
     ],
@@ -4815,86 +4751,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
             "algo": "glm",
             "parameters[22].actual_value": "---",
             "output.validation_metrics.r2": 0.04324034294718049
-        },
-        {
-            "parameters[21].actual_value": 20,
-            "output.validation_metrics.model_category": "Multinomial",
-            "output.validation_metrics.logloss": 0.5139734681851796,
-            "output.validation_metrics.RMSE": 0.4038291760955808,
-            "response_column_name": "personality",
-            "output.validation_metrics.mean_per_class_error": 0.3984280701754386,
-            "output.end_time": 1710851749153,
-            "model_id.name": "XRT_1_AutoML_2_20240319_123546",
-            "output.validation_metrics.MSE": 0.16307800346603557,
-            "data_frame.name": "AutoML_2_20240319_123546_training_bank_customer0_8.hex",
-            "output.model_summary.data[3][0]": 163134,
-            "algo": "drf",
-            "parameters[22].actual_value": 1,
-            "output.validation_metrics.r2": 0.0055693412064614645
-        },
-        {
-            "parameters[21].actual_value": 15,
-            "output.validation_metrics.model_category": "Multinomial",
-            "output.validation_metrics.logloss": 0.00504091424119842,
-            "output.validation_metrics.RMSE": 0.03350626288016139,
-            "response_column_name": "personality_description",
-            "output.validation_metrics.mean_per_class_error": 0.0012288059914334056,
-            "output.end_time": 1711196621263,
-            "model_id.name": "GBM_1_AutoML_1_20240323_121956",
-            "output.validation_metrics.MSE": 0.001122669652194481,
-            "data_frame.name": "AutoML_1_20240323_121956_training_bank_transactions__enriched.hex",
-            "output.model_summary.data[3][0]": 1591898,
-            "algo": "gbm",
-            "parameters[22].actual_value": 100,
-            "output.validation_metrics.r2": 0.9987902818019092
-        },
-        {
-            "parameters[21].actual_value": true,
-            "output.validation_metrics.model_category": "Multinomial",
-            "output.validation_metrics.logloss": 0.5281917248961325,
-            "output.validation_metrics.RMSE": 0.4061316271799821,
-            "response_column_name": "personality",
-            "output.validation_metrics.mean_per_class_error": 0.39896140350877196,
-            "output.end_time": 1710851749497,
-            "model_id.name": "DeepLearning_1_AutoML_2_20240319_123546",
-            "output.validation_metrics.MSE": 0.16494289859585998,
-            "data_frame.name": "AutoML_2_20240319_123546_training_bank_customer0_8.hex",
-            "output.model_summary.data[3][0]": "Input",
-            "algo": "deeplearning",
-            "parameters[22].actual_value": true,
-            "output.validation_metrics.r2": -0.005802571946242674
-        },
-        {
-            "parameters[21].actual_value": 20,
-            "output.validation_metrics.model_category": "Multinomial",
-            "output.validation_metrics.logloss": 0.54451602038775,
-            "output.validation_metrics.RMSE": 0.4116196202612879,
-            "response_column_name": "personality",
-            "output.validation_metrics.mean_per_class_error": 0.3879578947368421,
-            "output.end_time": 1710851747910,
-            "model_id.name": "DRF_1_AutoML_2_20240319_123546",
-            "output.validation_metrics.MSE": 0.16943071178404687,
-            "data_frame.name": "AutoML_2_20240319_123546_training_bank_customer0_8.hex",
-            "output.model_summary.data[3][0]": 394707,
-            "algo": "drf",
-            "parameters[22].actual_value": 1,
-            "output.validation_metrics.r2": -0.033168733724158406
-        },
-        {
-            "parameters[21].actual_value": 16,
-            "output.validation_metrics.model_category": "Multinomial",
-            "output.validation_metrics.logloss": 0.509847958643211,
-            "output.validation_metrics.RMSE": 0.40153470072547653,
-            "response_column_name": "personality",
-            "output.validation_metrics.mean_per_class_error": 0.3989894736842105,
-            "output.end_time": 1710851749737,
-            "model_id.name": "GBM_grid_1_AutoML_2_20240319_123546_model_1",
-            "output.validation_metrics.MSE": 0.16123011588669803,
-            "data_frame.name": "AutoML_2_20240319_123546_training_bank_customer0_8.hex",
-            "output.model_summary.data[3][0]": 87275,
-            "algo": "gbm",
-            "parameters[22].actual_value": 100,
-            "output.validation_metrics.r2": 0.016837544298485163
         }
     ],
     "project_start_date": "2024-05-02",
@@ -5041,633 +4897,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
             },
             "updated_date": "2024-06-10T13:19:34.099Z",
             "deployment_id": "spend_personality_model"
-        },
-        {
-            "budget_tracker": {
-                "budget_parameters_database": "",
-                "budget_parameters_datasource": "mongodb",
-                "budget_id": "",
-                "description": "",
-                "budget_parameters_table_collection": "",
-                "x_axis_datasource": "offer_matrix",
-                "x_axis_name": "",
-                "acc_namesource": "",
-                "y_axis_name": "",
-                "y_axis_namesource": "",
-                "acc_name": "",
-                "budget_strategy": "",
-                "x_axis_namesource": "",
-                "acc_datasource": "offer_matrix",
-                "y_axis_datasource": "offer_matrix"
-            },
-            "date": "2024-04-15",
-            "complexity": "low",
-            "plugins": {
-                "post_score_class_text": "PostScoreMoneyPersonality.java",
-                "post_score_class_code": "",
-                "api_endpoint_code": "",
-                "pre_score_class_text": "",
-                "pre_score_class_code": ""
-            },
-            "model_configuration": {},
-            "setup_offer_matrix": {
-                "offer_lookup_id": "",
-                "database": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "project_status": "experiment",
-            "description": "Money personality detection.",
-            "multi_armed_bandit": {
-                "epsilon": "",
-                "duration": 0,
-                "pulse_responder_uuid": ""
-            },
-            "whitelist": {
-                "table_collection": "",
-                "datasource": "mongodb",
-                "database": ""
-            },
-            "version": "0.04",
-            "model_selector": {
-                "selector_column": "",
-                "lookup": "",
-                "database": "",
-                "selector": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "performance_expectation": "high",
-            "pattern_selector": {
-                "pattern": "",
-                "duration": ""
-            },
-            "paths": {
-                "logging_collection_response": "ecosystemruntime_response",
-                "logging_collection": "ecosystemruntime",
-                "logging_database": "logging",
-                "mongo_server_port": "ecosystem-server:54445",
-                "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
-                "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
-                "data_path": "/data/",
-                "build_server_path": "<JENKINS_URL>",
-                "scoring_engine_path_dev": "http://ecosystem-runtime2:8092",
-                "aws_container_resource": "",
-                "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
-                "git_repo_path_branch": "spendpersonality",
-                "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "<your-password>",
-                "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "<your-git-repo-url>"
-            },
-            "updated_by": "admin@ecosystem.ai",
-            "options": {
-                "is_offer_matrix": false,
-                "is_multi_armed_bandit": false,
-                "is_enable_plugins": true,
-                "is_whitelist": false,
-                "is_corpora": false,
-                "is_custom_api": false,
-                "is_budget_tracking": false,
-                "is_params_from_data_source": true,
-                "is_model_selector": false,
-                "is_generate_dashboards": false,
-                "is_pattern_selector": false,
-                "is_prediction_model": false
-            },
-            "corpora": {
-                "corpora": ""
-            },
-            "parameter_access": {
-                "lookup": {
-                    "value": 123,
-                    "key": "customer"
-                },
-                "create_virtual_variables": false,
-                "database": "master",
-                "datasource": "mongodb",
-                "lookup_fields": [
-                    "adventurer",
-                    "adventurous",
-                    "borrower",
-                    "carefree",
-                    "cautious",
-                    "conservative",
-                    "customer",
-                    "indulger",
-                    "item",
-                    "personality",
-                    "personality_score",
-                    "prudent",
-                    "total_spend",
-                    "trait"
-                ],
-                "lookup_defaults": "",
-                "virtual_variables": [],
-                "table_collection": "bank_transactions_money",
-                "fields": "customer,total_spend,conservative,indulger,adventurer,borrower,cautious,carefree,personality,personality_score,prudent,adventurous,trait,item"
-            },
-            "updated_date": "2024-06-10T10:51:57.726Z",
-            "deployment_id": "money_personality"
-        },
-        {
-            "budget_tracker": {
-                "budget_parameters_database": "",
-                "budget_parameters_datasource": "mongodb",
-                "budget_id": "",
-                "description": "",
-                "budget_parameters_table_collection": "",
-                "x_axis_datasource": "offer_matrix",
-                "x_axis_name": "",
-                "acc_namesource": "",
-                "y_axis_name": "",
-                "y_axis_namesource": "",
-                "acc_name": "",
-                "budget_strategy": "",
-                "x_axis_namesource": "",
-                "acc_datasource": "offer_matrix",
-                "y_axis_datasource": "offer_matrix"
-            },
-            "date": "2024-04-01",
-            "complexity": "medium",
-            "plugins": {
-                "post_score_class_text": "PlatformDynamicEngagement.java",
-                "post_score_class_code": "",
-                "api_endpoint_code": "",
-                "pre_score_class_text": "",
-                "pre_score_class_code": ""
-            },
-            "model_configuration": {},
-            "setup_offer_matrix": {
-                "offer_lookup_id": "",
-                "database": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "project_status": "experiment",
-            "description": "Dynamic personality based on base behaviors: (http://ecosystem-runtime3:8093)",
-            "multi_armed_bandit": {
-                "epsilon": "0.20",
-                "duration": 0,
-                "pulse_responder_uuid": "2a4c537a-6e76-4383-aa4d-d7644e62fcfe"
-            },
-            "whitelist": {
-                "table_collection": "",
-                "datasource": "mongodb",
-                "database": ""
-            },
-            "version": "0.2",
-            "model_selector": {
-                "selector_column": "",
-                "lookup": "",
-                "database": "",
-                "selector": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "performance_expectation": "high",
-            "pattern_selector": {
-                "pattern": "",
-                "duration": ""
-            },
-            "paths": {
-                "logging_collection_response": "ecosystemruntime_response",
-                "logging_collection": "ecosystemruntime",
-                "logging_database": "logging",
-                "mongo_server_port": "ecosystem-server:54445",
-                "scoring_engine_path_prod": "http://ecosystem-runtime3:8093",
-                "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
-                "data_path": "/data/",
-                "build_server_path": "<JENKINS_URL>",
-                "scoring_engine_path_dev": "http://ecosystem-runtime3:8093",
-                "aws_container_resource": "",
-                "scoring_engine_path_test": "http://ecosystem-runtime3:8093",
-                "git_repo_path_branch": "spendpersonality",
-                "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "<your-password>",
-                "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "<your-git-repo-url>"
-            },
-            "updated_by": "admin@ecosystem.ai",
-            "options": {
-                "is_offer_matrix": false,
-                "is_multi_armed_bandit": true,
-                "is_enable_plugins": true,
-                "is_whitelist": false,
-                "is_corpora": false,
-                "is_custom_api": false,
-                "is_budget_tracking": false,
-                "is_params_from_data_source": true,
-                "is_model_selector": false,
-                "is_generate_dashboards": false,
-                "is_pattern_selector": false,
-                "is_prediction_model": false
-            },
-            "corpora": {
-                "corpora": ""
-            },
-            "parameter_access": {
-                "lookup": {
-                    "value": 123,
-                    "key": "customer"
-                },
-                "create_virtual_variables": false,
-                "database": "master",
-                "datasource": "mongodb",
-                "lookup_fields": [
-                    "Extrovert",
-                    "Introvert",
-                    "segment_enum"
-                ],
-                "lookup_defaults": "{proprtyOwnership:1,numberOfChildren:1,maritalStatus:1,numberOfProducts:1,age:1,education:1,language:1}",
-                "virtual_variables": [],
-                "table_collection": "bank_customer",
-                "fields": "proprtyOwnership,numberOfChildren,maritalStatus,language,numberOfProducts,region,age,numberOfAddresses,education,gender,changeIndicatorThree,changeIndicatorSix,customer,segment_enum,segment,Extrovert,Introvert,personality,regiojn"
-            },
-            "updated_date": "2024-06-11T08:28:34.811Z",
-            "deployment_id": "spend_personality_dynamic"
-        },
-        {
-            "budget_tracker": {
-                "budget_parameters_database": "",
-                "budget_parameters_datasource": "mongodb",
-                "budget_id": "",
-                "description": "",
-                "budget_parameters_table_collection": "",
-                "x_axis_datasource": "offer_matrix",
-                "x_axis_name": "",
-                "acc_namesource": "",
-                "y_axis_name": "",
-                "y_axis_namesource": "",
-                "acc_name": "",
-                "budget_strategy": "",
-                "x_axis_namesource": "",
-                "acc_datasource": "offer_matrix",
-                "y_axis_datasource": "offer_matrix"
-            },
-            "date": "2024-04-15",
-            "complexity": "low",
-            "plugins": {
-                "post_score_class_text": "PostScoreSpendingPersonality.java",
-                "post_score_class_code": "",
-                "api_endpoint_code": "",
-                "pre_score_class_text": "",
-                "pre_score_class_code": ""
-            },
-            "model_configuration": {},
-            "setup_offer_matrix": {
-                "offer_lookup_id": "",
-                "database": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "project_status": "experiment",
-            "description": "Determine spend personality for customer: (http://ecosystem-runtime4:8094)",
-            "multi_armed_bandit": {
-                "epsilon": "",
-                "duration": 0,
-                "pulse_responder_uuid": ""
-            },
-            "whitelist": {
-                "table_collection": "",
-                "datasource": "mongodb",
-                "database": ""
-            },
-            "version": "0.04",
-            "model_selector": {
-                "selector_column": "",
-                "lookup": "",
-                "database": "",
-                "selector": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "performance_expectation": "high",
-            "pattern_selector": {
-                "pattern": "",
-                "duration": ""
-            },
-            "paths": {
-                "logging_collection_response": "ecosystemruntime_response",
-                "logging_collection": "ecosystemruntime",
-                "logging_database": "logging",
-                "mongo_server_port": "ecosystem-server:54445",
-                "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
-                "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
-                "data_path": "/data/",
-                "build_server_path": "<JENKINS_URL>",
-                "scoring_engine_path_dev": "http://ecosystem-runtime4:8094",
-                "aws_container_resource": "",
-                "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
-                "git_repo_path_branch": "spendpersonality0.08",
-                "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "<your-password>",
-                "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "<your-git-repo-url>"
-            },
-            "updated_by": "admin@ecosystem.ai",
-            "options": {
-                "is_offer_matrix": false,
-                "is_multi_armed_bandit": false,
-                "is_enable_plugins": true,
-                "is_whitelist": false,
-                "is_corpora": false,
-                "is_custom_api": false,
-                "is_budget_tracking": false,
-                "is_params_from_data_source": true,
-                "is_model_selector": false,
-                "is_generate_dashboards": false,
-                "is_pattern_selector": false,
-                "is_prediction_model": false
-            },
-            "corpora": {
-                "corpora": ""
-            },
-            "parameter_access": {
-                "create_virtual_variables": false,
-                "lookup": {
-                    "value": 123,
-                    "key": "customer"
-                },
-                "database": "master",
-                "datasource": "mongodb",
-                "lookup_fields": [
-                    "Enthusiastic",
-                    "Experiential",
-                    "Extrovert",
-                    "Industrious",
-                    "Intentional",
-                    "Introvert",
-                    "count",
-                    "customer",
-                    "item",
-                    "personality",
-                    "personality_score",
-                    "trait",
-                    "trait_score"
-                ],
-                "lookup_defaults": "",
-                "virtual_variables": [],
-                "table_collection": "bank_transactions_personality",
-                "fields": "count,customer,Industrious,Intentional,Experiential,Enthusiastic,personality_score,personality,Extrovert,Introvert,trait_score,trait,item"
-            },
-            "updated_date": "2024-06-12T13:12:18.917Z",
-            "deployment_id": "spend_personality"
-        },
-        {
-            "budget_tracker": {
-                "budget_parameters_database": "",
-                "budget_parameters_datasource": "mongodb",
-                "budget_id": "",
-                "description": "",
-                "budget_parameters_table_collection": "",
-                "x_axis_datasource": "offer_matrix",
-                "x_axis_name": "",
-                "acc_namesource": "",
-                "y_axis_name": "",
-                "y_axis_namesource": "",
-                "acc_name": "",
-                "budget_strategy": "",
-                "x_axis_namesource": "",
-                "acc_datasource": "offer_matrix",
-                "y_axis_datasource": "offer_matrix"
-            },
-            "date": "2024-04-25",
-            "complexity": "low",
-            "plugins": {
-                "post_score_class_text": "PostScoreNetwork.java",
-                "post_score_class_code": ""
-            },
-            "model_configuration": {},
-            "setup_offer_matrix": {
-                "offer_lookup_id": "",
-                "database": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "project_status": "experiment",
-            "description": "ENTRY: network selector (http://ecosystem-runtime:8091)",
-            "multi_armed_bandit": {
-                "epsilon": "0.05",
-                "duration": 0,
-                "pulse_responder_uuid": "1f758163-ee75-46c1-8187-8f6816da244d"
-            },
-            "whitelist": {
-                "table_collection": "",
-                "datasource": "mongodb",
-                "database": ""
-            },
-            "version": "0.22",
-            "model_selector": {
-                "selector_column": "",
-                "lookup": "",
-                "database": "",
-                "selector": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "performance_expectation": "high",
-            "pattern_selector": {
-                "pattern": "",
-                "duration": ""
-            },
-            "paths": {
-                "logging_collection_response": "ecosystemruntime_response",
-                "logging_collection": "ecosystemruntime",
-                "logging_database": "logging",
-                "mongo_server_port": "ecosystem-server:54445",
-                "scoring_engine_path_prod": "http://ecosystem-runtime3:8091",
-                "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
-                "data_path": "/data/",
-                "build_server_path": "<JENKINS_URL>",
-                "scoring_engine_path_dev": "http://ecosystem-runtime:8091",
-                "aws_container_resource": "",
-                "scoring_engine_path_test": "http://ecosystem-runtime2:8091",
-                "git_repo_path_branch": "spendpersonality0.09.2",
-                "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "<your-password>",
-                "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "<your-git-repo-url>"
-            },
-            "updated_by": "admin@ecosystem.ai",
-            "options": {
-                "is_offer_matrix": false,
-                "is_multi_armed_bandit": false,
-                "is_enable_plugins": true,
-                "is_whitelist": false,
-                "is_corpora": true,
-                "is_custom_api": false,
-                "is_budget_tracking": false,
-                "is_params_from_data_source": true,
-                "is_model_selector": false,
-                "is_generate_dashboards": false,
-                "is_pattern_selector": false,
-                "is_prediction_model": false
-            },
-            "corpora": {
-                "corpora": "[{name:'network',database:'mongodb',db:'master',table:'spend_personality__network', type:'static', key:'value' },{name:'network_config',database:'mongodb',db:'master',table:'spend_personality__network_config', type:'static', key:'name' }]"
-            },
-            "parameter_access": {
-                "lookup": {
-                    "value": 123,
-                    "key": "customer"
-                },
-                "create_virtual_variables": false,
-                "database": "master",
-                "datasource": "mongodb",
-                "lookup_fields": [
-                    "Extrovert",
-                    "Introvert",
-                    "segment_enum"
-                ],
-                "lookup_defaults": "{personality:1,education:1,gender:1,numberOfProducts:1}",
-                "virtual_variables": [],
-                "table_collection": "bank_customer",
-                "fields": "Extrovert,education,gender,changeIndicatorThree,language,numberOfProducts,changeIndicatorSix,Introvert,numberOfChildren,numberOfAddresses,personality,segment_enum,segment,region,maritalStatus,age,proprtyOwnership,customer,name,address,email,mobile"
-            },
-            "updated_date": "2024-04-28T16:57:19.560Z",
-            "deployment_id": "spend_personality_master"
-        },
-        {
-            "budget_tracker": {
-                "budget_parameters_database": "",
-                "budget_parameters_datasource": "mongodb",
-                "budget_id": "",
-                "description": "",
-                "budget_parameters_table_collection": "",
-                "x_axis_datasource": "offer_matrix",
-                "x_axis_name": "",
-                "acc_namesource": "",
-                "y_axis_name": "",
-                "y_axis_namesource": "",
-                "acc_name": "",
-                "budget_strategy": "",
-                "x_axis_namesource": "",
-                "acc_datasource": "offer_matrix",
-                "y_axis_datasource": "offer_matrix"
-            },
-            "date": "2024-04-25",
-            "complexity": "low",
-            "plugins": {
-                "post_score_class_text": "PlatformDynamicEngagement.java",
-                "post_score_class_code": "",
-                "api_endpoint_code": "",
-                "pre_score_class_text": "",
-                "pre_score_class_code": ""
-            },
-            "model_configuration": {},
-            "setup_offer_matrix": {
-                "offer_lookup_id": "",
-                "database": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "project_status": "experiment",
-            "description": "SELECTOR: select model to use (http://ecosystem-runtime5:8095)",
-            "multi_armed_bandit": {
-                "epsilon": "0.05",
-                "duration": 0,
-                "pulse_responder_uuid": "1f758163-ee75-46c1-8187-8f6816da244d"
-            },
-            "whitelist": {
-                "table_collection": "",
-                "datasource": "mongodb",
-                "database": ""
-            },
-            "version": "0.1",
-            "model_selector": {
-                "selector_column": "",
-                "lookup": "",
-                "database": "",
-                "selector": "",
-                "table_collection": "",
-                "datasource": "mongodb"
-            },
-            "performance_expectation": "high",
-            "pattern_selector": {
-                "pattern": "",
-                "duration": ""
-            },
-            "paths": {
-                "logging_collection_response": "ecosystemruntime_response",
-                "logging_collection": "ecosystemruntime",
-                "logging_database": "logging",
-                "mongo_server_port": "ecosystem-server:54445",
-                "scoring_engine_path_prod": "http://ecosystem-runtime5:8095",
-                "models_path": "/data/deployed/",
-                "mongo_connect": "mongodb://<mongo-user>:<your-password>@<mongo-host>:54445/?authSource=admin",
-                "data_path": "/data/",
-                "build_server_path": "<JENKINS_URL>",
-                "scoring_engine_path_dev": "http://ecosystem-runtime5:8095",
-                "aws_container_resource": "",
-                "scoring_engine_path_test": "http://ecosystem-runtime5:8095",
-                "git_repo_path_branch": "spendpersonality0.09.2",
-                "download_path": "https://hub.docker.com/u/ecosystemai",
-                "mongo_ecosystem_password": "<your-password>",
-                "mongo_ecosystem_user": "ecosystem_user",
-                "git_repo_path": "<your-git-repo-url>"
-            },
-            "updated_by": "admin@ecosystem.ai",
-            "options": {
-                "is_offer_matrix": false,
-                "is_multi_armed_bandit": true,
-                "is_enable_plugins": true,
-                "is_whitelist": false,
-                "is_corpora": false,
-                "is_custom_api": false,
-                "is_budget_tracking": false,
-                "is_params_from_data_source": true,
-                "is_model_selector": false,
-                "is_generate_dashboards": false,
-                "is_pattern_selector": false,
-                "is_prediction_model": false
-            },
-            "corpora": {
-                "corpora": ""
-            },
-            "parameter_access": {
-                "lookup": {
-                    "value": 123,
-                    "key": "customer"
-                },
-                "create_virtual_variables": false,
-                "database": "master",
-                "datasource": "mongodb",
-                "lookup_fields": [
-                    "Extrovert",
-                    "Introvert",
-                    "address",
-                    "age",
-                    "changeIndicatorSix",
-                    "changeIndicatorThree",
-                    "customer",
-                    "education",
-                    "email",
-                    "gender",
-                    "language",
-                    "maritalStatus",
-                    "mobile",
-                    "name",
-                    "numberOfAddresses",
-                    "numberOfChildren",
-                    "numberOfProducts",
-                    "personality",
-                    "proprtyOwnership",
-                    "region",
-                    "segment",
-                    "segment_enum"
-                ],
-                "lookup_defaults": "{personality:1}",
-                "virtual_variables": [],
-                "table_collection": "bank_customer",
-                "fields": "Extrovert,education,gender,changeIndicatorThree,language,numberOfProducts,changeIndicatorSix,Introvert,numberOfChildren,numberOfAddresses,personality,segment_enum,segment,region,maritalStatus,age,proprtyOwnership,customer,name,address,email,mobile"
-            },
-            "updated_date": "2024-04-28T16:57:32.294Z",
-            "deployment_id": "spend_personality_selector"
         }
     ],
     "project_data": "ecosystem",
@@ -5687,16 +4916,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
             "name": "spend",
             "date": "2024-04-09",
             "description": "Use knowledge to contain the LLM chat performance."
-        },
-        {
-            "name": "customer_chat",
-            "date": "2024-04-09",
-            "description": "Agent chat about customer spend and money personalities. This config requires that you provide the customer number first and then can ask about the actions that are configured. Example chat sequence:\nuse: customer_chat\nUse number is 851\nObtain the spend personality\nObtain money personality"
-        },
-        {
-            "name": "customer_local",
-            "date": "2024-04-30",
-            "description": "Use Presto and the ecosystem.Ai text to sql engine."
         }
     ],
     "created_by": "admin@ecosystem.ai",
@@ -5707,14 +4926,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
         },
         {
             "name": "spend_personality_model",
-            "date": "2024-04-25"
-        },
-        {
-            "name": "spend_personality_dynamic",
-            "date": "2024-04-25"
-        },
-        {
-            "name": "spend_personality_master",
             "date": "2024-04-25"
         }
     ],
@@ -5744,10 +4955,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
         {
             "name": "spend_personality_dynamic",
             "date": "2024-04-28"
-        },
-        {
-            "name": "bank_customer__personality",
-            "date": "2024-05-02"
         }
     ],
     "updated_by": "admin@ecosystem.ai",
@@ -5779,7 +4986,6 @@ Here's a snapshot of what a comprehensive project configuration might look like,
         }
     ]
 }
-
 ```
 
 ---
@@ -5850,7 +5056,7 @@ The ecosystem-notebooks python package provides access to all of the ecosystem.A
 
 ## Installation
 
-Install ecosystem.Ai by following either the [Local Installation Guide](/docs/local/) or the cloud [Marketplace App Guide](/docs/marketplace/).
+Install ecosystem.Ai by following either the [Local Installation Guide](/docs/quick_start/local_setup) or the cloud [Marketplace App Guide](/docs/marketplace/).
 
 To use ecosystem-notebooks, install it using pip:
 
@@ -6587,7 +5793,7 @@ Summary: Workbench Administration → Agents — product catalog, Ecosystem Agen
 
 # Agents
 
-**Administration → Agents** is the product agent catalog. It lists personality, campaign, and platform agents plus the **Ecosystem Agent** (in-app operator at `/assistant`). Agents **call** APIs and MCP tools. They do not replace Runtime `POST /invocations` or `POST /response`.
+**Administration → Agents** (`/admin/agents`) is the product agent catalog. It lists personality, campaign, and platform agents plus the **Ecosystem Agent** (in-app operator at `/assistant`). Agents **call** APIs and MCP tools. They do not replace Runtime `POST /invocations` or `POST /response`.
 
 **Three different “agents”:** **Ecosystem Agent** (`/assistant`) is the Workbench operator. **EcoGentic** is customer conversational journeys. **Data Agents** specialists are a separate analytics product. Do not mix those chats.
 
@@ -6611,13 +5817,25 @@ Rows come from the Workbench agent catalog registry. Coverage is `wired`, `parti
 
 Open a row for capabilities, MCP tool names, skills, and a Workbench deep link (`workbench_href`).
 
+## Where to find agents in Workbench
+
+| Surface | Path | Auth |
+| --- | --- | --- |
+| Agents catalog | `{WORKBENCH_URL}/admin/agents` (**Administration → Agents**) | Workbench session |
+| Ecosystem Agent chat | `{WORKBENCH_URL}/assistant` | Workbench session; no public API key |
+| Agent status | `GET {WORKBENCH_API}/api/v1/claude-agent/status` | Workbench JWT |
+
+Related agent products that are **not** catalog rows: the **Campaign Agent** (Campaign Management operator, see [Campaign Management](#campaign-management) below) and [Data Agents](/docs/modules/data_agents), a separate analytics product.
+
+For every MCP surface the agents use, see [MCPs](/docs/workers/mcps).
+
 ### Test an agent
 
 Administrators can try an agent's tools from the catalog: use **Test** on the catalog card or on the agent's detail page (next to **Launch Agent Chat**). The test chat uses the Workbench default LLM and only the tools published on that agent. Each turn either answers directly or calls one of those tools, and the tool result is shown with **Detail** and **JSON** views. Tools that write or run still need `confirm=true`, which the model sets only when you ask it to write or run. Use **Launch Agent Chat** for the full Ecosystem Agent.
 
 ## Ecosystem Agent (`/assistant`)
 
-The operator chat is **Claude Agent** branding (not “Claude Code Agent”). Model traffic always goes through Workbench `POST /v1/messages` → the **default** LLM (`LLMService.get_config("default")`). There is no Anthropic API key in the image.
+The operator chat is **Claude Agent** branding (not “Claude Code Agent”). Model traffic always goes through Workbench `POST /v1/messages` → the **default** LLM. There is no Anthropic API key in the image.
 
 | Consumer | Needs | Does not need |
 | --- | --- | --- |
@@ -6683,7 +5901,7 @@ CM uses `tool_profile: campaign_management` (CM MCP pack + a read-only Workbench
 
 ## Skills
 
-Committed operator skills (Workbench `.claude/skills/`): `workbench-navigator`, `algorithm-selection`, `dynamic-experimentation`, `real-time-recommender`, `conversational`, `spend-personality`, `money-personality`, `predictive-personality`, `ontology-data`, `intelligent-sales`, `interaction-science`, `claude-operator`, `model-convergence`.
+Operator skills: `workbench-navigator`, `algorithm-selection`, `dynamic-experimentation`, `real-time-recommender`, `conversational`, `spend-personality`, `money-personality`, `predictive-personality`, `ontology-data`, `intelligent-sales`, `interaction-science`, `claude-operator`, `model-convergence`.
 
 Related: [Claude Agent packaging](/docs/workers/agent_framework/claude-agent), [Agent Framework](/docs/workers/agent_framework), [MCP](/docs/configuration/workbench_apis/mcp).
 
@@ -6909,6 +6127,8 @@ URL: https://developer.ecosystem.ai/docs/configuration/workbench_apis/mcp
 Summary: Workbench MCP versus Runtime builtin MCP — tools, auth, Cursor config, and the stdio harness
 
 # MCP
+
+> Overview of all MCP surfaces (Workbench, Runtime builtin, Runtime sidecar): [MCPs](/docs/workers/mcps).
 
 Ecosystem exposes **three MCP-related surfaces**. They share the path `/mcp` but are **not interchangeable**.
 
@@ -7299,6 +6519,7 @@ The Python SDK's `login()` is **optional** when you call with a scoped public ke
 | `spend-personality:configs` / `spend-personality:runs` | Spend Personality configs, pipeline, drift |
 | `money-personality:runs` | Money Personality process |
 | `sentimental-equilibrium:runs` | Sentimental equilibrium process |
+| `interaction-personality:configs` / `interaction-personality:runs` | Interaction Personality configs, process, and event ingestion |
 | `two-tower:configs` / `two-tower:train` | Two-Tower configs, train, export, batch-score |
 | `lora:configs` / `lora:train` | LoRA Recommender configs, train, export, batch-score |
 | `data-management:read` / `data-management:write` | Mongo Data Management (optional credential bindings `database_names`, `collection_refs` as `db.collection`) |
@@ -7379,6 +6600,53 @@ Needs `spend-personality:configs`, `spend-personality:runs`, and `jobs:read` (pl
 | `POST` | `/public/v1/sentimental-equilibrium/process` | `sentimental-equilibrium:runs` | Start the Workbench contact-rate batch from prediction logs (or a field map / Mongo pipeline); poll jobs. Writes `recommended_engagement_rate` and `rate_adjustment`. Live Dynamic Engagement `arm_reward` for `sentimentalEquilibrium` is a separate offer-rank number — see [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium). |
 
 The ecosystem-server munge option `sentiment` is retired. Callers that still hit that path receive an error pointing at Workbench `POST /api/v1/algorithms/sentimental-equilibrium/process` (public gateway path above).
+
+## Interaction Personality
+
+Needs `interaction-personality:configs` and `interaction-personality:runs`, plus `jobs:read` to poll async jobs.
+
+| Method | Path | Scope | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/public/v1/interaction-personality/configs` | `interaction-personality:configs` | List saved configurations |
+| `POST` | `/public/v1/interaction-personality/configs` | `interaction-personality:configs` | Create or upsert a configuration |
+| `GET` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Read one configuration |
+| `PUT` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Update a configuration |
+| `DELETE` | `/public/v1/interaction-personality/configs/{config_id}` | `interaction-personality:configs` | Delete a configuration |
+| `POST` | `/public/v1/interaction-personality/process` | `interaction-personality:runs` | Start scoring from a saved `config_id` or the configuration JSON; poll `GET /public/v1/jobs/{job_id}` |
+| `POST` | `/public/v1/interaction-personality/events` | `interaction-personality:runs` | Enqueue one interaction event or a small batch into the configuration's input collection; returns `202` before the write is acknowledged |
+| `POST` | `/public/v1/interaction-personality/events/flush` | `interaction-personality:runs` | Wait until queued events for a `user_id` have been inserted |
+
+The configuration JSON carries `input`, `output`, `interaction_name`, `visit_timeout`, `success_words`, `thresholds` and `weights`. See [Interaction Personality](/docs/modules/interaction_personality).
+
+Example body for `POST /public/v1/interaction-personality/process`:
+
+```json
+{ "config_id": "my_interaction_config", "processing_limit": 0 }
+```
+
+Example body for `POST /public/v1/interaction-personality/events`:
+
+```json
+{
+  "input": {
+    "database": "interaction",
+    "collection": "interactions",
+    "campaign_field": "tracking_name",
+    "customer_field": "user_id"
+  },
+  "interaction_name": "my_interaction_config",
+  "events": [
+    {
+      "user_id": "customer-1",
+      "tracking_name": "my_interaction_config",
+      "tracking_sequence": 1,
+      "time_stamp": "2026-01-01 12:00:00",
+      "event": "click",
+      "sub_event": "purchase"
+    }
+  ]
+}
+```
 
 ## Two-Tower
 
@@ -7538,131 +6806,11 @@ Related: [Private APIs](/docs/configuration/workbench_apis/private), [API Keys](
 
 ---
 
-## Intro
-
-Source: `docs/documentation/index.mdx`
-URL: https://developer.ecosystem.ai/docs/documentation
-Summary: Comprehensive guide on how to contribute to our documentation
-
-# Contributing to the Documentation
-
-Contributions to the documentation are welcome! This guide explains how to contribute to the ecosystem.Ai documentation by writing and formatting new documentation. Our website is built with Nextra 3 and our docs use the `.mdx` format (augmented markdown).
-
-### When to Write a Doc vs. a Blog Post
-
-**Blog vs Docs:** Consider publishing a blog post when a document is an extension of an existing one, relates to a specific situation, or requires external maintenance (features not actively used by the team).
-
-**See: [Contributing to Blog](/blog/2024-04-17_blog_guide)**
-
-## Creating New Documents
-
-To create a new document:
-
-- Use the `.mdx` file extension (see [MDX documentation](https://mdxjs.com/) for more info).
-- Name files using **lowercase letters** and **underscores** (e.g., `documentation_guidelines.mdx`).
-- Place new documents in the relevant folder/sub-folder under `./docs`.
-- Add the document to the table of contents in the `_meta.ts` file of the folder where your document is located. If you don't add it, it will be alphabetically sorted after the ordered docs.
-
-## Markdown Formatting Guidelines
-
-- Use headings and subheadings with `#`, `##`, and `###`.
-  - Use `#` for the document title (**only one main title per document is allowed**).
-  - Use `##` for main sections.
-  - Use `###` for sub-sections within a section.
-- Use `**` to make text **bold** and highlight important information (do not use in place of a heading).
-- Use URL paths to link to other documents (e.g., `/docs/documentation` points the current [doc](/docs/documentation)).
-- You can use HTML, TS, and JS to add additional features to a document.
-- Ensure any HTML has closing tags (e.g., `` or `<a href="link"></a>`).
-- Do not use HTML comments; instead, use [Markdown comments](https://gist.github.com/jonikarppinen/47dc8c1d7ab7e911f4c9?permalink_comment_id=4272770#gistcomment-4272770) **only if the text is actually hidden**.
-
-### Docs Resources
-
-**Docs Resources:** See some integrated components examples:
-
-- [Components Examples](/docs/documentation/examples)
-
-For more information, refer to:
-
-- [Nextra](https://nextra.site/docs/docs-theme/start)
-- [Nextra 3](https://the-guild.dev/blog/nextra-3#intro)
-- [MDX](https://mdxjs.com/)
-
-## Document Metadata
-
-Add metadata to the header of your document using the following format:
-
-> Note: The `ogImage` field is optional and can be omitted altogether. It is used to specify the image that will be displayed when sharing your document on social media platforms.
-
-```yaml filename="metadata example:"
----
-title: Document Title
-description: This description will be used in social cards and search engine results.
-ogImage: /images/docs/<category>/image.png (optional)
----
-```
-
-## Assets
-
-Whenever possible, upload assets (e.g., images) to GitHub instead of storing them in the `/public` folder. This helps keep your repository organized and makes it easier to manage your assets.
-
-### Images
-
-**Note In the followng example:**
-  - I provided screenshots for both lihgt and dark mode.
-  - I used `Image from 'next/image'` wich gave me 4x improvement on the image file size for better performances.
-
-see the following example in action here: [User Guides](/docs/user_guides)
-
-```mdx filename="Example"
-
-<div style={{padding: "20px", display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column"}}>
-  <div className="image-light-theme">
-    <Image src="https://github.com/ecogenetic/developer/assets/32828263/cf0f3231-287a-407f-bd4d-3d5bad94e893" alt="ipad-light" width={1024} height={512} style={{borderRadius: "5px"}} />
-  </div>
-
-  <div className="image-dark-theme">
-    <Image src="https://github.com/ecogenetic/developer/assets/32828263/a03ee02d-5099-4220-95b0-bfa2d3b00b4d" alt="ipad-dark" width={1024} height={512} style={{borderRadius: "5px"}} />
-  </div>
-</div>
-```
-
-### How to Upload Images and Videos on GitHub
-
-**Method A:** - Go to the ecosystem.Ai repository
-    - Find a random conversation or PR
-    - Paste an image from your clipboard into the text input box. It will automatically be converted into a URL.
-    - Copy and paste the resulting URL in your document. (Then exit the page without actually posting the comment.😉)
-
-    ![image](https://github.com/ecogenetic/developer/assets/32828263/c1612f93-a6c0-4af7-9965-9f83872cff00)
-
-**Method B:** - Upload directly from the web UI:
-
-    ![image](https://github.com/ecogenetic/developer/assets/32828263/4f138ab4-31a5-4fae-a459-5335e5ff25a8)
-
-## Test the Docs
-
-**Before you submit:** ### Review carefully before submitting your PR
-
-Before submitting a PR for your blog post, **always** test to ensure everything looks and functions as intended.
-
-#### Check the following:
-
-- Your new document(s) for layout, accuracy and completeness
-- The document's position in the Table of Contents (ToC)
-- The image and link in your document
-
-#### To test:
-
-1. Prepare the environment by running `pnpm install`
-2. Start the dev server with `pnpm dev`
-3. Test the build by running `pnpm build` followed by `pnpm start`
-
----
-
 ## Index
 
 Source: `docs/frontend/angular/index.mdx`
 URL: https://developer.ecosystem.ai/docs/frontend/angular
+Summary: Angular sample UI for the Spend Personality module: enter a customer number and see the scored personality.
 
 # Angular UI Framework
 
@@ -7676,10 +6824,7 @@ Clone the provided repo and follow the instructions below to run the Angular UI 
 
 ![image](/images/modules/angular.png)
 
-Once the  [repo](https://github.com/ecogenetic/message-app-angular)  is cloned, read the README file for detailed instructions on how to run the Angular App.
-```bash
-git clone https://github.com/ecogenetic/message-app-angular.git
-```
+The sample app source is not published on a public repository. Ask your ecosystem.Ai contact for access; the repository README explains how to run the Angular App.
 
 ---
 
@@ -7687,6 +6832,7 @@ git clone https://github.com/ecogenetic/message-app-angular.git
 
 Source: `docs/frontend/index.mdx`
 URL: https://developer.ecosystem.ai/docs/frontend
+Summary: Sample frontend frameworks (Angular, iOS, Python) for building apps on the ecosystem.Ai platform.
 
 # Modules
 
@@ -7704,6 +6850,7 @@ These frontend frameworks can be used to access the ecosystem.Ai platform. They 
 
 Source: `docs/frontend/ios/index.mdx`
 URL: https://developer.ecosystem.ai/docs/frontend/ios
+Summary: iOS sample UI for the Spend Personality module: enter a customer number and see the scored personality.
 
 # iOS App Framework
 
@@ -7728,6 +6875,7 @@ git clone https://github.com/ecogenetic/message-app-ios.git
 
 Source: `docs/frontend/python/index.mdx`
 URL: https://developer.ecosystem.ai/docs/frontend/python
+Summary: Python sample UI for the Spend Personality module: enter a customer number and see the scored personality.
 
 # Python App Framework
 
@@ -7739,10 +6887,53 @@ The Python UI for the Spend Personality module is designed to provide a user-fri
 
 Clone the provided repo and follow the instructions below to run the Python UI for the Spend Personality module.
 
-Once the [repo](https://github.com/ecogenetic/message-app-python) is cloned, read the README file for detailed instructions on how to run the Python UI.
-```bash
-git clone https://github.com/ecogenetic/message-app-python.git
-```
+The sample app source is not published on a public repository. Ask your ecosystem.Ai contact for access; the repository README explains how to run the Python UI.
+
+---
+
+## Glossary
+
+Source: `docs/glossary.mdx`
+URL: https://developer.ecosystem.ai/docs/glossary
+Summary: Canonical product names and the core terms used across the ecosystem.Ai developer documentation.
+
+# Glossary
+
+Use these names when you write about the platform. Each term links to the page that covers it in depth.
+
+## Products
+
+| Canonical name | What it is | Not to be confused with |
+| --- | --- | --- |
+| **ecosystem.Ai Workbench** | The operator UI and API (2.0.x line) where you build projects, configure algorithms and deployments, manage data, and mint API keys. See [Configuration](/docs/configuration). | |
+| **ecosystem.Ai Runtime** | The scoring engine (0.9.x line) that serves deployments. Apps call `POST /invocations` and close the loop with `POST /response`. See [Runtime & Deployment](/docs/runtime). | Workbench, which configures deployments but does not serve production traffic |
+| **ecosystem.Ai Server** | The data and modeling server (0.7.x line) behind Workbench. | Runtime |
+| **Notebooks** | The bundled Jupyter environment for data preparation and the Python clients. | |
+| **Workers** | Agent frameworks and MCP surfaces that let agents call the platform. See [Workers](/docs/workers). | |
+| **Ecosystem Agent** | The in-app Workbench operator chat at `/assistant`. See [Agents](/docs/configuration/workbench_apis/agents). | EcoGentic, Data Agents |
+| **EcoGentic** | Customer-facing conversational journeys. | The Ecosystem Agent operator chat |
+| **Data Agents** | A separate analytics product with specialist agents. See [Data Agents](/docs/modules/data_agents). | Catalog agents in Workbench |
+| **Campaign Management** | The campaign operator product that uses a public Workbench credential. | |
+
+## Platform terms
+
+| Term | Meaning |
+| --- | --- |
+| **Project** | The Workbench container for data, models, and deployments for one use case. See [Projects](/docs/configuration/project). |
+| **Deployment** | A configuration pushed to a Runtime: algorithm, offers, parameters, and plugins. See [Deployment](/docs/runtime/deployment). |
+| **Closed loop** | Scoring with `POST /invocations`, then sending the outcome with `POST /response` so the model learns. `params` is always a JSON **string**. |
+| **Dynamic Engagement** | Online learning algorithms that rank offers and learn from responses. See [Algorithms](/docs/configuration/algorithms). |
+| **Pre-score / post-score plugins** | Java plugins that run before or after scoring in Runtime. Compile them against the Runtime you deploy. |
+| **Virtual variables** | Derived fields that Runtime computes at scoring time. |
+| **Contact Set** | A catalog of customer records used by campaigns and scoring. |
+| **Public API** | The Workbench API gateway under `/public/v1`, called with a public credential and scopes. See [Public APIs](/docs/configuration/workbench_apis/public). |
+| **Private API** | The Workbench session API under `/api/v1`. See [Private APIs](/docs/configuration/workbench_apis/private). |
+| **MCP** | Model Context Protocol tool surfaces on Workbench and Runtime. See [MCPs](/docs/workers/mcps). |
+| **Spend Personality / Money Personality / Interaction Personality** | Personality scoring solutions from transactions, financial behaviour, and interaction events. See [Modules](/docs/modules). |
+| **Sentimental Equilibrium** | Recommended engagement (contact) rate per customer. See [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium). |
+| **Two-Tower / LoRA Recommender** | Embedding-based recommender training and scoring modules. See [Two-Tower](/docs/modules/two_tower) and [LoRA Recommender](/docs/modules/lora). |
+| **Ontology** | The shared concept model used by agents and data mappings. See [Ontology](/docs/ontology). |
+| **Release pin** | Each Workbench build pins a Runtime, Server, and Notebooks version. See [Versions & Images](/docs/quick_start/versions). |
 
 ---
 
@@ -7750,6 +6941,7 @@ git clone https://github.com/ecogenetic/message-app-python.git
 
 Source: `docs/index.mdx`
 URL: https://developer.ecosystem.ai/docs
+Summary: Start here: install ecosystem.Ai, log in, deploy a project, and find the guides, APIs and modules.
 
 BookOpen,
   Boxes,
@@ -7812,153 +7004,6 @@ BookOpen,
 
 ---
 
-## Docker
-
-Source: `docs/local/docker.mdx`
-URL: https://developer.ecosystem.ai/docs/local/docker
-Summary: How to install ecosystem.Ai locally with Docker
-
-# Local Installation of ecosystem.Ai with Docker
-
-For most scenarios, Docker Compose is the recommended installation method due to its simplicity, ease of use, and reliability.
-
-## Prerequisites
-
-- [`Git`](https://git-scm.com/downloads)
-- [`Docker`](https://www.docker.com/products/docker-desktop/)
-
----
-
-## Installation Steps
-
-Follow these steps to set up ecosystem.Ai with the default configuration:
-
-## Step 1. Download the Installation Files
-
-### Manual Download
-
-1. **Go to the Install Option for your Architecture**
- - Project Install Page for x86**: Visit [docker-x86](https://github.com/ecogenetic/ecosystem/tree/main/docker-x86).
- - Project Install Page for ARM64**: Visit [docker-arm](https://github.com/ecogenetic/ecosystem/tree/main/docker-arm).
- - Project Install Page for Windows**: Visit [docker-windows](https://github.com/ecogenetic/ecosystem/tree/main/docker-windows).
-
-2. **Download the ZIP File**: Click the green "Code" button, then click "Download ZIP."
-
-3. **Extract the ZIP File**: Find the downloaded ZIP file, right-click, and select "Extract All...".
-
-### Using Git
-
-Run the following [git](https://git-scm.com/) command in your terminal, from the desired parent directory:
-
-```bash
-git clone https://github.com/ecogenetic/ecosystem.git
-```
-
-To update to the latest install options and files:
-```bash
-git pull
-```
-
-## Step 2. Install Docker
-
-1. **Download**: Go to [Docker Desktop Download Page](https://www.docker.com/products/docker-desktop) and download Docker Desktop.
-2. **Install**: Open the installer and follow the instructions.
-3. **Run**: Open Docker Desktop to ensure it is running.
-
-**Notes:**
-- Docker Desktop is recommended for most users.
-- Podman configurations will be available in the future.
-- You may need to restart your computer after installation.
-
-## Step 3. Run the App
-
-1. **Navigate to the Project Directory**
- - ARM64
- ```bash
- cd ecosystem/docker-arm
-```
-
- - x86
- ```bash
- cd ecosystem/docker-x86
-```
-
- - Windows
- ```bash
- cd ecosystem\docker-windows
-```
-
-2. **Create and Configure .env File**:
- - Copy the contents of `ecosystem_env.txt` to a new file named `.env`.
- - Fill in any necessary values.
-
-**Note:** - The .env file is hidden on unix as it starts with a ".". On Mac use Shift CMD . to list hidden files.
-    - Ensure that there are enough resources assigned to Docker. Use ```ulimit -a``` to check the limits. Assign 128000 to "file descriptors".
-
-**Add your keys** for **OPENAI_API_KEY** and **ECOSYSTEM_API_KEY**.
-```
-DATA_PATH=./data
-OPENAI_API_KEY=
-ECOSYSTEM_API_KEY=
-```
-An optional variable is used to assign an initial password on startup.
-```
-INITIAL_PASSWORD=
-```
-
-3. **Start the Application**:
-Find your correct install folder. Run the following command from within the install directory:
- - ARM64
- ```bash
- ./start.sh
-```
-
- - x86
- ```bash
- ./start_x86.sh
-```
-
- - Windows
- ```bash
- start.bat
-```
-
-## Additional Setup
-
-Unlock additional features by exploring our configuration guides to learn how to set up:
-
-- Custom endpoints
-- Other advanced configuration options
-- And more
-
-This will enable you to customize your ecosystem.Ai experience with optional features.
-
-**see also:**
-- [Runtime Variables](/docs/runtime/environment_variables)
-- [Docker Compose](/docs/quick_start/docker)
-- [AWS Marketplace Apps](/docs/marketplace/aws)
-- [Azure Marketplace Apps](/docs/marketplace/azure)
-
----
-
-## Intro
-
-Source: `docs/local/index.mdx`
-URL: https://developer.ecosystem.ai/docs/local
-Summary: How to install ecosystem.Ai locally
-
-# Install ecosystem.Ai Locally
-
-**We recommend using `Docker Compose{:hack}` to install ecosystem.Ai**, as it is the easiest, simplest, and most reliable method for getting started. With Docker, you can quickly spin up a container that includes everything you need to run ecosystem.Ai, including MongoDB, Jupyter Notebooks, Postgres, Workbench, Prediction Server, Client Pulse Responder Runtime, as well as all storage mapping needed to persist your data. This approach ensures consistency across different environments and eliminates the need for manual setup of dependencies, making it ideal for most use cases.
-
-  }
-      title="Docker Install"
-      arrow
-      href="/docs/local/docker"
-    />
-
----
-
 ## AWS Marketplace
 
 Source: `docs/marketplace/aws.mdx`
@@ -8002,7 +7047,7 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
-  --version 2.0.15 \
+  --version 2.0.28 \
   --namespace ecosystem --create-namespace \
   --set-string global.masterKey="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
@@ -8159,6 +7204,7 @@ gcloud container clusters create ecosystem-cluster \
 
 ```bash
 helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform \
+  --version 2.0.5 \
   --namespace default \
   --set-string ecosystem-server.server.deployment.env.MASTER_KEY="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
@@ -8275,7 +7321,7 @@ Purchases and deployments of **ecosystem.Ai Platform 2.0** on **Microsoft Azure 
 
 1. The **Microsoft Standard Contract**, **AWS Marketplace Standard Contract (SCMP)**, or **Google Cloud Marketplace Vendor Agreement** for that marketplace transaction.
 2. The **ecosystem.Ai Marketplace EULA Addendum** packaged with Platform 2.0 (covering license key activation, in-perimeter data sovereignty, and resource deletion).
-3. The ecosystem.Ai website [Terms of Service](https://ecosystem.ai/tos) and [Privacy Policy](https://ecosystem.ai/privacy).
+3. The ecosystem.Ai website [Terms of Service](/tos) and [Privacy Policy](/privacy).
 
 ---
 
@@ -8313,7 +7359,7 @@ Summary: Visual Tour and 10-Container Architecture Guide for ecosystem.Ai Platfo
 
 **Build Your Own Contextual Interactions — Inside Your Cloud Perimeter.**
 
-**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/local)** (supporting both ARM64 and x86_64 AMD64 worker nodes, with **`gpt-6-luna`** configured as the default generative model across all containers), subscriber features, models, and interaction data remain inside your cloud perimeter.
+**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/quick_start/local_setup)** (supporting both ARM64 and x86_64 AMD64 worker nodes, with **`gpt-6-luna`** configured as the default generative model across all containers), subscriber features, models, and interaction data remain inside your cloud perimeter.
 
 Purpose-built for telecommunications (CVM, next-best-offer, and MVNOs), retail and commercial banking, insurance, retail, and gaming, the platform covers Intelligent Discovery, Smart Engagement, Intelligent Activation, and Proactive Retention.
 
@@ -10919,8 +9965,47 @@ Modules are operator products that sit on Workbench and compose with the Runtime
   />
   }
   />
+  }
+  />
 
 **Data Agents** is Agentic Data Analytics (`ecosystem-data-agents`) — batch reports, not live scoring. **Networks** (Workbench2 **Solutions → Network Analysis**) is the graph lab. Neither is the [Network Selector](/docs/user_guides/network) or Dynamic Engagement `approach: Network`.
+
+---
+
+## Interaction Personality
+
+Source: `docs/modules/interaction_personality.mdx`
+URL: https://developer.ecosystem.ai/docs/modules/interaction_personality
+Summary: Score usage personalities from interaction events in Workbench — configurations, processing, event ingestion, and the public API.
+
+# Interaction Personality
+
+**Interaction Personality** scores a usage personality for each customer from their interaction events (for example app, web or USSD journeys). It sits next to [Spend Personality](/docs/modules/spend_personality) and [Sentimental Equilibrium](/docs/configuration/algorithms/sentimentalequilibrium) under **Solutions** in Workbench.
+
+## In Workbench
+
+- **Path:** **Solutions → Interaction Personality** (`/interaction-personality`). Create a configuration with **New** (`/interaction-personality/new`) or edit one from the list.
+- **Configuration:** the editor sets the input collection and field names, the output collection, the interaction name, the visit timeout, success words, and the band thresholds and weights (sliders).
+- **Process:** reads the interaction events from MongoDB, splits them into visits using the visit timeout, and writes visit-duration and personality collections to the output database.
+
+The [Ecosystem Agent](/docs/configuration/workbench_apis/agents) can read and patch an open Interaction Personality form; you still **Save** it.
+
+## Configuration fields
+
+| Field | Meaning |
+| --- | --- |
+| `input` | Source database and collection, plus the campaign (interaction) field and customer field |
+| `output` | Destination for the duration and personality collections |
+| `interaction_name` | The interaction or journey to score |
+| `visit_timeout` | Gap that ends one visit and starts the next |
+| `success_words` | Event values that count as a successful outcome |
+| `thresholds` / `weights` | Band boundaries and weights used to assign the personality |
+
+## Public API
+
+All eight endpoints are on the Workbench public gateway under `/public/v1/interaction-personality` and need the scopes `interaction-personality:configs` and `interaction-personality:runs` (plus `jobs:read` to poll jobs). See [Public APIs → Interaction Personality](/docs/configuration/workbench_apis/public#interaction-personality) and create a key under [API Keys](/docs/configuration/workbench_apis/keys).
+
+**Streaming events:** Use `POST /public/v1/interaction-personality/events` to add events as they happen, and `POST /public/v1/interaction-personality/events/flush` when you need to be sure a customer's events are written before you call **process**.
 
 ---
 
@@ -13283,6 +12368,7 @@ Review generated scores and add to other data sets if needed.
 
 Source: `docs/modules/spend_personality/index.mdx`
 URL: https://developer.ecosystem.ai/docs/modules/spend_personality
+Summary: Spend Personality module overview: personality traits from transaction data, setup, and scoring.
 
 # Spend Personality Module
 
@@ -13434,6 +12520,23 @@ Sign in to the Workbench as admin@ecosystem.ai with 'password' as the password.
 
 Review Spend Personality assets.
 ![image](/images/modules/spend_personality/10.png)
+
+---
+
+## Install Spend Personality
+
+Source: `docs/modules/spend_personality/install/index.mdx`
+URL: https://developer.ecosystem.ai/docs/modules/spend_personality/install
+Summary: Choose a cloud marketplace guide to install the Spend Personality module on AWS or Azure.
+
+# Install Spend Personality
+
+Spend Personality ships inside **ecosystem.Ai Platform 2.0**. Pick the guide for your cloud:
+
+- [AWS Spend Personality](/docs/modules/spend_personality/install/aws) — subscribe and configure through AWS Marketplace.
+- [Azure Spend Personality](/docs/modules/spend_personality/install/azure) — deploy through Azure Marketplace.
+
+For the full platform install, see [Marketplace Apps](/docs/marketplace).
 
 ---
 
@@ -16678,6 +15781,7 @@ Full tables: [Workbench Catalog](/docs/ontology/workbench-catalog)
 
 Source: `docs/opensource/index.mdx`
 URL: https://developer.ecosystem.ai/docs/opensource
+Summary: The key open source technologies the ecosystem.Ai platform is built on.
 
 # Open Source Technologies
 
@@ -16788,6 +15892,7 @@ We use a number of key open source technologies to build our platform. These tec
 
 Source: `docs/opensource/superset.mdx`
 URL: https://developer.ecosystem.ai/docs/opensource/superset
+Summary: Using Apache Superset dashboards with ecosystem.Ai data, with a Spend Personality example.
 
 # Superset
 
@@ -16830,6 +15935,7 @@ Superset supports a wide range of data sources, including SQL databases, NoSQL d
 
 Source: `docs/quick_start/docker.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/docker
+Summary: Docker Compose reference for Workbench, Server, Runtime, Notebooks and Grafana: images, ports and environment variables.
 
 # Docker Compose
 
@@ -16840,6 +15946,8 @@ After `start.sh` (or `docker compose up`), log in on port **80**, then follow [P
 **Ports in this file:** Workbench **80**, Server **3001**, first Runtime **8091**, extra Runtimes **8092–8095**, Notebooks **5111** / **8010**, Grafana **3000**. Port **8092** here is a second scoring Runtime, not MCP. Builtin MCP is `POST http://127.0.0.1:8091/mcp`. Overview: [Quick Start](/docs/quick_start).
 
 ## Service map
+
+The example below is the ARM64 file. The x86 and Windows files use the same services with `latest` tags and three Runtimes. All tags: [Versions & Images](/docs/quick_start/versions).
 
 The YAML file defines multiple Docker services on a common network named `ecosystem`. Here is a breakdown of what each segment of code means:
 
@@ -16863,17 +15971,7 @@ All services use the environment variable `ECOSYSTEM_API_KEY`, which has to be p
 
 The `networks` field defines a network used by the services. In this case, the `ecosystem` network is marked as `external`, which indicates that the network has been created outside of this Docker Compose file and needs to already exist before the command docker-compose up is run. If other ecosystem.Ai services are running on the same network, they will be able to communicate with these services.
 
-The following environment variables have to be set before running the Docker Compose stack:
-```
-DATA_PATH=
-OPENAI_API_KEY=
-ECOSYSTEM_API_KEY=
-```
-
-An optional variable is used to assign an initial password on startup.
-```
-INITIAL_PASSWORD=
-```
+Set `DATA_PATH`, `ECOSYSTEM_API_KEY` and (for generative features) `OPENAI_API_KEY` in `.env` before starting the stack. See [Environment variables](#environment-variables).
 
 Here is an example of a Docker Compose file for ecosystem.Ai:
 ```yaml
@@ -17051,6 +16149,26 @@ networks:
 
 [Additional variables](/docs/runtime/environment_variables) can be set for the runtime engine.
 
+## Environment variables
+
+The install repository's `.env` template (`ecosystem_env.txt`) defines three variables. Copy it to `.env` in your platform folder before running `start.sh`, `start_x86.sh` or `start.bat`.
+
+| Variable | Required | Used by | Meaning |
+| --- | --- | --- | --- |
+| `ECOSYSTEM_API_KEY` | Yes | Server (as `MASTER_KEY`) | Your ecosystem.Ai license key |
+| `DATA_PATH` | Yes | Server (mounted at `/data`) | Host folder for data, for example `./data` |
+| `OPENAI_API_KEY` | Only for generative features | Server | LLM provider key |
+
+These variables are optional and are **not** passed to the containers by the install repository's compose files. To use one, add it to `.env` **and** to the `environment:` block of the service that reads it:
+
+| Variable | Service | Meaning |
+| --- | --- | --- |
+| `USER_EMAIL` | ecosystem-server | SMTP settings for the registration email. See [Registration email](#registration-email-ecosystem-server). |
+| `INITIAL_PASSWORD` | ecosystem-server | Initial admin password. Used by the Platform 2.0 compose and Marketplace installs; without it the local install keeps the default login. |
+| `ECOSYSTEM_PROP_FILE` | ecosystem-server | Path to an alternative `ecosystem.properties` file |
+
+Kubernetes ConfigMap variables (`ECOSYSTEM_SERVER_IP`, `ECOSYSTEM_SERVER_PORT`, `WORKBENCH_IP`, `WORKBENCH_PORT`, `MONGO_RS_HOST`) are covered on [Kubernetes](/docs/quick_start/kubernetes). Runtime variables are on [Runtime → Environment Variables](/docs/runtime/environment_variables). Image tags for each platform: [Versions & Images](/docs/quick_start/versions).
+
 ## Registration email (ecosystem-server)
 
 Public sign-up on ecosystem-server sends the new user a set-password email. The SMTP settings for that email come from one environment variable, **`USER_EMAIL`**, whose value is a single JSON object:
@@ -17104,7 +16222,7 @@ Boxes,
 
 # Quick Start
 
-Get from zero to a ranked offer and a recorded response. Workbench configures campaigns; the **Runtime** (Client Pulse Responder) scores them in real time. Learning only happens if you close the loop.
+Get from zero to a ranked offer and a recorded response in four steps: install, log in, create and push a deployment, then score and close the loop. Workbench configures campaigns; the **Runtime** (Client Pulse Responder) scores them in real time. Learning only happens if you close the loop.
 
 **Try before you install:** Hosted demo: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai). Point the [Runtime Dashboard](/docs/runtime/dashboard) **Runtime URL** at that host (or at your local Runtime on **8091** / **8099**) and Invoke a campaign.
 
@@ -17121,7 +16239,37 @@ Current Workbench train: **2.0.3** (pins Runtime **0.9.7.0**, Server **0.7.9.0**
 
 Product differences live in **plugins and properties**, not `if (product == …)` in the Runtime. See [architecture](/docs/runtime).
 
-## Closed loop (required)
+All image tags, chart versions and default ports: [Versions & Images](/docs/quick_start/versions).
+
+## Step 1. Install the stack
+
+  }
+  />
+  }
+  />
+  }
+  />
+  }
+  />
+
+Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShift](/docs/quick_start/openshift). After containers are up: [Post-install](/docs/quick_start/post_install).
+
+**Keys and secrets:** Copy `ecosystem_env.txt` to `.env`. Set `ECOSYSTEM_API_KEY` (license). `OPENAI_API_KEY` is only needed for generative paths. Do not commit `.env`.
+
+## Step 2. Log in
+
+Open Workbench on port **80** (local) or your Workbench URL (Marketplace). A local Docker Compose install starts with `admin@ecosystem.ai` / `password`; change it immediately. Platform 2.0 installs use the initial admin password you set at install. Then follow [Post Install](/docs/quick_start/post_install) to set up Notebooks and Grafana.
+
+## Step 3. Create a project and push a deployment
+
+1. In Workbench, create or open a **project** and **deployment**. See [Projects](/docs/user_guides/recommender/projects) and [Deployments](/docs/configuration/deployment).
+2. Choose predictor type: Dynamic Engagement (named `approach` / `sub_approach`), static H2O, or Two-Tower (`predictor.model.type=similarity` — not a bandit approach). Catalog: [Algorithms](/docs/configuration/algorithms).
+3. Set pre-score / post-score / reward plugins. Single-class custom Java can **Compile** (JIT `/generateClass` from Runtime 0.9.6.0). Multi-class plugins still need a build pipeline.
+4. **Push** the deployment to the Runtime ([Push Your Deployment](/docs/runtime/deployment)). Confirm `/ping` and the campaign on the dashboard.
+
+Do not invent algorithm IDs. Python `create_online_learning(..., algorithm="ecosystem_rewards")` is a **document type**, not the scoring `approach`.
+
+## Step 4. Score and close the loop
 
 ```
 Your app or dashboard
@@ -17158,7 +16306,7 @@ Full contract: [API Access](/docs/runtime/access).
 
 ![Runtime Dashboard — invoke a campaign and accept an offer](/images/runtime/dashboard.png)
 
-## First score (after install, or on the demo)
+### First score
 
 1. Open the [Runtime Dashboard](/docs/runtime/dashboard). Default Runtime port is **8091** (local `run_local.sh` often **8099**).
 2. Pick an **ACTIVE** campaign, set customer / channel / number of offers, **Invoke**.
@@ -17175,21 +16323,6 @@ Full contract: [API Access](/docs/runtime/access).
 ![Runtime Ontology Explorer — search concepts and related MCP tools](/images/runtime/ontology-explorer.png)
 
 ![Campaign Testing — properties-driven BDD report](/images/runtime/campaign-testing.png)
-
-## Install the stack
-
-  }
-  />
-  }
-  />
-  }
-  />
-  }
-  />
-
-Longer local guide: [Local Installation](/docs/local). Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShift](/docs/quick_start/openshift). After containers are up: [Post-install](/docs/quick_start/post_install).
-
-**Keys and secrets:** Copy `ecosystem_env.txt` to `.env`. Set `ECOSYSTEM_API_KEY` (license). `OPENAI_API_KEY` is only needed for generative paths. Do not commit `.env`.
 
 ## Ports (typical)
 
@@ -17211,15 +16344,6 @@ There are **three** MCP-related surfaces. They share the path `/mcp` but are not
 | Workbench MCP | Workbench API **8001** `POST /mcp` | Deployments, enrichment, operator tools |
 | Runtime MCP sidecar | Optional Python image | MLFlow refresh, custom FastAPI |
 
-## Configure a campaign
-
-1. In Workbench, create or open a **project** and **deployment**.
-2. Choose predictor type: Dynamic Engagement (named `approach` / `sub_approach`), static H2O, or Two-Tower (`predictor.model.type=similarity` — not a bandit approach). Catalog: [Algorithms](/docs/configuration/algorithms).
-3. Set pre-score / post-score / reward plugins. Single-class custom Java can **Compile** (JIT `/generateClass` from Runtime 0.9.6.0). Multi-class plugins still need a build pipeline.
-4. **Push** the deployment to the Runtime. Confirm `/ping` and the campaign on the dashboard.
-
-Do not invent algorithm IDs. Python `create_online_learning(..., algorithm="ecosystem_rewards")` is a **document type**, not the scoring `approach`.
-
 ## Agents
 
 Runtime **0.9.7+** exposes ontology REST (`GET /ontology/runtime/...`) and MCP tools so agents validate payloads before scoring.
@@ -17230,7 +16354,7 @@ Walkthrough: [Ontology for agents](/docs/ontology/agents). Prompts such as `runt
 
 ## What 0.9.7 / Workbench 2 added
 
-Use these after the stack is up — they are the operator surfaces that used to be missing from this page.
+Use these operator surfaces after the stack is up.
 
 | Capability | Where |
 | --- | --- |
@@ -17240,7 +16364,7 @@ Use these after the stack is up — they are the operator surfaces that used to 
 | Builtin MCP | [MCP Support](/docs/runtime/mcp) |
 | JIT plugin compile | [Parameters](/docs/configuration/deployment/parameters) (`/generateClass`) |
 | Virtual variables on all deployment types | [Virtual variables](/docs/user_guides/virtual_variables) |
-| Model convergence (Dynamic Engagement) | [Model convergence](/docs/runtime/model_convergence) |
+| Model convergence (Dynamic Engagement) | [Model convergence](/docs/user_guides/model_convergence) |
 
 Release notes: [Runtime 0.9.7.0](/docs/runtime/runtimeversion), [Workbench 2.0.3](/changelog/workbench-2.0.3).
 
@@ -17248,7 +16372,7 @@ Release notes: [Runtime 0.9.7.0](/docs/runtime/runtimeversion), [Workbench 2.0.3
 
 - [User guides](/docs/user_guides) — recommenders, plugins, virtual variables
 - [Runtime plugins](/docs/runtime/plugins) — pre / post / reward
-- [Model convergence](/docs/runtime/model_convergence) — Dynamic Engagement tuning
+- [Model convergence](/docs/user_guides/model_convergence) — Dynamic Engagement tuning
 - [Changelog](/changelog) — Runtime 0.9.x and Workbench 2.0.x
 
 ---
@@ -17257,6 +16381,7 @@ Release notes: [Runtime 0.9.7.0](/docs/runtime/runtimeversion), [Workbench 2.0.3
 
 Source: `docs/quick_start/kubernetes.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/kubernetes
+Summary: Install ecosystem.Ai Platform 2.0 on Kubernetes with Helm or Kustomize on AKS, EKS, GKE or a local cluster.
 
 # Kubernetes
 
@@ -17279,7 +16404,7 @@ After the ingress is ready, each service runs at root `/` on its own dedicated s
 
 Marketplace install steps: [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
 
-The manifests below are component examples for a local cluster such as Minikube. For the 2.0.1 stack, use the Helm chart `ecosystem-platform` version `2.0.1` instead of assembling these samples by hand.
+The manifests below are component examples for a local cluster such as Minikube. For Platform 2.0 (app version 2.0.1), use the `ecosystem-platform` Helm chart for your cloud instead of assembling these samples by hand. Chart versions and image tags: [Versions & Images](/docs/quick_start/versions).
 
 ecosystem.Ai can be installed on Kubernetes. This can be tested locally using Minikube. Here we give example deployment configurations for the server, workbench, notebooks, runtime and grafana components.
 
@@ -17362,7 +16487,7 @@ spec:
     spec:
       containers:
       - name: ecosystem-server
-        image: docker.io/ecosystemai/ecosystem-server-mongo8:arm64
+        image: docker.io/ecosystemai/ecosystem-server:arm64
         imagePullPolicy: Always
         env:
           - name: MASTER_KEY
@@ -17818,10 +16943,16 @@ spec:
 
 Source: `docs/quick_start/local_setup.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/local_setup
+Summary: Install ecosystem.Ai on your own machine with Docker Compose: prerequisites, configuration and first start.
 
 # Local Setup Guide
 
-This is a condensed version of our [Local Installation Guide](/docs/local/)
+Install ecosystem.Ai on your own machine with Docker Compose. This is the recommended local install.
+
+## Prerequisites
+
+- [Git](https://git-scm.com/downloads) (optional; you can download a ZIP instead)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with enough resources assigned. Check limits with `ulimit -a` and set file descriptors to 128000.
 
 ## Step 1. Download the Installation Files
 
@@ -17899,13 +17030,7 @@ git pull
 
     Now that your files are configured and the app started, you can access the app:
 
-    ```web
-    http://127.0.0.1
-    ```
-    OR
-    ```web
-    http://localhost
-    ```
+    Open [http://localhost](http://localhost) (or [http://127.0.0.1](http://127.0.0.1)) in your browser.
 
 ## Post-Install
 
@@ -17919,76 +17044,9 @@ Then score something:
 
 Hosted demo if you are not running locally: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
 
-## Conclusion
-
-**That's it!** You should now have **ecosystem.Ai** running locally on your machine. Enjoy!
+All environment variables: [Docker Compose → Environment variables](/docs/quick_start/docker#environment-variables). Image tags: [Versions & Images](/docs/quick_start/versions).
 
 ---
-
----
-
-## Marketplace
-
-Source: `docs/quick_start/marketplace.mdx`
-URL: https://developer.ecosystem.ai/docs/quick_start/marketplace
-
-# Marketplace Apps
-
-ecosystem.Ai is available on Microsoft Azure and Amazon's AWS. There are a number of install options available depending on your requirements.
-
-This guide assists with your cloud install. If you require a local install follow this: **[Local Setup Guide](/docs/quick_start/local_setup).**
-
-## Step 1. Decide on your install preference
-
-- There are three types of install options available namely; base platform single instance, cluster (Kubernetes) option and module apps.
-- Search for the App's in the marketplace search on Azure and AWS.
-
-## Step 2. Configure install
-
-- **Select Install** and select options.
-- **Read Access Instructions** where you can access the installed app from your browser [AI Endpoints section](/docs/configuration/).
-  - Each component in the ecosystem.Ai stack have a separate port that can be mapped to different web paths.
-  - Use the default username and password to access the various components.
-- Here are the **Marketplace** app for AWS:
-
-![image](/images/install/aws.png)
-
-- Here are the **Marketplace** app for Azure:
-
-![image](/images/install/azure.png)
-
-## Step 3. Review configuration
-
-- **Edit your existing configuration**
-    - Access your installed container and navigate to:
-    ```bash
-    cd /opt/ecosystem
-    ```
-    - Review `.env` file and change the OpenAI key if needed.
-
-- **Edit startup parameters**
-    - Review the `.yaml` files for update any settings for example loading more runtime instances.
-    - Use `start.sh` to restart all services.
-
-**Notes:**
-- Please take care when changing anny configuration files.
-- Make backups before changing settings.
-
-## Step 4. Run the App
-
-- Now that your files are configured and the app started, you can access the app:
-
-```web
-http://127.0.0.1
-```
-
-## Step 5. Post-Install
-
-Follow the [Post Install Setup Guide](/docs/quick_start/post_install), then score a campaign on the [Runtime Dashboard](/docs/runtime/dashboard) (`POST /invocations`, then **Accept** → `/response`). Demo: [https://medemo.ecosystem.ai](https://medemo.ecosystem.ai).
-
-## Conclusion
-
-**That's it!** You have now configured **Marketplace Apps** for your ecosystem.Ai instance.
 
 ---
 
@@ -17996,6 +17054,7 @@ Follow the [Post Install Setup Guide](/docs/quick_start/post_install), then scor
 
 Source: `docs/quick_start/openshift.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/openshift
+Summary: Deploy ecosystem.Ai on Red Hat OpenShift: images, routes, MongoDB connection and the Runtime route.
 
 # OpenShift
 
@@ -18131,7 +17190,7 @@ spec:
             # apply for new application password in google: https://support.google.com/accounts/answer/185833
             user.email={"smtp":"smtp.gmail.com","port":587,"login":"","password":"","admin":"","cc":"","rule":"super_only"}
             # used for code generation of runtime
-            sourcecontrol.runtime=[{"server":"https://github.com/ecogenetic/ecosystem-runtime.git","branch":"workbench","user":"ecosystemai","password":""}]
+            sourcecontrol.runtime=[{"server":"<your-git-repo-url>","branch":"<branch>","user":"<git-user>","password":""}]
             # presto server
             presto.url=jdbc:trino://ecosystem-worker-trino:8084/
             presto.connection=local/master?user=admin
@@ -18145,7 +17204,7 @@ spec:
             mountPath: /config
       containers:
       - name: ecosystem-server
-        image: docker.io/ecosystemai/ecosystem-server:arm64
+        image: docker.io/ecosystemai/ecosystem-server:latest
         imagePullPolicy: IfNotPresent
         env:
           - name: MASTER_KEY
@@ -18682,6 +17741,7 @@ oc expose svc workbench2 --port=5270
 
 Source: `docs/quick_start/post_install.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/post_install
+Summary: After installing: first login, checking each service, Grafana, and where scoring happens.
 
 # Post Install Setup Guide
 
@@ -18699,7 +17759,7 @@ After login, open the [Runtime Dashboard](/docs/runtime/dashboard) (Runtime **80
 
 ### Step 1. Log in to the App Workbench
 
-The default username and password is `admin@ecosystem.ai` and `password`. Please change the password immediately after install.
+The default username and password for a local Docker Compose install is `admin@ecosystem.ai` and `password`. Change the password immediately after install. Platform 2.0 Marketplace and Helm installs use `admin@ecosystem.ai` with the initial admin password you set at install. See [First login](/docs/quick_start/versions#first-login).
 
 If a Workbench API call returns **401** or **403**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue.
 
@@ -18712,13 +17772,7 @@ You need to create a new user account for the Notebooks. The default username is
 The default username and password is `admin@ecosystem.ai` and `password`. Please change the password immediately after install.
 
 to access Grafana, navigate to:
-```web
-http://127.0.0.1:3000
-```
-OR
-```web
-http://localhost:3000
-```
+[http://localhost:3000](http://localhost:3000) (or [http://127.0.0.1:3000](http://127.0.0.1:3000)).
 
 You need to generate a key in your Workbench in order to connect to the ecosystem.Ai server for viewing your data. In the Workbench navigate to the **Management** menu and click on **Generate API Keys**. Click on the **Create New** button, assign a name and description and time duration for valid validation. Copy the key. You can use this key to connect to the ecosystem.Ai server inside Grafana.
 
@@ -18752,6 +17806,80 @@ The default username and password is `admin@ecosystem.ai` and `password`. Please
 
 ---
 
+## Versions & Images
+
+Source: `docs/quick_start/versions.mdx`
+URL: https://developer.ecosystem.ai/docs/quick_start/versions
+Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions for AWS and Google Cloud, and the default ports, in one place.
+
+# Versions & Images
+
+Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
+
+**Last checked:** Values were checked on 16 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
+
+## Current release
+
+| Component | Version | Notes |
+| --- | --- | --- |
+| **Workbench** | **2.0.3** (build 3607, released 2026-12-11) | Operator UI and Workbench API |
+| **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
+| **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
+| **Notebooks** | **0.3** | Processing and generative workers |
+
+Release notes: [Changelog](/changelog).
+
+## Docker Compose (local install)
+
+The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags; the ARM64 file uses the `arm64` tags.
+
+| Service | x86 / Windows image | ARM64 image | Host ports |
+| --- | --- | --- | --- |
+| Workbench | `ecosystemai/ecosystem-workbench:latest` | `ecosystemai/ecosystem-workbench:arm64` | `80` |
+| Server (with MongoDB) | `ecosystemai/ecosystem-server:latest` | `ecosystemai/ecosystem-server:arm64` | `3001`, `54445`, `54321` |
+| Runtime | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
+| Notebooks | `ecosystemai/ecosystem-notebooks:latest` | `ecosystemai/ecosystem-notebooks:arm64` | `5111` (→ 8000), `8010` |
+| Grafana | `ecosystemai/ecosystem-grafana:latest` | `ecosystemai/ecosystem-grafana:arm64` | `3000` |
+| Manager | `ecosystemai/ecosystem-manager` | `ecosystemai/ecosystem-manager` | — |
+
+Environment variables for these files: [Docker Compose → Environment variables](/docs/quick_start/docker#environment-variables).
+
+### Runtime image tags
+
+| Tag | Architecture | Version |
+| --- | --- | --- |
+| `latest` | amd64 | 0.9.7.0 (same image as `0.9.7.0`) |
+| `arm64` | arm64 | 0.9.7.0 (same image as `0.9.7.0-arm`) |
+| `0.9.7.0` / `0.9.7.0-arm` | amd64 / arm64 | Pinned 0.9.7.0 |
+| `097-latest` / `097-arm64` | amd64 / arm64 | 0.9.7 line, rebuilt more recently than `latest` |
+
+Pin a version tag (for example `0.9.7.0`) in production so a re-pushed `latest` does not change a running deployment.
+
+## Kubernetes and Helm (Platform 2.0.1)
+
+**ecosystem.Ai Platform 2.0** is application version **2.0.1**. Each cloud publishes its own chart version:
+
+| Target | Chart | Chart version | App version |
+| --- | --- | --- | --- |
+| AWS EKS | `oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform` | **2.0.28** | 2.0.1 |
+| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.5** | 2.0.1 |
+| Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
+
+Install steps: [AWS](/docs/marketplace/aws), [Google Cloud](/docs/marketplace/gcp), [Azure](/docs/marketplace/azure), and [Kubernetes](/docs/quick_start/kubernetes) for local clusters.
+
+Data services bundled with the AWS chart: MongoDB `9.0.8` (App Builds sandbox), PostgreSQL `16-alpine`, nginx `1.31.10-alpine`. The platform's main MongoDB is embedded in the Server (`ecosystem-server:54445`); do not deploy a second MongoDB for it.
+
+## First login
+
+| Install | Username | Password |
+| --- | --- | --- |
+| Docker Compose from the install repository | `admin@ecosystem.ai` | `password` — change it immediately |
+| Platform 2.0 (Marketplace, Helm) | `admin@ecosystem.ai` | The initial admin password you set at install (`global.initialAdminPassword` or the Marketplace **Initial Admin Password** field) |
+
+See [Post Install](/docs/quick_start/post_install).
+
+---
+
 ## API Access
 
 Source: `docs/runtime/access.mdx`
@@ -18768,7 +17896,7 @@ The ecosystem.Ai runtime exposes APIs that can be used to access and manage your
 - The `/updateCassandraConfig` endpoint is used to update the contents of the `conf` file that is use the detail the Cassandra connection information, if required. 
 - The `/callSqlServerProcedure` endpoint executes a Microsoft SQL Server stored procedure when SQL Server is configured. See [SQL Server](/docs/configuration/data/sqlserver).
 
-[Custom APIs](/docs/runtime/apiconfiguration/index) can also be exposed.
+[Custom APIs](/docs/runtime/apiconfiguration) can also be exposed.
 
 ## `/invocations`
 You can access your deployed runtime at the configured URL using the `/invocations` endpoint. The API is a RESTfull API that accepts POST requests.
@@ -19673,7 +18801,6 @@ This endpoint is called once an item has been selected, accepted or used; and yo
 It's optimal to return the UUID and offer_id using the response.
 
 ```json
-{
 {
     "uuid": "dfcf43bb-cefd-452c-8ed0-c5883d6d2cc3",
     "offers_accepted": [
@@ -20582,10 +19709,10 @@ spec:
   lookupPolicy:
     local: true
   tags:
-  - name: "0.9.5.0"
+  - name: "0.9.7.0"
     from:
       kind: DockerImage
-      name: docker.io/ecosystemai/ecosystem-runtime-solo:0.9.5.0
+      name: docker.io/ecosystemai/ecosystem-runtime-solo:0.9.7.0
     referencePolicy:
       type: Local
 
@@ -20847,7 +19974,7 @@ spec:
     name: ecosystem-deployment-pipeline
   params:
   - name: git-url
-    value: 'https://github.com/ecogenetic/example-dynamic-recommender.git'
+    value: '<your-git-repo-url>'
   - name: git-branch
     value: ""
   - name: git-branch-path
@@ -20863,7 +19990,7 @@ spec:
     - TZ=Africa/Johannesburg
     - PORT=8999
   - name: server-user
-    value: user@ecosystem.ai
+    value: <your-user-email>
   - name: deployment-id
     value: example-dynamic-recommender
   - name: ecosystem-project
@@ -20871,7 +19998,7 @@ spec:
   - name: ecosystem-version
     value: "001"
   - name: runtime-version
-    value: "0.9.5.0"
+    value: "0.9.7.0"
   - name: project
     value: "ecosystem"
   workspaces:
@@ -21389,6 +20516,8 @@ Summary: Model Context Protocol surfaces for the Ecosystem Runtime and Workbench
 
 # Model Context Protocol (MCP)
 
+> Overview of all MCP surfaces (Workbench, Runtime builtin, Runtime sidecar): [MCPs](/docs/workers/mcps).
+
 Ecosystem exposes **three different MCP-related surfaces**. They share the path `/mcp` but are **not interchangeable**. Pick the surface that matches your integration.
 
 | Surface | Where | Transport | Primary use |
@@ -21436,7 +20565,7 @@ Curated agent templates (visible in MCP Playground and `prompts/list`):
 
 Call `prompts/get` with `name` and optional `arguments` to render a prompt message with substituted values.
 
-For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorithms/selection-guide` (full `ECOSYSTEM_ALGORITHMS.md`).
+For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorithms/selection-guide` (the full algorithm selection guide).
 
 ### Tools
 
@@ -21444,7 +20573,7 @@ For algorithm questions, call `askAboutAlgorithms` or read `ecosystem://algorith
 
 **Runtime ontology (agent grounding):** `lookupRuntimeConcept`, `getClosedLoopRecipe`, `validateInvokeRequest`, `validateResponseRequest`
 
-**Algorithm selection:** `askAboutAlgorithms` — recommends `approach` / `sub_approach` from natural-language questions using `ECOSYSTEM_ALGORITHMS.md`
+**Algorithm selection:** `askAboutAlgorithms` — recommends `approach` / `sub_approach` from natural-language questions using the algorithm selection guide
 
 Use ontology tools **before** `invoke` / `response` to validate payloads against the [Runtime Closed Loop](/docs/ontology/runtime) vocabulary. Dashboard walkthrough: [Ontology for agents](/docs/ontology/agents).
 
@@ -21535,7 +20664,7 @@ Read-only tools (`tools/list`, `listCampaigns`, ontology validators, `invoke`, `
 - `ecosystem://campaigns`, `ecosystem://config`
 - Dynamic: `ecosystem://campaign/{id}`, `.../config`, `.../metrics`, `.../models`
 - **Runtime ontology:** `ontology://runtime`, `ontology://runtime/closed-loop`, `ontology://runtime/examples`, `ontology://runtime/concept/{localName}` (e.g. `InvocationRequest`)
-- **Algorithms:** `ecosystem://algorithms/selection-guide` — `ECOSYSTEM_ALGORITHMS.md` for approach / sub_approach selection
+- **Algorithms:** `ecosystem://algorithms/selection-guide` — algorithm selection guide for approach / sub_approach selection
 
 ---
 
@@ -21784,27 +20913,6 @@ with mlflow.start_run():
 
 ---
 
-## Model Convergence
-
-Source: `docs/runtime/model_convergence.mdx`
-URL: https://developer.ecosystem.ai/docs/runtime/model_convergence
-Summary: Runtime cross-link for how dynamic recommender scores converge and how priors influence ranking
-
-# Model Convergence
-
-Dynamic Engagement learning is documented in the operator guide:
-
-**[Model Convergence](/docs/user_guides/model_convergence)** — six tables covering convergence mechanics for all algorithms, what acts as a prior, prior strength versus score, user levers, switching approach, and diagnosing non-convergence.
-
-Runtime sources:
-
-- Options-store posterior: `alpha = alpha_zero + success_reward * successes`
-- Training fields: `predictor.param.dynamic` plus optional `predictor.param.dynamic.types`
-- Tabular partition key: `training_cell` (`binaryThompson`, `epsilonGreedy`, `QLearning`)
-- Agent catalog: `ECOSYSTEM_ALGORITHMS.md` section 20
-
----
-
 ## Plugins
 
 Source: `docs/runtime/plugins/index.mdx`
@@ -22011,7 +21119,7 @@ public class PlatformDynamicEngagement extends PostScoreSuper {
 					LOGGER.warn("BEWARE, DEFAULT OFFER GENERATED. IN OPTIONS STORE AND NOT OFFER MATRIX: " + option.getString("optionKey"));
 				}
 
-				/** Test eligibility TODO: CREATE A SEPARATE SUPERCLASS WITH THIS IN IT! */
+				/** Test eligibility */
 				if (locations != null) {
 					try {
 						if (locations.getJSONObject(offer).has("open_times")) {
@@ -23085,13 +22193,15 @@ public class PreScoreLookup extends PreScoreSuper {
 
 ---
 
-## ecosystem.Ai runtime release notes
+## Runtime release history
 
 Source: `docs/runtime/runtimeversion.mdx`
 URL: https://developer.ecosystem.ai/docs/runtime/runtimeversion
 Summary: The release notes of the ecosystem runtime from version 0.9.0.0
 
-# ecosystem.Ai runtime release history
+# Runtime release history
+
+> Release announcements for each Runtime version are in the [Changelog](/changelog) (filter by **Runtime**): [0.9.7.0](/changelog/v0.9.7.0), [0.9.6.1.4](/changelog/v0.9.6.1.4), [0.9.6.1.3](/changelog/v0.9.6.1.3), [0.9.6.1.2](/changelog/v0.9.6.1.2), [0.9.6.1](/changelog/v0.9.6.1), [0.9.6.0](/changelog/v0.9.6.0), [0.9.5.0](/changelog/v0.9.5.0). This page keeps the detailed technical history per version.
 
 ## 0.9.7.x
 
@@ -23575,7 +22685,7 @@ You don't need to worry about the rest of the fields, but it is suggested that y
 
 ## Prediction Activators
 There are a range of different Prediction Activators that can be selected to enhance the functionality of your deployments.
-**Prediction Activators further documentation:** Detailed documentation coming soon
+See [Runtime configuration](/docs/runtime/configuration) for the options each activator sets.
 
 ### Offer matrix
     - loaded in memory and accessed in the plugins. For the purpose of default pricing, category and other forms of lookup.
@@ -24519,7 +23629,7 @@ Summary: How dynamic recommender scores converge, what acts as a prior, and whic
 
 This guide covers **behaviour over time** for Dynamic Engagement algorithms: how the options store posterior (and each algorithm’s own score) moves after `/invocations` and `/response`, what counts as a prior, and how operator knobs change both the **score** and the **speed** of arm separation.
 
-It complements the day-one catalog in [Dynamic Interaction Algorithms](/docs/configuration/algorithms) (cold-start tables, prior recipes, algorithm selection). For formulas and options-store fields see the runtime [README_DYNAMIC.md](https://github.com/ecosystemai/ecosystem-runtime/blob/main/README_DYNAMIC.md). For agent-facing cards see [ECOSYSTEM_ALGORITHMS.md](https://github.com/ecosystemai/ecosystem-runtime/blob/main/ECOSYSTEM_ALGORITHMS.md) section 20.
+It complements the day-one catalog in [Dynamic Interaction Algorithms](/docs/configuration/algorithms) (cold-start tables, prior recipes, algorithm selection). Agents can read the same guidance from the Runtime MCP resource `ecosystem://algorithms/selection-guide` (see [MCP Support](/docs/runtime/mcp)).
 
 **Closed loop:** Scores only move when the runtime sees presentations in `ecosystemruntime` and outcomes in `ecosystemruntime_response`. `POST /invocations` ranks from the options store. `POST /response` with that row’s `uuid` + `offer_name` is what the rolling process counts as a success.
 
@@ -24886,7 +23996,7 @@ Data uploaded to the platform and ingested, will be available to the recommender
 
 ## Serving Engine Settings
 There are a range of different Serving Engine Settings that can be selected to enhance the functionality of your deployments.
-**Prediction Activators further documentation:** Detailed documentation coming soon
+See [Runtime configuration](/docs/runtime/configuration) for the options each setting controls.
 
 ![Prediction activators](/images/recommender/6_Deployment/6_deployments_ses.png)
 
@@ -25510,7 +24620,7 @@ Open the maven menu in IntelliJ and reload the project.
 ![Reload Maven project](/images/local_dev_setup/13_reload-project.png)
 
 If you receive errors after running this step there are a couple of troubleshooting steps:
-- Confirm that you can access <your-maven-repository-url> in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
+- Confirm that you can access `<your-maven-repository-url>` in your browser. If not you will need to connect to another network where the URL is accessible before proceeding.
 - Navigate to the directory you created the settings.xml file and delete the repository and wrapper folders if they are present. Then in the maven menu in IntelliJ select Execute Maven Goal and run `mvn -U clean install`.
 ![Maven clean install](/images/local_dev_setup/14_mvn-clean.png)
 Once you have completed the troubleshooting steps select Reload All Maven Projects from the Maven menu.
@@ -25695,7 +24805,7 @@ public class PlatformDynamicEngagement extends PostScoreSuper {
 					LOGGER.warn("BEWARE, DEFAULT OFFER GENERATED. IN OPTIONS STORE AND NOT OFFER MATRIX: " + option.getString("optionKey"));
 				}
 
-				/** Test eligibility TODO: CREATE A SEPARATE SUPERCLASS WITH THIS IN IT! */
+				/** Test eligibility */
 				if (locations != null) {
 					try {
 						if (locations.getJSONObject(offer).has("open_times")) {
@@ -26011,7 +25121,7 @@ Below we give more details on implementing each of these steps.
 There are a number of different [Dynamic Interaction algorithms](/docs/configuration/dynamic) available, which are described in detail in the Dynamic Models section of the documentation. Here we give a brief overview of the algorithms:
 1. **$\epsilon$-greedy**: This is the simplest algorithm. A portion ($\epsilon$) of the recommendations are made at random, with the remainder being the best performing offer, given the values of the contextual variables. This is a good algorithm to use when you want to explore your prediction space and have a clean set of data to use for further modelling or when you want the behaviour of the algorithm to be as explainable as possible.
 2. **[Ecosystem Rewards](/docs/configuration/algorithms/ecosystemrewards)**: This algorithm uses a Thompson Sampling approach to rank offers. A Beta distribution is generated and updated for each option and combination of contextual variable values and options are scored by sampling from the Beta distributions. The Ecosystem Rewards algorithm provides a good balance between learning and explainability, and it has more optionality in how historical data is used in the learning process than the other algorithms.
-3. **[Bayesian Probabilistic](/docs/configuration/algorithms/baysianprobabilistic)**: This algorithm uses a Naive Bayes model to score options, with a number of approaches available to impact how missing data in the Naive Bayes training is handled. This algorithm has less focus on balancing exploration and exploitation and instead uses a larger number of features to aim to improve the prediction accuracy. While still explainable, this algorithm is less interpretable than the Ecosystem Rewards and $\epsilon$-greedy algorithms.
+3. **[Bayesian Probabilistic](/docs/configuration/algorithms/bayesianprobabilistic)**: This algorithm uses a Naive Bayes model to score options, with a number of approaches available to impact how missing data in the Naive Bayes training is handled. This algorithm has less focus on balancing exploration and exploitation and instead uses a larger number of features to aim to improve the prediction accuracy. While still explainable, this algorithm is less interpretable than the Ecosystem Rewards and $\epsilon$-greedy algorithms.
 4. **[Q-learning](/docs/configuration/algorithms/qlearning)**: The Q-learning algorithm allows for specific rewards and policies to be taken into account. However, it is the most complex algorithm to implement as the reward function must be implemented using the java plugin system.
 
 While one of these algorithms should be selected initially, it is possible to test multiple algorithms in parallel using the [Network Runtime](/docs/user_guides/network) and then select the best performing algorithm based on the results of the tests. This is described in more detail in the last section of this lesson.
@@ -26253,8 +25363,9 @@ If you want to add a check to confirm that any contextual variables are being co
 	if (contextual_variable_one_Option.equals(contextual_variable_one) && contextual_variable_two_Option.equals(contextual_variable_two)) {
 ```
 
-**Note:** The online learning process for the Dynamic Interaction configuration expects specific structures to be present in the logging collections and API responses. If you are following the templates provided and using the `getTopScores` structure in your post scoring logic then these structures will be automatically generated. If not using the `getTopScores` method you will need to ensure the the logging collections contain a `final_offers` array with the following structure:
+**Note:** The online learning process for the Dynamic Interaction configuration expects specific structures to be present in the logging collections and API responses. If you are following the templates provided and using the `getTopScores` structure in your post scoring logic then these structures will be automatically generated. If not using the `getTopScores` method you will need to ensure the the logging collections contain a `final_result` array with the following structure:
 ```json
+{
     "final_result": [
         {
             "result": {
@@ -26299,10 +25410,11 @@ If you want to add a check to confirm that any contextual variables are being co
             "rank": 1
         }
     ]
+}
 ```
     Additionally, the predictor in the logs should be the same as the name of the Dynamic Interaction configuration and the name of the Deployment Configuration:
 ```json
-    "predictor": "offer_recommend_dynamic"
+{ "predictor": "offer_recommend_dynamic" }
 ```
 
 ## Testing your Dynamic Interaction configuration
@@ -26612,7 +25724,8 @@ The first step in using Virtual Variables is to configure them in the deployment
 3. Configure the rules for creating your variable. This can either be done by bucketing a field in the customer feature store or by concatenating a number of fields in the customer feature store.
 4. Update the Deployment to save your changes.
 There should now be a `virtual_variables` object saved in the JSON settings of the Deployment.
-```json                
+```json
+{
 "virtual_variables": [
                     {
                         "name": "segment_one",
@@ -26653,6 +25766,7 @@ There should now be a `virtual_variables` object saved in the JSON settings of t
                         ]
                     }
                 ]
+}
 ```
 
 Defining a virtual variable does **not** train by itself. The runtime derives the `name` into `featuresObj` after customer lookup (discretize: default once, first inclusive `from`/`to` match wins; concatenate: space-join, skip nulls). Training uses those labels only when you select the **name** as Contextual Variable One/Two and/or a Dynamic Recommender training field, and Generate Options applies the same rules so seeded options match score-time labels.
@@ -27004,6 +26118,7 @@ Campaign Management private chat and external Agent SDK attach are unchanged; ha
 
 Source: `docs/workers/agent_framework/index.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/agent_framework
+Summary: How agents and journey orchestrators call the ecosystem.Ai Runtime and Workbench.
 
 # Agent Framework
 
@@ -27040,6 +26155,7 @@ URL: `<your_workbench_domain>/pages/ecosystem-agents/nodes`
 
 Source: `docs/workers/agent_framework/journeys.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/agent_framework/journeys
+Summary: Journey management: modelling customer journeys across touchpoints with ecosystem.Ai agents.
 
 # Journeys
 
@@ -27076,63 +26192,11 @@ The URL for the workbench journey management system page is:
 
 ---
 
-## Agents
-
-Source: `docs/workers/agents.mdx`
-URL: https://developer.ecosystem.ai/docs/workers/agents
-Summary: Product agent catalog on Workbench — personalities, campaigns, scoring helpers, and platform operators
-
-# Agents
-
-Product agents on ecosystem.Ai **call** Workbench APIs and MCP tools. They do **not** replace Runtime `POST /invocations` or `POST /response` for production scoring and learning. For operator journeys and EcoGentic configuration, see [Agent Framework](/docs/workers/agent_framework). For deeper Workbench API notes, see [Configuration → Public APIs, Agents](/docs/configuration/workbench_apis/agents).
-
-Calling the `agent_configs` endpoint (`GET /api/v1/entities/agent_configs` or `GET /public/v1/entities/agent_configs`, with a Workbench public key or JWT) is part of Ecogenetic functionality.
-
-**Do not mix agent products:** **Ecosystem Agent** (`/assistant`) is the Workbench operator. **EcoGentic** is customer conversational journeys. **Data Agents** specialists are a separate analytics product. Do not mix those chats.
-
-## Product catalog
-
-Rows are shown in **Administration → Agents** on a live Workbench. Coverage is `wired` or `partial` as in the UI.
-
-| Name | Catalog id | Category | Coverage | What it does / how to reach it |
-| --- | --- | --- | --- | --- |
-| Spend Personality Agent | `spend-personality` | Personality | wired | Spend personality configs, runs, and drift. Public paths include `/public/v1/spend-personality/configs` and `/runs`. |
-| Money Personality Agent | `money-personality` | Personality | wired | Money-personality processing via Workbench `call_endpoint` to `POST /api/v1/algorithms/money-personality/process`. |
-| Predictive Personality Agent | `predictive-personality` | Personality | partial | Composes spend/money personality with a Runtime score. |
-| Conversational Agent | `conversational` | Conversational AI | wired | Customer conversational journeys through EcoGentic configs — not the operator `/assistant` chat. |
-| Interaction Science Agent | `interaction-science` | Customer Experience | wired | Engagement / sentimental-equilibrium process. |
-| Intelligent Sales Agent | `intelligent-sales` | Revenue Optimization | wired | List and trigger campaigns. Do not run live campaign sends from a discovery client without an explicit ask. |
-| Campaign Outreach Agent | — | Revenue Optimization | wired | Outreach setup via Workbench MCP outreach tools (`list_outreach_templates`, `inspect_outreach_campaign`, `build_outreach_campaign`, `configure_outreach_campaign`, `run_outreach_campaign`). Mutating tools need `confirm=true`. Do not run live email/WhatsApp/SMS sends. |
-| Real-Time Recommender Agent | `real-time-recommender` | Revenue Optimization | wired | Score a customer on a Workbench deployment (`score_customer`) and send feedback (`send_feedback`). Production apps should still use Runtime `POST /invocations` and `POST /response`. |
-| Network Selector Agent | — | Revenue Optimization | wired | Workbench MCP: `list_network_selector_configs`, `explain_network_selector`, `plan_network_selector`, `validate_network_selector`, `save_network_selector`, `fix_network_selector`, `assign_network_selector`, `unassign_network_selector`, `clone_network_selector`, `remove_network_selector`, `test_network_selector`. Mutating tools need `confirm=true`. |
-| Dynamic Experimentation Agent | `dynamic-experimentation` | Revenue Optimization | partial | Dynamic Engagement entities; `explain_algorithms` and `explain_convergence`. |
-| Runtime Testing Agent | `runtime-testing` | Runtime | wired | Isolated business test suites; MCP tools such as `start_runtime_testing_run` (`confirm=true`), `list_runtime_testing_runs`, `get_runtime_testing_run`. |
-| Ecosystem Agent | `claude-operator` | Platform | wired | In-app Workbench operator at `/assistant`. Uses in-process MCP (session JWT, no public key). External clients attach over HTTP `POST /mcp` instead. Model traffic goes through Workbench `POST /v1/messages` to the default LLM. See [Claude Operator](/docs/workers/agent_framework/claude-agent). |
-| EcoGentic | `ecogentic` | Platform | wired | Customer conversational journeys (the platform for Conversational Agent configs). See [Journeys](/docs/workers/agent_framework/journeys). |
-
-## Where to find agents in Workbench
-
-| Surface | Path | Auth |
-| --- | --- | --- |
-| Agents catalog | `{WORKBENCH_URL}/admin/agents` (**Administration → Agents**) | Workbench session |
-| Ecosystem Agent chat | `{WORKBENCH_URL}/assistant` | Workbench session; no public API key |
-| Agent status | `GET {WORKBENCH_API}/api/v1/claude-agent/status` | Workbench JWT |
-
-## Related agent products
-
-These are documented on their own pages and are **not** rows in **Administration → Agents**.
-
-- **Campaign Agent** — the Campaign Management operator. It uses a read-only subset of Workbench MCP plus Campaign Management tools and needs a Workbench public credential. See [Claude Operator](/docs/workers/agent_framework/claude-agent).
-- **Data Agents** — a separate analytics product with its own specialist chats. See [Data Agents](/docs/modules/data_agents). Do not mix Data Agents chats with Ecosystem Agent or EcoGentic.
-
-For the MCP tools these agents call, see [MCPs](/docs/workers/mcps).
-
----
-
 ## Language Chat Models
 
 Source: `docs/workers/generative.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/generative
+Summary: Optional generative (LLM) serving around the Runtime and the generative Dynamic Engagement sub-approach.
 
 # Generative Models
 
@@ -27140,11 +26204,11 @@ Generative serving is optional around the Runtime. Dynamic Engagement `sub_appro
 
 ### Ollama
 
-[ecosystem.Ai Ollama](https://hub.docker.com/r/ecosystemai/ecosystem-ollama) is a container that runs Ollama for local text generation.
+ecosystem.Ai Ollama is a container that runs Ollama for local text generation.
 
 ### Chat
 
-[ecosystem.Ai Chat Server](https://hub.docker.com/r/ecosystemai/ecosystem-chat) serves chat completions from a prompt. Customer-facing chat is not a replacement for `/invocations` + `/response` learning.
+ecosystem.Ai Chat Server serves chat completions from a prompt. Customer-facing chat is not a replacement for `/invocations` + `/response` learning.
 
 ### Google Gemini and Vertex AI
 
@@ -27170,6 +26234,7 @@ Keep provider keys in server-side settings or secrets. See [Generative Models](/
 
 Source: `docs/workers/index.mdx`
 URL: https://developer.ecosystem.ai/docs/workers
+Summary: Workers: integration and processing components around the Runtime and Server, including agents and MCP.
 
 # Workers
 
@@ -27186,7 +26251,7 @@ Workers are integration and processing components around the Runtime and Server:
 - [Worker architecture](/docs/workers/worker_arch) — stack and integration points
 - [Python](/docs/workers/python) — packages and SDK usage
 - [Language chat models](/docs/workers/generative) — Ollama and chat serving
-- [Agents](/docs/workers/agents) — product catalog (13 agents), discovery APIs, and related assistants
+- [Agents](/docs/configuration/workbench_apis/agents) — the product agent catalog and the Ecosystem Agent
 - [MCPs](/docs/workers/mcps) — Workbench, Runtime, modeling-server, and Domain Catalog MCP surfaces
 - [Agent framework](/docs/workers/agent_framework) — EcoGentic journeys and Claude Operator
 
@@ -27199,6 +26264,8 @@ URL: https://developer.ecosystem.ai/docs/workers/mcps
 Summary: Model Context Protocol (MCP) surfaces on ecosystem.Ai — Workbench MCP, Runtime builtin MCP, and the Runtime MCP sidecar, with endpoints, auth, and tool families
 
 # MCPs
+
+This is the overview of every MCP surface. Detailed setup lives on [Configuration → MCP](/docs/configuration/workbench_apis/mcp) (Workbench) and [Runtime → MCP Support](/docs/runtime/mcp) (Runtime).
 
 ecosystem.Ai exposes MCP on the path `/mcp` in more than one place. The surfaces are **not interchangeable**: a Workbench `ewb_public_…` key does not unlock Runtime scoring tools, and the Runtime `MASTER_KEY` is not a Workbench key.
 
@@ -27219,7 +26286,7 @@ Replace `{WORKBENCH_API}` with your Workbench API base URL (local default `http:
 - **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer `. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. See [API Keys](/docs/configuration/workbench_apis/keys).
 - **Missing credential:** HTTP 401 with a JSON `detail` message that names the accepted headers.
 - **Resources:** `ecosystem://deployments`, `ecosystem://deployment/{name}`, `ecosystem://agents`. Per-deployment client snippets: `GET /api/v1/deployments/{name}/mcp`.
-- **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/workers/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
+- **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/configuration/workbench_apis/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
 - **In-app mode:** the [Ecosystem Agent](/docs/workers/agent_framework/claude-agent) at `/assistant` uses the same tools in-process with the session JWT. External clients attach over HTTP.
 
 Example client configuration (any MCP client that supports Streamable HTTP with headers):
@@ -27284,7 +26351,7 @@ The exact tool list depends on your Workbench version. Call `tools/list` to see 
 
 ## Related
 
-- [Agents](/docs/workers/agents) — the product agent catalog that uses these tools
+- [Agents](/docs/configuration/workbench_apis/agents) — the product agent catalog that uses these tools
 - [Public APIs](/docs/configuration/workbench_apis/public) — the REST gateway behind `call_endpoint`
 - [Ontology for agents](/docs/ontology/agents) — ground tool calls before invoke and response
 
@@ -27294,6 +26361,7 @@ The exact tool list depends on your Workbench version. Call `tools/list` to see 
 
 Source: `docs/workers/python.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/python
+Summary: Use Python to configure deployments, push properties, and call the Runtime from notebooks or services.
 
 # Python
 
@@ -27312,6 +26380,7 @@ Use Python to configure deployments, push properties, and call the Runtime from 
 
 Source: `docs/workers/worker_arch.mdx`
 URL: https://developer.ecosystem.ai/docs/workers/worker_arch
+Summary: Worker architecture: adapters for files, model servers and channel APIs at the edge of the Runtime.
 
 # Worker Architecture
 
@@ -27355,7 +26424,7 @@ Latest release updates</>}
 
 ---
 
-## ⚙️ Config v0.6.304.04
+## Platform v0.6.304.04 (config)
 
 Source: `changelog/config_v0.6.304.04.mdx`
 URL: https://developer.ecosystem.ai/changelog/config_v0.6.304.04
@@ -27382,7 +26451,7 @@ Date: 2024/06/29
 
 ---
 
-## ecosystem.Ai v0.6.304.04
+## Platform v0.6.304.04
 
 Source: `changelog/v0.6.304.04.mdx`
 URL: https://developer.ecosystem.ai/changelog/v0.6.304.04
@@ -27410,7 +26479,7 @@ Date: 2024/06/29
 
 ---
 
-## ecosystem.Ai v0.6.401.00
+## Platform v0.6.401.00
 
 Source: `changelog/v0.6.401.00.mdx`
 URL: https://developer.ecosystem.ai/changelog/v0.6.401.00
@@ -27438,7 +26507,7 @@ Date: 2024/07/15
 
 ---
 
-## ecosystem.Ai v0.6.500.01
+## Platform v0.6.500.01
 
 Source: `changelog/v0.6.500.01.mdx`
 URL: https://developer.ecosystem.ai/changelog/v0.6.500.01
@@ -27466,7 +26535,7 @@ Date: 2024/08/29
 
 ---
 
-## ecosystem.Ai v0.6.601.00
+## Platform v0.6.601.00
 
 Source: `changelog/v0.6.601.00.mdx`
 URL: https://developer.ecosystem.ai/changelog/v0.6.601.00
@@ -27494,7 +26563,7 @@ Date: 2024/09/25
 
 ---
 
-## ecosystem.Ai v0.7.900.00
+## Platform v0.7.900.00
 
 Source: `changelog/v0.7.900.00.mdx`
 URL: https://developer.ecosystem.ai/changelog/v0.7.900.00
@@ -27866,7 +26935,7 @@ Feedback endpoint is **`POST /response`**, not `/responses`.
 
 ---
 
-## Workbench 2.0.3 updates
+## Workbench 2.0.3 (build 3607)
 
 Source: `changelog/workbench-2.0.3-build-3607.mdx`
 URL: https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
@@ -27910,7 +26979,7 @@ Feedback endpoint is **`POST /response`**, not `/responses`.
 
 ---
 
-## Workbench 2.0.3
+## Workbench 2.0.3 (build 3216)
 
 Source: `changelog/workbench-2.0.3.mdx`
 URL: https://developer.ecosystem.ai/changelog/workbench-2.0.3

@@ -14,16 +14,18 @@ The rewards function can return two different types of rewards: `reward` and `le
 ## Template Rewards Class
 The template rewards class uses configurable Business Logic functions to calculate the rewards. The template checks for an Additional Corpora named `rewards_business_logic`. This collection should contain the name of the function to be called and the output variable to use - to cater for business logic functions which return multiple values. The `type` should also be indicated for each document, this field can be either `reward` or `learning_reward`, depending on whether the reward should impact the scoring or learning of the algorithm. An example of a `rewards_business_logic` collection is shown below:
 ```json
-{
-  "function_name": "doWork",
-  "type": "reward",
-  "output": "reward_value"
-},
-{
-  "function_name": "doWork",
-  "type": "learning_reward",
-  "output": "learning_value"
-}
+[
+  {
+    "function_name": "doWork",
+    "type": "reward",
+    "output": "reward_value"
+  },
+  {
+    "function_name": "doWork",
+    "type": "learning_reward",
+    "output": "learning_value"
+  }
+]
 ```
 When the Additional Corpora is linked to the [Deployment](/docs/configuration/deployment/parameters) it should be configured with `type` as the Key. The BusinessLogicReward class will use the configured Business Logic functions to produce `reward` and `learning_reward` and save the values in `params` for use in the Dynamic Interaction algorithm.
 ```java
