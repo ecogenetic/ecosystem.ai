@@ -7,7 +7,7 @@ import { Callout } from 'nextra/components'
 
 # Agents
 
-**Administration → Agents** is the product agent catalog. It lists personality, campaign, and platform agents plus the **Ecosystem Agent** (in-app operator at `/assistant`). Agents **call** APIs and MCP tools. They do not replace Runtime `POST /invocations` or `POST /response`.
+**Administration → Agents** (`/admin/agents`) is the product agent catalog. It lists personality, campaign, and platform agents plus the **Ecosystem Agent** (in-app operator at `/assistant`). Agents **call** APIs and MCP tools. They do not replace Runtime `POST /invocations` or `POST /response`.
 
 <Callout type="info" title="Three different “agents”">
 **Ecosystem Agent** (`/assistant`) is the Workbench operator. **EcoGentic** is customer conversational journeys. **Data Agents** specialists are a separate analytics product. Do not mix those chats.
@@ -33,13 +33,25 @@ Rows come from the Workbench agent catalog registry. Coverage is `wired`, `parti
 
 Open a row for capabilities, MCP tool names, skills, and a Workbench deep link (`workbench_href`).
 
+## Where to find agents in Workbench
+
+| Surface | Path | Auth |
+| --- | --- | --- |
+| Agents catalog | `{WORKBENCH_URL}/admin/agents` (**Administration → Agents**) | Workbench session |
+| Ecosystem Agent chat | `{WORKBENCH_URL}/assistant` | Workbench session; no public API key |
+| Agent status | `GET {WORKBENCH_API}/api/v1/claude-agent/status` | Workbench JWT |
+
+Related agent products that are **not** catalog rows: the **Campaign Agent** (Campaign Management operator, see [Campaign Management](#campaign-management) below) and [Data Agents](/docs/modules/data_agents), a separate analytics product.
+
+For every MCP surface the agents use, see [MCPs](/docs/workers/mcps).
+
 ### Test an agent
 
 Administrators can try an agent's tools from the catalog: use **Test** on the catalog card or on the agent's detail page (next to **Launch Agent Chat**). The test chat uses the Workbench default LLM and only the tools published on that agent. Each turn either answers directly or calls one of those tools, and the tool result is shown with **Detail** and **JSON** views. Tools that write or run still need `confirm=true`, which the model sets only when you ask it to write or run. Use **Launch Agent Chat** for the full Ecosystem Agent.
 
 ## Ecosystem Agent (`/assistant`)
 
-The operator chat is **Claude Agent** branding (not “Claude Code Agent”). Model traffic always goes through Workbench `POST /v1/messages` → the **default** LLM (`LLMService.get_config("default")`). There is no Anthropic API key in the image.
+The operator chat is **Claude Agent** branding (not “Claude Code Agent”). Model traffic always goes through Workbench `POST /v1/messages` → the **default** LLM. There is no Anthropic API key in the image.
 
 | Consumer | Needs | Does not need |
 | --- | --- | --- |
@@ -105,6 +117,6 @@ CM uses `tool_profile: campaign_management` (CM MCP pack + a read-only Workbench
 
 ## Skills
 
-Committed operator skills (Workbench `.claude/skills/`): `workbench-navigator`, `algorithm-selection`, `dynamic-experimentation`, `real-time-recommender`, `conversational`, `spend-personality`, `money-personality`, `predictive-personality`, `ontology-data`, `intelligent-sales`, `interaction-science`, `claude-operator`, `model-convergence`.
+Operator skills: `workbench-navigator`, `algorithm-selection`, `dynamic-experimentation`, `real-time-recommender`, `conversational`, `spend-personality`, `money-personality`, `predictive-personality`, `ontology-data`, `intelligent-sales`, `interaction-science`, `claude-operator`, `model-convergence`.
 
 Related: [Claude Agent packaging](/docs/workers/agent_framework/claude-agent), [Agent Framework](/docs/workers/agent_framework), [MCP](/docs/configuration/workbench_apis/mcp).
