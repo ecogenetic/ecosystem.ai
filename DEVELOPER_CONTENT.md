@@ -7027,7 +7027,7 @@ Summary: Deploy ecosystem.Ai Platform 2.0 on Amazon Elastic Kubernetes Service (
 The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or reuses your AWS landing zone and automatically installs the umbrella Helm chart into your EKS cluster:
 
 1. Click **[Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home#/stacks/create/review?templateURL=https://ecosystempredictors.s3.af-south-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)**.
-2. **Licensing, Admin Security & LLM**: Obtain the `MASTER_KEY` license key from [https://ecosystem.ai](https://ecosystem.ai). Enter it as `EcosystemMasterKey`, then set `InitialAdminPassword` (for `admin@ecosystem.ai`), `MongodbPassword` (or `ExternalMongodbUri`), and LLM settings (defaults to `LlmProvider = openai` and `LlmModel = gpt-6-luna`).
+2. **Licensing, Admin Security & LLM**: To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Enter the `MASTER_KEY` license key as `EcosystemMasterKey`, then set `InitialAdminPassword` (for `admin@ecosystem.ai`), `MongodbPassword` (or `ExternalMongodbUri`), and LLM settings (defaults to `LlmProvider = openai` and `LlmModel = gpt-6-luna`).
 3. **Kubernetes 1.37, Architecture & Sizing**: `EksKubernetesVersion` defaults to **`1.37`**. Choose `NodeArchitecture` (`arm64` Graviton or `amd64` x86_64), instance type (e.g., `m7g.2xlarge`), and Runtime HPA max replicas.
 4. **Create New or Reuse Existing Infrastructure**:
    - Leave `ExistingVpcId`, `ExistingPublicSubnetIds`, `ExistingPrivateSubnetIds`, `ExistingEfsFileSystemId`, and `ExistingSecretsBundleArn` blank to create a new VPC, Amazon EFS ReadWriteMany filesystem, and AWS Secrets Manager bundle automatically, or populate any of them to reuse your existing resources.
@@ -7111,7 +7111,7 @@ Two plans are available:
 ### Step 1: Basics, Licensing & Initial Admin Credentials
 1. Open the offer in the Azure Portal and click **Create**.
 2. Select your **Subscription** and **Resource Group** (create a new resource group such as `ecosystem-rg` or select an existing group where your VNet/Storage resides), and choose an **Azure Region** that supports ARM64 `Standard_D4ps_v5` VMs (e.g., `East US`, `West Europe`, `North Europe`, `Central US`).
-3. Enter your **Installation Name** (prefix for Azure resources), **Administrator Email** (used for Let's Encrypt TLS certificate notifications), **License Key (`MASTER_KEY`)**, **Initial Admin Password** (sets the first-boot password for `admin@ecosystem.ai`), and **Embedded MongoDB Password**. Obtain `MASTER_KEY` from [ecosystem.ai](https://ecosystem.ai), then paste it into the license key field.
+3. Enter your **Installation Name** (prefix for Azure resources), **Administrator Email** (used for Let's Encrypt TLS certificate notifications), **License Key (`MASTER_KEY`)**, **Initial Admin Password** (sets the first-boot password for `admin@ecosystem.ai`), and **Embedded MongoDB Password**. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Then paste the license key into the license key field.
 
 ### Step 2: Cloud LLM & Generative AI Settings
 Configure the default generative AI provider injected into all containers (`ecosystem-server`, `workbench2`, `ecosystem-notebooks`, `ecosystem-campaign-management`, `ecosystem-data-agents`, `ecosystem-custom-gpts`, and `ecosystem-domain-catalog`) before startup:
@@ -7198,7 +7198,7 @@ gcloud container clusters create ecosystem-cluster \
 ### Option A: Google Cloud Console Click-to-Deploy
 1. Select **ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) in Google Cloud Marketplace and click **Configure**.
 2. Choose your **GKE Cluster**, **Namespace**, and **App Instance Name**.
-3. Enter your **ecosystem.Ai License Key (`MASTER_KEY`)**, **Initial Admin Password**, **Embedded MongoDB Password**, **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`), and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). Obtain `MASTER_KEY` from [ecosystem.ai](https://ecosystem.ai).
+3. Enter your **ecosystem.Ai License Key (`MASTER_KEY`)**, **Initial Admin Password**, **Embedded MongoDB Password**, **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`), and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 4. Click **Deploy**.
 
 ### Option B: Direct Helm Install on GKE
@@ -7328,7 +7328,7 @@ Purchases and deployments of **ecosystem.Ai Platform 2.0** on **Microsoft Azure 
 
 ## What You Agree to at Install Time
 
-- **License Key (`MASTER_KEY`)**: You supply an ecosystem.Ai license key at deployment time. Obtain `MASTER_KEY` from [ecosystem.ai](https://ecosystem.ai). Evaluation keys are intended for the `T0` evaluation preset.
+- **License Key (`MASTER_KEY`)**: You supply an ecosystem.Ai license key at deployment time. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Evaluation keys are intended for the `T0` evaluation preset; production keys are issued by ecosystem.ai (sales@ecosystem.ai) or your certified partner.
 - **In-Perimeter Data Sovereignty**: All 10 containers deploy into **your** Azure subscription, AWS account, or Google Cloud project. Customer features, embedded MongoDB 9.0 databases (`ecosystem-server:54445`), H2O models, and interaction logs remain inside your cloud perimeter.
 - **Cloud LLM Configuration**: Outbound generative AI calls use the provider, endpoint URL, model, and credential you configure at install time or in Workbench 2 Administration.
 - **Clean Resource Deletion**: Deleting the Azure Resource Group / Managed Application, AWS CloudFormation stack / Helm release, or Google Cloud GKE application + PVC removes the Kubernetes workloads, load balancers, and managed storage created for that deployment.
@@ -20036,7 +20036,7 @@ Environment variables are used to manage a number of runtime behaviors which can
 ## Variables
 
 The possible environment variables are:
-- **MASTER_KEY**: The license key for the ecosystem.Ai instance. Obtain your license key (`MASTER_KEY`) from [https://ecosystem.ai](https://ecosystem.ai).
+- **MASTER_KEY**: The license key for the ecosystem.Ai instance. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 - **LOGGING_LEVEL_ROOT**: The level of logs that the runtime should produce. Valid values are OFF, FATAL, ERROR, WARN, INFO, DEBUG, TRACE and ALL. The default value is INFO.
 - **NO_MONGODB**: Boolean variable indicating whether the runtime should start it's own MongoDB instance or if an external MongoDB instance will be used.
 - **MONITORING_DELAY**: The time period in seconds between updates of the options store when the runtime is configured to use the Ecosystem Rewards Dynamic Interaction algorithm.
