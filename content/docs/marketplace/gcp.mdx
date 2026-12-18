@@ -39,7 +39,7 @@ gcloud container clusters create ecosystem-cluster \
 
 ```bash
 helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform \
-  --version 2.0.5 \
+  --version 2.0.7 \
   --namespace default \
   --set-string ecosystem-server.server.deployment.env.MASTER_KEY="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
