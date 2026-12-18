@@ -17606,7 +17606,7 @@ data:
   TRINO_SCHEMA: "master"
   CHAT_SERVER: "https://bedrock-runtime.us-west-2.amazonaws.com"
   CHAT_SERVER_TYPE: "bedrock"
-  CHAT_SERVER_MODEL: "qwen.qwen3-coder-480b-a35b-v1:0"
+  CHAT_SERVER_MODEL: "qwen.qwen3-coder-next"
   NGINX_PORT: "5270"
 
 ---
