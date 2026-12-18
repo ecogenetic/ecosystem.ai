@@ -7205,7 +7205,7 @@ gcloud container clusters create ecosystem-cluster \
 
 ```bash
 helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform \
-  --version 2.0.5 \
+  --version 2.0.6 \
   --namespace default \
   --set-string ecosystem-server.server.deployment.env.MASTER_KEY="<YOUR_MASTER_KEY>" \
   --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
@@ -15956,11 +15956,11 @@ The YAML file is a Docker Compose configuration file which defines multiple Dock
 
 - All container services are part of the `ecosystem` network. This allows them to communicate with each other.
 
-- [`ecosystem-workbench2`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench2): This service runs the Docker image `ecosystemai/ecosystem-workbench2:latest` (ARM64) and is named `ecosystem-workbench2` on creation. It restarts unless manually stopped. It depends on other services which are specified in `depends_on`. Environment variables such as 'IP' and 'PORT' are set here - these are passed into the container on start-up. For Workbench 2, `latest` is the ARM64 image and `amd64` is for x86 or AMD; for the other services, `arm64` is the ARM64 image and `latest` is for x86 or AMD.
+- [`ecosystem-workbench2`](https://hub.docker.com/r/ecosystemai/ecosystem-workbench2): This service runs the Docker image `ecosystemai/ecosystem-workbench2:latest` (ARM64) and is named `ecosystem-workbench2` on creation. It restarts unless manually stopped. It waits until `ecosystem-server` is healthy (`condition: service_healthy`). `ECOSYSTEM_SERVER` (`http://ecosystem-server:3001`) and `H2O_URL` (`http://ecosystem-server:54321`) are set here so Workbench reaches Server and H2O on the Compose network. `IP` and `PORT` remain from the previous image; Workbench 2 does not read them. For Workbench 2, `latest` is the ARM64 image and `amd64` is for x86 or AMD; for the other services, `arm64` is the ARM64 image and `latest` is for x86 or AMD.
 
-- [`ecosystem-server`](https://hub.docker.com/r/ecosystemai/ecosystem-server): Runs the `ecosystemai/ecosystem-server:arm64` Docker image. This service exposes several ports, uses several environment variables, and mounts the local directory specified by `DATA_PATH` to `/data` inside the container. Database files and other accessible data files are stored in this directory.
+- [`ecosystem-server`](https://hub.docker.com/r/ecosystemai/ecosystem-server): Runs the `ecosystemai/ecosystem-server:arm64` Docker image. This service exposes several ports, uses several environment variables, and mounts the local directory specified by `DATA_PATH` to `/data` inside the container. Database files and other accessible data files are stored in this directory. `INITIAL_PASSWORD`, `USER_EMAIL`, and `ECOSYSTEM_PROP_FILE` are declared blank. A healthcheck treats the container as healthy when port 3001 is listening (`ss -lnt | grep -q 3001 || exit 1`). Services that depend on Server use `condition: service_healthy`.
 
-- [`ecosystem-runtime-solo`](https://hub.docker.com/r/ecosystemai/ecosystem-runtime-solo), `ecosystem-runtime-solo2`, `ecosystem-runtime-solo3`, `ecosystem-runtime-solo4`, `ecosystem-runtime-solo5`: These five services use the `ecosystemai/ecosystem-runtime-solo:arm64` Docker image. Each one runs on its own unique port, and each one depends on the `ecosystem-server` service. This allows for 'permanently in production' runtime services to be run alongside the server.
+- [`ecosystem-runtime-solo`](https://hub.docker.com/r/ecosystemai/ecosystem-runtime-solo), `ecosystem-runtime-solo2`, `ecosystem-runtime-solo3`, `ecosystem-runtime-solo4`, `ecosystem-runtime-solo5`: These five services use the `ecosystemai/ecosystem-runtime-solo:arm64` Docker image. Each one runs on its own unique port, and each one waits until `ecosystem-server` is healthy. This allows for 'permanently in production' runtime services to be run alongside the server.
 
 - [`ecosystem-notebooks`](https://hub.docker.com/r/ecosystemai/ecosystem-notebooks): This service runs the `ecosystemai/ecosystem-notebooks:arm64` image, and mounts several directories from the host to the container.
 
@@ -15982,6 +15982,10 @@ services:
     container_name: ecosystem-workbench2
     restart: unless-stopped
     environment:
+      # Workbench 2 reaches the Server at ECOSYSTEM_SERVER (image default: http://localhost:3002).
+      ECOSYSTEM_SERVER: http://ecosystem-server:3001
+      H2O_URL: http://ecosystem-server:54321
+      # IP and PORT are kept from the previous Workbench image; Workbench 2 does not read them.
       IP: ${SERVER}
       PORT: 3001
     networks:
@@ -15989,12 +15993,18 @@ services:
     ports:
       - "5270:5270"
     depends_on:
-      - ecosystem-server
-      - ecosystem-runtime-solo
-      - ecosystem-runtime-solo2
-      - ecosystem-runtime-solo3
-      - ecosystem-notebooks
-      - ecosystem-grafana
+      ecosystem-server:
+        condition: service_healthy
+      ecosystem-runtime-solo:
+        condition: service_started
+      ecosystem-runtime-solo2:
+        condition: service_started
+      ecosystem-runtime-solo3:
+        condition: service_started
+      ecosystem-notebooks:
+        condition: service_started
+      ecosystem-grafana:
+        condition: service_started
 
   ecosystem-server:
     image: ecosystemai/ecosystem-server:arm64
@@ -16004,7 +16014,13 @@ services:
       CLOUD: "none"
       MASTER_KEY: ${ECOSYSTEM_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
-      INITIAL_PASSWORD: ${INITIAL_PASSWORD}
+      # Optional. Leave blank to keep the defaults. Left blank, a variable is not passed to the container.
+      # INITIAL_PASSWORD: initial admin password.
+      INITIAL_PASSWORD:
+      # USER_EMAIL: registration email SMTP settings, a single JSON object (see the developer docs).
+      USER_EMAIL:
+      # ECOSYSTEM_PROP_FILE: path to an alternative ecosystem.properties file.
+      ECOSYSTEM_PROP_FILE:
       IP: ${SERVER}
       PORT: 3001
       RESET_USER: "true"
@@ -16017,6 +16033,11 @@ services:
       - "3001:3001"
       - "54445:54445"
       - "54321:54321"
+    healthcheck:
+      test: ["CMD-SHELL", "ss -lnt | grep -q 3001 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
 
   ecosystem-runtime-solo:
     image: ecosystemai/ecosystem-runtime-solo:arm64
@@ -16034,7 +16055,8 @@ services:
     ports:
       - "8091:8091"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-runtime-solo2:
     image: ecosystemai/ecosystem-runtime-solo:arm64
@@ -16053,7 +16075,8 @@ services:
     ports:
       - "8092:8092"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-runtime-solo3:
     image: ecosystemai/ecosystem-runtime-solo:arm64
@@ -16072,7 +16095,8 @@ services:
     ports:
       - "8093:8093"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-runtime-solo4:
     image: ecosystemai/ecosystem-runtime-solo:arm64
@@ -16091,7 +16115,8 @@ services:
     ports:
       - "8094:8094"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-runtime-solo5:
     image: ecosystemai/ecosystem-runtime-solo:arm64
@@ -16110,7 +16135,8 @@ services:
     ports:
       - "8095:8095"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-notebooks:
     image: ecosystemai/ecosystem-notebooks:arm64
@@ -16128,7 +16154,8 @@ services:
       - "5111:8000"
       - "8010:8010"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
   ecosystem-grafana:
     image: ecosystemai/ecosystem-grafana:arm64
@@ -16141,7 +16168,8 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - ecosystem-server
+      ecosystem-server:
+        condition: service_healthy
 
 networks:
   ecosystem:
@@ -16160,7 +16188,16 @@ The install repository's `.env` template (`ecosystem_env.txt`) defines three var
 | `DATA_PATH` | Yes | Server (mounted at `/data`) | Host folder for data, for example `./data` |
 | `OPENAI_API_KEY` | Only for generative features | Server | LLM provider key |
 
-These variables are optional and are **not** passed to the containers by the install repository's compose files. To use one, add it to `.env` **and** to the `environment:` block of the service that reads it:
+The install compose files (`docker-x86`, `docker-windows`, and `docker-arm`) pre-set these on `ecosystem-workbench2` for container-to-container routing inside Docker Compose. They are written in the compose file.
+
+| Variable | Service | Value | Meaning |
+| --- | --- | --- | --- |
+| `ECOSYSTEM_SERVER` | ecosystem-workbench2 | `http://ecosystem-server:3001` | Base URL of ecosystem-server on the Compose network |
+| `H2O_URL` | ecosystem-workbench2 | `http://ecosystem-server:54321` | H2O on ecosystem-server |
+
+The Workbench image default for `ECOSYSTEM_SERVER` is `http://localhost:3002`. `IP` and `PORT` stay in that environment block from the previous Workbench image. Workbench 2 does not read them.
+
+`INITIAL_PASSWORD`, `USER_EMAIL`, and `ECOSYSTEM_PROP_FILE` are optional. The install compose files declare each one with a blank value in `ecosystem-server`'s `environment:` block. Left blank, the variable is not passed to the container, and the server keeps its default. Set the variable in `.env` and Compose passes that value through:
 
 | Variable | Service | Meaning |
 | --- | --- | --- |
@@ -17811,19 +17848,19 @@ The default username and password is `admin@ecosystem.ai` and `password`. Please
 
 Source: `docs/quick_start/versions.mdx`
 URL: https://developer.ecosystem.ai/docs/quick_start/versions
-Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions, and the AWS Marketplace listing, and the default ports, in one place.
+Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions, the AWS Marketplace listing, and the default ports, in one place.
 
 # Versions & Images
 
 Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
 
-**Last checked:** Values were checked on 16 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
+**Last checked:** Values were checked on 18 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
 
 ## Current release
 
 | Component | Version | Notes |
 | --- | --- | --- |
-| **Workbench** | **2.0.3** (build 3607, released 2026-12-11) | Operator UI and Workbench API |
+| **Workbench** | **2.0.3** (build 3613, released 2026-12-17) | Operator UI and Workbench API |
 | **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
 | **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
 | **Notebooks** | **0.3** | Processing and generative workers |
@@ -17865,7 +17902,7 @@ Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use the
 | Target | Chart | Chart version | App version |
 | --- | --- | --- | --- |
 | AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
-| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.5** | 2.0.1 |
+| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.6** | 2.0.1 |
 | Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
 
 Install steps: [AWS](/docs/marketplace/aws), [Google Cloud](/docs/marketplace/gcp), [Azure](/docs/marketplace/azure), and [Kubernetes](/docs/quick_start/kubernetes) for local clusters.

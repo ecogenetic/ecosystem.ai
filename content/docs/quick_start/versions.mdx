@@ -10,14 +10,14 @@ import { Callout } from 'nextra/components'
 Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
 
 <Callout type="info" title="Last checked">
-Values were checked on 16 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
+Values were checked on 18 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
 </Callout>
 
 ## Current release
 
 | Component | Version | Notes |
 | --- | --- | --- |
-| **Workbench** | **2.0.3** (build 3607, released 2026-12-11) | Operator UI and Workbench API |
+| **Workbench** | **2.0.3** (build 3613, released 2026-12-17) | Operator UI and Workbench API |
 | **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
 | **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
 | **Notebooks** | **0.3** | Processing and generative workers |
@@ -59,7 +59,7 @@ Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use the
 | Target | Chart | Chart version | App version |
 | --- | --- | --- | --- |
 | AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
-| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.5** | 2.0.1 |
+| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.6** | 2.0.1 |
 | Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
 
 Install steps: [AWS](/docs/marketplace/aws), [Google Cloud](/docs/marketplace/gcp), [Azure](/docs/marketplace/azure), and [Kubernetes](/docs/quick_start/kubernetes) for local clusters.
