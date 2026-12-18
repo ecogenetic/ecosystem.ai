@@ -17860,7 +17860,7 @@ Use this page as the single reference for version numbers, image tags, and chart
 
 | Component | Version | Notes |
 | --- | --- | --- |
-| **Workbench** | **2.0.3** (build 3613, released 2026-12-17) | Operator UI and Workbench API |
+| **Workbench** | **2.0.3** | Operator UI and Workbench API |
 | **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
 | **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
 | **Notebooks** | **0.3** | Processing and generative workers |
