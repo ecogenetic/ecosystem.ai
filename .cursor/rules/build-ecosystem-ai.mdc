@@ -1,0 +1,25 @@
+---
+description: When a build is requested, log in to https://build.ecosystem.ai and start the Jenkins job
+alwaysApply: true
+---
+
+# Build server
+
+When the user asks to build this project, connect to https://build.ecosystem.ai, sign in, and start the matching Jenkins job.
+
+## Login
+
+Reuse the signed-in Jenkins session in this Cursor app's browser when it is still valid. That session is shared across repos in this Cursor window. Do not store the username or password in a rule, repo, env file, or log.
+
+If Jenkins asks for a login, open https://build.ecosystem.ai/login and ask the user to sign in, or ask for the username and password (or API token) in this conversation. Do not guess. Do not read credentials from git, templates, JSON configs, env files, or old URLs. Do not write credentials to a file, commit, log, or chat summary.
+
+## Start the build
+
+1. Open https://build.ecosystem.ai and confirm the session is signed in. If it is not, complete Login first.
+2. Find the job for this repository. Match the repo name, or a job the user names. If several jobs match, ask which one.
+3. Start that job (`/job/<name>/build`, or `buildWithParameters` when the job needs parameters). Pass the current branch when the job has a `BRANCH` parameter and the user did not name another branch.
+4. Report the job URL and whether Jenkins accepted the build.
+
+A user request to build is approval to trigger Jenkins. Do not change Docker, CI, env, or lockfiles as part of this.
+
+If login or the job start fails, stop and report the error. Do not retry with other credentials.
