@@ -18,20 +18,24 @@ description: Deploy ecosystem.Ai Platform 2.0 on Microsoft Azure Kubernetes Serv
   [Open in Azure Portal Marketplace](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2-preview)
 
 Two plans are available:
-1. **Solution Template (`Evaluate`)** — Deploy directly into your own resource group using an evaluation or enterprise `MASTER_KEY`.
+
+1. **Solution Template (`Evaluate`)** — Deploy directly into your own resource group. The runtime starts with the built-in evaluation key.
 2. **Managed Application (`Enterprise`)** — Enterprise procurement with Azure MACC drawdown.
 
 ---
 
 ## Step-by-Step Deployment Guide
 
-### Step 1: Basics, Licensing & Initial Admin Credentials
+### Step 1: Basics, Licensing & Login
+
 1. Open the offer in the Azure Portal and click **Create**.
 2. Select your **Subscription** and **Resource Group** (create a new resource group such as `ecosystem-rg` or select an existing group where your VNet/Storage resides), and choose an **Azure Region** that supports ARM64 `Standard_D4ps_v5` VMs (e.g., `East US`, `West Europe`, `North Europe`, `Central US`).
-3. Enter your **Installation Name** (prefix for Azure resources), **Administrator Email** (used for Let's Encrypt TLS certificate notifications), **License Key (`MASTER_KEY`)**, **Initial Admin Password** (sets the first-boot password for `admin@ecosystem.ai`), and **Embedded MongoDB Password**. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Then paste the license key into the license key field.
+3. Enter your **Installation Name** (prefix for Azure resources) and **Administrator Email** (used for Let's Encrypt TLS certificate notifications). Optionally supply an external MongoDB URI. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 
 ### Step 2: Cloud LLM & Generative AI Settings
+
 Configure the default generative AI provider injected into all containers (`ecosystem-server`, `workbench2`, `ecosystem-notebooks`, `ecosystem-campaign-management`, `ecosystem-data-agents`, `ecosystem-custom-gpts`, and `ecosystem-domain-catalog`) before startup:
+
 - **LLM Provider**: `openai`, `azure_openai`, `bedrock`, `anthropic`, or `ollama`
 - **LLM Endpoint URL**: e.g., `https://api.openai.com/v1`
 - **Primary Model**: default `gpt-6-luna`
@@ -39,15 +43,17 @@ Configure the default generative AI provider injected into all containers (`ecos
 - **API Key / Credential**, **Max Tokens** (`64000`), and **Read Timeout** (`600000` ms)
 
 ### Step 3: Cluster Sizing (`T0` / `T1` / `T2`), Kubernetes 1.37 & ARM64 Node Pools
+
 - **Kubernetes Version**: Defaults to **Kubernetes `1.37`** (`1.37.1`).
 - Choose a deployment tier preset (`T0` Evaluate, `T1` Starter Production, or `T2` Enterprise) and ARM64 VM size (`Standard_D4ps_v5`, `Standard_D8ps_v5`, `Standard_D16ps_v5`, or `Standard_E8ps_v5`).
 - Set the **Runtime Instance Count** and **Runtime HPA Max Replicas**.
 
 ### Step 4: Networking, Storage & Subdomain Routing (Create New or Reuse Existing)
+
 - **Virtual Network & Subnets**: Create a new `/16` VNet with `/22` AKS and Application Gateway subnets, or select an existing VNet and subnets (including from another resource group).
 - **Storage Account & Azure File Share**: Create a new Storage Account and File Share for `/data`, `/modeling`, `/config`, and `/database`, or attach an existing Storage Account and File Share.
 - **Public IP & Domain Mode**:
-  - **Automatic Mode (`useCustomDomain = false`, default)**: No DNS zone required. The installer automatically provisions a multi-SAN Let's Encrypt TLS certificate and routes all 10 applications on dedicated `*.<PUBLIC_IP>.nip.io` subdomains at root `path: /`:
+  - **Automatic Mode (`useCustomDomain = false`, default)**: No DNS zone required. The installer automatically provisions a multi-SAN Let's Encrypt TLS certificate and routes each application on dedicated `*.<PUBLIC_IP>.nip.io` subdomains at root `path: /`:
     - `https://workbench.<PUBLIC_IP>.nip.io/` (and `https://<PUBLIC_FQDN>/`)
     - `https://server.<PUBLIC_IP>.nip.io/api/v1/health`
     - `https://runtime1.<PUBLIC_IP>.nip.io/ping` (`POST /invocations`, `POST /response`, `POST /mcp`)
@@ -56,19 +62,21 @@ Configure the default generative AI provider injected into all containers (`ecos
     - `https://notebooks.<PUBLIC_IP>.nip.io/`
     - `https://custom-gpts.<PUBLIC_IP>.nip.io/`
     - `https://domain-catalog.<PUBLIC_IP>.nip.io/v1/health`
+    - `https://operating-model.<PUBLIC_IP>.nip.io/` (Operating Model UI and `POST /mcp`)
     - `https://code.<PUBLIC_IP>.nip.io/` (EcosystemCode & Modeling UI)
     - `https://builds.<PUBLIC_IP>.nip.io/health` (App Builds Supervisor + `app-15100..15299.<PUBLIC_IP>.nip.io`)
-  - **Custom Domain Mode (`useCustomDomain = true`)**: Select your existing **Azure DNS Zone**; `external-dns` and `cert-manager` automatically create DNS records and issue a wildcard TLS certificate for `<hostName>.<dnsZone>`, `<hostName>server.<dnsZone>`, `<hostName>runtime1.<dnsZone>`, `<hostName>campaign.<dnsZone>`, `<hostName>dataagents.<dnsZone>`, `<hostName>notebooks.<dnsZone>`, `<hostName>customgpts.<dnsZone>`, `<hostName>domaincatalog.<dnsZone>`, `<hostName>code.<dnsZone>`, and `<hostName>builds.<dnsZone>`.
+  - **Custom Domain Mode (`useCustomDomain = true`)**: Select your existing **Azure DNS Zone**; `external-dns` and `cert-manager` automatically create DNS records and issue a wildcard TLS certificate for `<hostName>.<dnsZone>`, `<hostName>server.<dnsZone>`, `<hostName>runtime1.<dnsZone>`, `<hostName>campaign.<dnsZone>`, `<hostName>dataagents.<dnsZone>`, `<hostName>notebooks.<dnsZone>`, `<hostName>customgpts.<dnsZone>`, `<hostName>domaincatalog.<dnsZone>`, `<hostName>operatingmodel.<dnsZone>`, `<hostName>code.<dnsZone>`, and `<hostName>builds.<dnsZone>`.
 
 ---
 
 ## Verifying Your Deployment & Closed-Loop Scoring
 
-Once the deployment completes, open the **Outputs** tab in your Azure Deployment blade to view all 10 HTTPS URLs (`workbenchHttpsUrl`, `serverHttpsUrl`, `runtimeHttpsUrl`, `campaignHttpsUrl`, `dataAgentsHttpsUrl`, `notebooksHttpsUrl`, `customGptsHttpsUrl`, `domainCatalogHttpsUrl`, `codeHttpsUrl`, `buildsHttpsUrl`).
+Once the deployment completes, open the **Outputs** tab in your Azure Deployment blade to view the HTTPS URLs (`workbenchHttpsUrl`, `serverHttpsUrl`, `runtimeHttpsUrl`, `campaignHttpsUrl`, `dataAgentsHttpsUrl`, `notebooksHttpsUrl`, `customGptsHttpsUrl`, `domainCatalogHttpsUrl`, `operatingModelHttpsUrl`, `codeHttpsUrl`, `buildsHttpsUrl`).
 
-Sign in to Workbench 2 at `workbenchHttpsUrl` with username `admin@ecosystem.ai` and the Initial Admin Password you configured.
+Sign in to Workbench 2 at `workbenchHttpsUrl` as `admin@ecosystem.ai` with the default password.
 
 Real-time scoring follows the closed-loop contract against `runtimeHttpsUrl`:
+
 1. `POST /invocations` (`params` is a JSON string)
 2. `POST /response` (pass the accepted offer's `uuid` and `offer_name`)
 

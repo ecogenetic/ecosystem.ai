@@ -5,7 +5,7 @@ description: Deploy ecosystem.Ai Platform 2.0 on Google Kubernetes Engine (GKE)
 
 # Google Cloud Marketplace (GKE)
 
-**ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) is a **Google Cloud Marketplace Kubernetes Application** that deploys the complete 10-container platform onto **Google Kubernetes Engine (GKE)** with a consolidated GCE External HTTP(S) Load Balancer, an 8-domain Google-managed TLS certificate (`ManagedCertificate`), HTTP-to-HTTPS redirect (`FrontendConfig`), and persistent shared storage (`standard-rwo` or Filestore).
+**ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) is a **Google Cloud Marketplace Kubernetes Application** that deploys the complete platform onto **Google Kubernetes Engine (GKE)** with a consolidated GCE External HTTP(S) Load Balancer, a Google-managed TLS certificate (`ManagedCertificate`), HTTP-to-HTTPS redirect (`FrontendConfig`), and persistent shared storage (`standard-rwo` or Filestore).
 
 - **Visual Tour & 10-Container Architecture Guide:** [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
@@ -30,20 +30,18 @@ gcloud container clusters create ecosystem-cluster \
 ## Step 2: Deploy via Google Cloud Marketplace UI or Helm
 
 ### Option A: Google Cloud Console Click-to-Deploy
+
 1. Select **ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) in Google Cloud Marketplace and click **Configure**.
 2. Choose your **GKE Cluster**, **Namespace**, and **App Instance Name**.
-3. Enter your **ecosystem.Ai License Key (`MASTER_KEY`)**, **Initial Admin Password**, **Embedded MongoDB Password**, **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`), and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+3. Enter the **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`) and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). Optionally supply an external MongoDB URI. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. Sign in as `admin@ecosystem.ai` with the default password. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 4. Click **Deploy**.
 
 ### Option B: Direct Helm Install on GKE
 
 ```bash
 helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform \
-  --version 2.0.7 \
+  --version 2.0.8 \
   --namespace default \
-  --set-string ecosystem-server.server.deployment.env.MASTER_KEY="<YOUR_MASTER_KEY>" \
-  --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
-  --set-string global.mongodbPassword="<YOUR_MONGO_PASSWORD>" \
   --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>"
 ```
 
@@ -51,18 +49,19 @@ helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-plat
 
 ## Subdomain Routing & Google-Managed TLS (`ManagedCertificate`)
 
-When `global.ingress.baseDomain` is set, the chart provisions a Google `ManagedCertificate` and GCE `Ingress` covering all 10 application subdomains at root `path: /`:
+When `global.ingress.baseDomain` is set, the chart provisions a Google `ManagedCertificate` and GCE `Ingress` covering each application subdomain at root `path: /`:
 
 - `https://workbench.<baseDomain>/` — Workbench 2 Operator UI (`:5270`) & Public API (`/public/v1` on `:8004`)
-- `https://server.<baseDomain>/api/v1/health` — Prediction Server (`:3001`) + Embedded MongoDB 9.0 (`:54445`) + H2O (`:54321`)
+- `https://server.<baseDomain>/api/v1/health` — Prediction Server (`:3001`) + Embedded MongoDB 9.0.9 (`:54445`) + H2O (`:54321`)
 - `https://runtime.<baseDomain>/ping` — Runtime 0.9.7 (`:8091` — `POST /invocations`, `POST /response`, `POST /mcp`)
 - `https://campaign.<baseDomain>/` — Agentic Campaign Management (`:54310`)
 - `https://data-agents.<baseDomain>/` — LangGraph Data Analysis Agents (`:54325`)
 - `https://notebooks.<baseDomain>/` — EcoGentic & Notebooks (`:8010`)
 - `https://custom-gpts.<baseDomain>/` — Custom GPTs / Managed Agents (`:54320`)
 - `https://domain-catalog.<baseDomain>/v1/health` — Domain Ontology Catalog (`:8080`)
+- `https://operating-model.<baseDomain>/` — Operating Model UI (`:8766`) and `POST /mcp`
 - `https://code.<baseDomain>/` — EcosystemCode & Modeling UI (`:5174`)
-- `https://builds.<baseDomain>/health` — App Builds Supervisor (`:9099` + generated apps `:15100–15299` + Mongo 9.0 `:27017` + Postgres 16 `:5432`)
+- `https://builds.<baseDomain>/health` — App Builds Supervisor (`:9099` + generated apps `:15100–15299` + Mongo 9.0.9 `:27017` + Postgres 18 `:5432`)
 
 ---
 

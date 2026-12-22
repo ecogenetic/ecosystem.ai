@@ -3,24 +3,26 @@ title: Versions & Images
 description: Current ecosystem.Ai release versions, Docker image tags for x86 and ARM64, Helm chart versions, the AWS Marketplace listing, and the default ports, in one place.
 ---
 
-import { Callout } from 'nextra/components'
+import { Callout } from "nextra/components";
 
 # Versions & Images
 
 Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
 
 <Callout type="info" title="Last checked">
-Values were checked on 18 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
+  Values were checked on 18 December 2026 against the install repository
+  [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub,
+  the platform Helm charts, and the Workbench release manifest.
 </Callout>
 
 ## Current release
 
-| Component | Version | Notes |
-| --- | --- | --- |
-| **Workbench** | **2.0.3** | Operator UI and Workbench API |
-| **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
-| **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
-| **Notebooks** | **0.3** | Processing and generative workers |
+| Component     | Version     | Notes                                                              |
+| ------------- | ----------- | ------------------------------------------------------------------ |
+| **Workbench** | **2.0.3**   | Operator UI and Workbench API                                      |
+| **Runtime**   | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP   |
+| **Server**    | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
+| **Notebooks** | **0.3**     | Processing and generative workers                                  |
 
 Release notes: [Changelog](/changelog).
 
@@ -28,24 +30,24 @@ Release notes: [Changelog](/changelog).
 
 The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags (Workbench: `amd64`); the ARM64 file uses the `arm64` tags (Workbench: `latest`). Workbench 2 is `ecosystem-workbench2`.
 
-| Service | x86 / Windows image | ARM64 image | Host ports |
-| --- | --- | --- | --- |
-| Workbench | `ecosystemai/ecosystem-workbench2:amd64` | `ecosystemai/ecosystem-workbench2:latest` | `5270` |
-| Server (with MongoDB) | `ecosystemai/ecosystem-server:latest` | `ecosystemai/ecosystem-server:arm64` | `3001`, `54445`, `54321` |
-| Runtime | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
-| Notebooks | `ecosystemai/ecosystem-notebooks:latest` | `ecosystemai/ecosystem-notebooks:arm64` | `5111` (→ 8000), `8010` |
-| Grafana | `ecosystemai/ecosystem-grafana:latest` | `ecosystemai/ecosystem-grafana:arm64` | `3000` |
-| Manager | `ecosystemai/ecosystem-manager` | `ecosystemai/ecosystem-manager` | — |
+| Service               | x86 / Windows image                         | ARM64 image                                | Host ports                                           |
+| --------------------- | ------------------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| Workbench             | `ecosystemai/ecosystem-workbench2:amd64`    | `ecosystemai/ecosystem-workbench2:latest`  | `5270`                                               |
+| Server (with MongoDB) | `ecosystemai/ecosystem-server:latest`       | `ecosystemai/ecosystem-server:arm64`       | `3001`, `54445`, `54321`                             |
+| Runtime               | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
+| Notebooks             | `ecosystemai/ecosystem-notebooks:latest`    | `ecosystemai/ecosystem-notebooks:arm64`    | `5111` (→ 8000), `8010`                              |
+| Grafana               | `ecosystemai/ecosystem-grafana:latest`      | `ecosystemai/ecosystem-grafana:arm64`      | `3000`                                               |
+| Manager               | `ecosystemai/ecosystem-manager`             | `ecosystemai/ecosystem-manager`            | —                                                    |
 
 Environment variables for these files: [Docker Compose → Environment variables](/docs/quick_start/docker#environment-variables).
 
 ### Runtime image tags
 
-| Tag | Architecture | Version |
-| --- | --- | --- |
-| `latest` | amd64 | 0.9.7.0 (same image as `0.9.7.0`) |
-| `arm64` | arm64 | 0.9.7.0 (same image as `0.9.7.0-arm`) |
-| `0.9.7.0` / `0.9.7.0-arm` | amd64 / arm64 | Pinned 0.9.7.0 |
+| Tag                        | Architecture  | Version                                         |
+| -------------------------- | ------------- | ----------------------------------------------- |
+| `latest`                   | amd64         | 0.9.7.0 (same image as `0.9.7.0`)               |
+| `arm64`                    | arm64         | 0.9.7.0 (same image as `0.9.7.0-arm`)           |
+| `0.9.7.0` / `0.9.7.0-arm`  | amd64 / arm64 | Pinned 0.9.7.0                                  |
 | `097-latest` / `097-arm64` | amd64 / arm64 | 0.9.7 line, rebuilt more recently than `latest` |
 
 Pin a version tag (for example `0.9.7.0`) in production so a re-pushed `latest` does not change a running deployment.
@@ -56,21 +58,21 @@ Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use the
 
 **ecosystem.Ai Platform 2.0** is application version **2.0.1**. Each cloud publishes its own chart version:
 
-| Target | Chart | Chart version | App version |
-| --- | --- | --- | --- |
-| AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
-| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.7** | 2.0.1 |
-| Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
+| Target           | Chart                                                                                           | Chart version | App version |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| AWS EKS          | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | **2.0.29**    | 2.0.1       |
+| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform`                | **2.0.8**     | 2.0.1       |
+| Azure AKS        | Installed by the Azure Marketplace application                                                  | —             | 2.0.1       |
 
 Install steps: [AWS](/docs/marketplace/aws), [Google Cloud](/docs/marketplace/gcp), [Azure](/docs/marketplace/azure), and [Kubernetes](/docs/quick_start/kubernetes) for local clusters.
 
-Data services bundled with the AWS chart: MongoDB `9.0.8` (App Builds sandbox), PostgreSQL `16-alpine`, nginx `1.31.10-alpine`. The platform's main MongoDB is embedded in the Server (`ecosystem-server:54445`); do not deploy a second MongoDB for it.
+Data services bundled with the AWS chart: MongoDB `9.0.9` (App Builds sandbox), PostgreSQL `18-alpine`, nginx `1.31.11-alpine`. The platform's main MongoDB is embedded in the Server (`ecosystem-server:54445`); do not deploy a second MongoDB for it.
 
 ## First login
 
-| Install | Username | Password |
-| --- | --- | --- |
+| Install                                    | Username             | Password                           |
+| ------------------------------------------ | -------------------- | ---------------------------------- |
 | Docker Compose from the install repository | `admin@ecosystem.ai` | `password` — change it immediately |
-| Platform 2.0 (Marketplace, Helm) | `admin@ecosystem.ai` | The initial admin password you set at install (`global.initialAdminPassword` or the Marketplace **Initial Admin Password** field) |
+| Platform 2.0 (Marketplace, Helm)           | `admin@ecosystem.ai` | `password` — change it immediately |
 
 See [Post Install](/docs/quick_start/post_install).
