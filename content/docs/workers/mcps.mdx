@@ -20,14 +20,15 @@ ecosystem.Ai exposes MCP on the path `/mcp` in more than one place. The surfaces
 Replace `{WORKBENCH_API}` with your Workbench API base URL (local default `http://localhost:8001`) and `{RUNTIME_URL}` with your Runtime base URL (default port `8091`).
 
 <Callout type="warning" title="Mutating tools">
-Workbench MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from a discovery client without an explicit operator request.
+Workbench MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from a discovery client without an explicit operator request. Campaign Workspace `/mcp` tools also refuse agent self-confirmation: a person confirms in Campaign Workspace.
 </Callout>
 
 ## Workbench MCP
 
 - **Endpoint:** `POST {WORKBENCH_API}/mcp`. Local default: `POST http://localhost:8001/mcp`.
 - **Transport:** Streamable HTTP. The legacy SSE endpoints (`GET /mcp/sse/`, `POST /mcp/messages/`) are removed.
-- **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer <Workbench JWT>`. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. See [API Keys](/docs/configuration/workbench_apis/keys).
+- **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer <Workbench JWT>`. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. An admin can limit a public key or a user key to chosen MCP tools; an empty allowlist allows every tool. See [API Keys](/docs/configuration/workbench_apis/keys) and [MCP tool access](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+- **Admin access:** **Administration → MCP Tools** has **Connect**, **Clients**, and **Call** for each saved operator tool. Those views show the public URL, client snippets, and `tools/call` example with placeholder keys only.
 - **Missing credential:** HTTP 401 with a JSON `detail` message that names the accepted headers.
 - **Resources:** `ecosystem://deployments`, `ecosystem://deployment/{name}`, `ecosystem://agents`. Per-deployment client snippets: `GET /api/v1/deployments/{name}/mcp`.
 - **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/configuration/workbench_apis/agents); `explain_catalog_agent` answers how-to questions for the selected agent.

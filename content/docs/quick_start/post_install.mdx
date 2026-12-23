@@ -20,7 +20,11 @@ After login, open the [Runtime Dashboard](/docs/runtime/dashboard) (Runtime **80
 
 The default username and password for a local Docker Compose install is `admin@ecosystem.ai` and `password`. Change the password immediately after install. Platform 2.0 Marketplace and Helm installs use `admin@ecosystem.ai` with the initial admin password you set at install. See [First login](/docs/quick_start/versions#first-login).
 
-If a Workbench API call returns **401** or **403**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue.
+If the modeling server is in license grace or read-only, Workbench shows a license banner on the login screen and in the signed-in layout. An admin can add a license from that banner. See [License status](/docs/configuration/workbench_apis/license).
+
+Login and API errors use operator-facing messages. A failed sign-in stays on the login form.
+
+If a Workbench API call returns **401**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue. A **403** stays a permission or license error and does not by itself end the session.
 
 ### Step 2. Log in to Notebooks
 
