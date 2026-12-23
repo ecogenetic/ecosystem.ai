@@ -56,7 +56,7 @@ Public key only:
 
 Alternatively use `"Authorization": "Bearer <user-jwt>"` instead of `X-API-Key`.
 
-Mint the key under **Administration → API Keys → Public API Access**. For Claude Code, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/messages` uses the Workbench default LLM.
+Mint the key under **Administration → API Keys → Public API Access**. An admin can limit that key to chosen MCP tools; see [MCP tool access](#mcp-tool-access). For Claude Code, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/messages` uses the Workbench default LLM.
 
 ### HTTP MCP tools
 
@@ -115,7 +115,25 @@ Networks job tools are documented with the [Networks API](/docs/modules/networks
 
 **Administration → MCP Tools** publishes operator-defined tools backed by an entity collection, a saved Custom Pipeline, or a saved Python enrichment script. Definitions are stored in `mcp_tools` (`:McpTool` in the platform ontology). **MCP Prompts** exposes saved prompt templates alongside built-in tools.
 
-Each row on the **MCP Tools** list has a **Test** button (administrators only). It opens a short chat in which the Workbench default LLM can answer directly or call that one tool, then summarises the result. The tool call is shown in the chat with **Detail** and **JSON** views of the result. A tool can be tested before it is enabled. The test still asks for `confirm=true` before it writes data or runs a pipeline or script, and the model only sets it when you ask it to write or run.
+Each row on the **MCP Tools** list has **Test**, **Connect**, **Clients**, and **Call** (administrators only).
+
+- **Test** opens a short chat in which the Workbench default LLM can answer directly or call that one tool, then summarises the result. The tool call is shown in the chat with **Detail** and **JSON** views of the result. A tool can be tested before it is enabled. The test still asks for `confirm=true` before it writes data or runs a pipeline or script, and the model only sets it when you ask it to write or run. Test also shows the Workbench host path, the public MCP path, a placeholder public key, and which host each call uses.
+- **Connect** opens the access modal with the public MCP URL, accepted keys, and headers.
+- **Clients** shows setup snippets for Claude Code, OpenAI, Grok Bot, and OpenBot.
+- **Call** shows the tool arguments and a `tools/call` example.
+
+Access snippets come from `GET /api/v1/admin/mcp-tools/access?name=`. Every credential in that payload is a placeholder. Create a real key under **Administration → API Keys**. The table also shows which credential works on which host.
+
+### MCP tool access
+
+Admins control MCP tool access in two places:
+
+1. **Administration → MCP Tools** — publish operator tools, test them, and open **Connect**, **Clients**, or **Call** for the public gateway path.
+2. **Administration → API Keys** — on a public credential or a user key, set **Allowed MCP tools**. Empty allows every tool. When the list is set, that key lists and calls only those tools.
+
+A Workbench session JWT is not limited by a key allowlist. HTTP `/mcp` still requires one credential: a public key or a Workbench JWT. See [API Keys — MCP tool scoping](/docs/configuration/workbench_apis/keys#mcp-tool-scoping).
+
+Campaign Workspace tools on `/mcp` follow Campaign RBAC. External clients can read campaigns, readiness, calendar, approvals, and results, and they can propose drafts or run Conversational Generate turns. They cannot confirm their own writes with `confirm=true`. A person confirms in Campaign Workspace. See [Campaign delivery](/docs/user_guides/campaigns#campaign-workspace).
 
 ### Audit
 

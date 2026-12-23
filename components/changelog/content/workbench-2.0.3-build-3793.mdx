@@ -1,0 +1,42 @@
+Workbench **`2.0.3`** pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. These notes cover Workbench and Server updates from 18–22 December 2026. Earlier 2.0.3 notes: [Workbench 2.0.3 (build 3607)](/changelog/workbench-2.0.3-build-3607).
+
+## Images
+
+- **`ecosystem-workbench2`** `latest` / `amd64`
+- **`ecosystem-server`** `latest` and `arm64`
+
+Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docker).
+
+## API keys and MCP
+
+- **API keys open in an editor.** **Administration → API Keys** shows a table first. New or a row click opens that key. Secrets stay off the list ([API Keys](/docs/configuration/workbench_apis/keys)).
+- **MCP tool access.** **Administration → MCP Tools** adds **Connect**, **Clients**, and **Call** for each saved operator tool. Snippets use placeholder keys only ([MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access)).
+- **Per-key MCP tool scoping.** Admins can limit a public API key or a user key to chosen MCP tools. An empty list allows every tool ([API Keys](/docs/configuration/workbench_apis/keys#mcp-tool-scoping)).
+
+## License status and offline grace
+
+- **License status.** Public `GET /api/v1/license/status` returns `mode`, `licenseRequired`, `graceEndsAt`, `expiresAt`, `reachable`, and related fields. Workbench shows a license banner on login and in the signed-in layout. An admin installs a license with `POST /api/v1/license` ([License status](/docs/configuration/workbench_apis/license)).
+- **Read-only after grace.** During the 48-hour offline grace the server keeps running. After grace, non-auth and non-license writes return **HTTP 403** while the server stays up.
+
+## Behavioral Analyst and campaigns
+
+- **Behavioral Analyst.** **Solutions → Behavioral Analyst** adds scale-aware recommender wizards, an Investigate loop that defines lookups and evidence before recommending methods, and presentation copy for a segment or trait ([Behavioral Analyst](/docs/user_guides/behavioral_analyst)).
+- **Prompt Enrichment source fields.** Enrichment substitutes `{{variable}}` from source fields, including dotted paths. `{{text}}` stays the selected source text.
+- **Campaign Workspace.** Role-gated workspace with Conversational Generate, Email Mailbox, and `/mcp` governance. Live launches require both approval gates, drift preconditions, and compliance. Campaign Management mutations need explicit human confirmation ([Campaign delivery](/docs/user_guides/campaigns#campaign-workspace)).
+
+## Login, errors, and models
+
+- **Friendly login and API errors.** Workbench shows operator-facing messages instead of HTTP status text.
+- **Refreshed model defaults.** Bedrock Qwen coder uses `qwen.qwen3-coder-next`. Anthropic defaults are Claude Haiku, Sonnet, and Opus 5.5. OpenAI defaults are `gpt-6-luna`, `gpt-6.2-sol`, and `gpt-6.3-astra` ([Generative Models](/docs/configuration/generative/models#current-provider-defaults)).
+
+### What to pin
+```json
+{ "runtime": "0.9.7.0", "workbench": "2.0.3", "server": "0.7.9.0" }
+```
+
+Feedback endpoint is **`POST /response`**, not `/responses`.
+
+## Contributors
+- [@jayvanzyl](https://github.com/jayvanzyl)
+- [@eric](https://github.com/ericnewby)
+- [@ecosystem](https://github.com/ecogenetic)
