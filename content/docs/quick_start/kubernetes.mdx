@@ -10,7 +10,7 @@ description: "Install ecosystem.Ai Platform 2.0 on Kubernetes with Helm or Kusto
 
 MongoDB 9.0 is embedded in the Prediction Server. Every other application uses `ecosystem-server:54445`. Do not deploy a second MongoDB for this release. Set `MONGO_RS_HOST=ecosystem-server:54445` and leave `NO_MONGODB` unset on the server container so the replica set starts. Runtime sets `NO_MONGODB=true` because it does not host the database.
 
-Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). License key, initial admin password, and Cloud LLM settings are injected before the pods start.
+Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). Install forms do not ask for a license key or an admin password. After the apps are running, sign in to Workbench and set the LLM key, API keys, and license. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 After the ingress is ready, each service runs at root `/` on its own dedicated subdomain (`<app>.<baseDomain>`):
 

@@ -1,0 +1,67 @@
+---
+title: After Install — Keys and Login
+description: Sign in after ecosystem.Ai Platform 2.0 is running, then set the LLM key, API keys, and license in Workbench
+---
+
+# After Install — Keys and Login
+
+Marketplace install forms do not ask for a license key, an admin password, or an embedded MongoDB password. Those values, and the generative-model API key, are set after the apps are running.
+
+Wait until Workbench is reachable, then complete this setup. Workbench is the generative-model master for the platform. Server, Notebooks, Data Agents, and Custom GPTs call Workbench. Workbench then calls the provider you save.
+
+## 1. Sign in
+
+Open `https://workbench.<baseDomain>/` (or the Workbench URL from the install outputs).
+
+| Field    | Value                |
+| -------- | -------------------- |
+| Username | `admin@ecosystem.ai` |
+| Password | `password`           |
+
+Change the password immediately after the first login.
+
+Embedded MongoDB uses the default `ecosystem_user` credentials. The runtime starts with the built-in evaluation key.
+
+## 2. Set the generative model and LLM key
+
+Open **Administration → Generative Model**.
+
+1. Choose the provider (`openai`, `azure_openai`, `bedrock`, `anthropic`, `ollama`, `gemini`, or `vertex_ai`).
+2. Set the endpoint URL and model.
+3. Paste the provider API key.
+4. Save.
+
+Until that saved model exists, Workbench uses the cloud vendor fallback from the install:
+
+| Cloud            | Default provider                 | Default model      |
+| ---------------- | -------------------------------- | ------------------ |
+| Azure AKS        | OpenAI-compatible / Azure OpenAI | `gpt-6-luna`       |
+| AWS EKS          | OpenAI                           | `gpt-6-luna`       |
+| Google Cloud GKE | Gemini                           | `gemini-2.5-flash` |
+
+Install forms can still collect optional LLM provider, endpoint, and model defaults. The API key that generative features need is the key you save here after the app is running. On GKE, leave the Gemini key blank when Vertex AI Workload Identity is already in place, then confirm the same provider in **Administration → Generative Model**.
+
+See [Language Chat Models](/docs/workers/generative) and [Generative Models](/docs/configuration/generative/models).
+
+## 3. Create Workbench API keys
+
+Open **Administration → API Keys** after login.
+
+- **Public API Access** — scoped keys for the public gateway, notebooks, partner apps, and HTTP MCP.
+- **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services.
+
+The platform creates the in-cluster Workbench caller credential after Workbench is healthy. Operators do not paste that cluster key during install.
+
+See [API Keys](/docs/configuration/workbench_apis/keys).
+
+## 4. Add a license
+
+The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench.
+
+To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+
+## Related guides
+
+- [Marketplace overview](/docs/marketplace)
+- [Azure](/docs/marketplace/azure) · [AWS](/docs/marketplace/aws) · [Google Cloud](/docs/marketplace/gcp)
+- [Post Install](/docs/quick_start/post_install)

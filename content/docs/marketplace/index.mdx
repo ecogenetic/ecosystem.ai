@@ -10,14 +10,17 @@ description: Deploying ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS
 - **[Visual Tour & 13-Container Architecture Guide](/docs/marketplace/visual-tour)** — Full 13-container breakdown, subdomain routing topology, and live operator Workbench 2 screen clippings.
 - **[Microsoft Azure Marketplace (AKS — Kubernetes 1.37)](/docs/marketplace/azure)** — Azure Application Solution Template & Managed Application deploying onto ARM64 Azure Kubernetes Service (Kubernetes `1.37`, `Standard_D4ps_v5`+, default LLM model `gpt-6-luna`) with Application Gateway Ingress, Let's Encrypt TLS, and Azure Files shared storage.
 - **[AWS Marketplace (EKS — Kubernetes 1.37)](/docs/marketplace/aws)** — Multi-arch (`ARM64` Graviton & `AMD64` x86_64) Container Product (`prod-4nh6hedmim7vq`) with a 1-Click AWS CloudFormation UI installer (Kubernetes `1.37`, default LLM model `gpt-6-luna`) and umbrella Helm chart (`ecosystem-platform`).
-- **[Google Cloud Marketplace (GKE — Kubernetes 1.37)](/docs/marketplace/gcp)** — Kubernetes Application (`ecosystemai-platform-2`) deploying onto Google Kubernetes Engine (Kubernetes `1.37`, `c4a-standard-4` ARM64 or AMD64, default LLM model `gpt-6-luna`) with GKE `ManagedCertificate` HTTPS ingress.
+- **[Google Cloud Marketplace (GKE — Kubernetes 1.37)](/docs/marketplace/gcp)** — Kubernetes Application (`ecosystemai-platform-2`) deploying onto Google Kubernetes Engine (Kubernetes `1.37`, `c4a-standard-4` ARM64 or AMD64, default LLM model `gemini-2.5-flash`) with GKE `ManagedCertificate` HTTPS ingress.
+- **[After Install — Keys and Login](/docs/marketplace/after-install)** — First login, then set the LLM key, Workbench API keys, and license after the apps are running.
 - **[Marketplace Terms](/docs/marketplace/terms)** — Standard marketplace contract hierarchy, license grace, data sovereignty, and resource cleanup guarantees.
 
 ---
 
 ## What Ships in Platform 2.0
 
-Every cloud marketplace install provisions the same stack with embedded MongoDB 9.0.9 (`ecosystem-server:54445`) and Trino SQL. Sign in to Workbench as `admin@ecosystem.ai` with the default password. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench.
+Every cloud marketplace install provisions the same stack with embedded MongoDB 9.0.9 (`ecosystem-server:54445`) and Trino SQL. Install forms collect infrastructure, domain, sizing, and optional LLM defaults. They do not ask for a license key, an admin password, or an embedded MongoDB password.
+
+After the apps are running, sign in to Workbench as `admin@ecosystem.ai` with the default password and change it. Set the generative-model provider, model, and API key in **Administration → Generative Model**. Create Workbench API keys in **Administration → API Keys**. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. Full steps: [After Install — Keys and Login](/docs/marketplace/after-install).
 
 | Service                                  | Subdomain (`<baseDomain>` = `<IP>.nip.io` or `<dnsZone>`) | Ports                                                                | Purpose                                                                                                         |
 | ---------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

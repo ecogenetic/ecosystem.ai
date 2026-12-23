@@ -4,5 +4,6 @@ export default {
   azure: 'Azure',
   aws: 'AWS',
   gcp: 'Google Cloud',
+  'after-install': 'After Install — Keys and Login',
   terms: 'Marketplace Terms',
 }

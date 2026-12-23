@@ -33,7 +33,7 @@ gcloud container clusters create ecosystem-cluster \
 
 1. Select **ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) in Google Cloud Marketplace and click **Configure**.
 2. Choose your **GKE Cluster**, **Namespace**, and **App Instance Name**.
-3. Enter the **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`) and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). Optionally supply an external MongoDB URI. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. Sign in as `admin@ecosystem.ai` with the default password. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+3. Enter the **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`) and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). The form does not ask for a license key, an admin password, or an embedded MongoDB password. Optionally supply an external MongoDB URI. Leave the Gemini / Vertex AI key blank on GKE when using Workload Identity. After deploy, sign in as `admin@ecosystem.ai` with the default password and set the LLM key, API keys, and license in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 4. Click **Deploy**.
 
 ### Option B: Direct Helm Install on GKE
@@ -44,6 +44,8 @@ helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-plat
   --namespace default \
   --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>"
 ```
+
+After the release is running, sign in to Workbench and set the Gemini or Vertex AI provider, model, and key in **Administration → Generative Model**. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 ---
 
