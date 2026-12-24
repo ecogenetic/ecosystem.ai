@@ -5,22 +5,37 @@ description: Deploy ecosystem.Ai Platform 2.0 on Microsoft Azure Kubernetes Serv
 
 # Microsoft Azure Marketplace (AKS)
 
-**ecosystem.Ai Platform 2.0** on Microsoft Azure Marketplace is delivered as an **Azure Application** (Solution Template & Managed Application) that provisions or reuses an ARM64 **Azure Kubernetes Service (AKS)** cluster, **Application Gateway Ingress Controller (AGIC)**, **Let's Encrypt multi-SAN TLS**, and **Azure Files** shared storage inside your subscription.
+**ecosystem.Ai Platform 2.0** on Microsoft Azure Marketplace is delivered as an **Azure Application** that provisions or reuses an ARM64 **Azure Kubernetes Service (AKS)** cluster, **Application Gateway Ingress Controller (AGIC)**, **Let's Encrypt multi-SAN TLS**, and **Azure Files** shared storage inside your subscription.
 
-- **Visual Tour & 13-Container Architecture Guide:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
+- **Visual Tour, approach, and screen clippings:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
+
+---
+
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+Operator screen clippings for Workbench 2, project generation, campaigns, ontology, Custom GPTs, personality analytics, and network graphs are on the [Visual Tour](/docs/marketplace/visual-tour).
 
 ---
 
 ## Marketplace Listing in Azure Portal
 
-- **ecosystem.Ai Platform 2.0 (`ecosystemai-platform-2`)**:
-  [Open in Azure Portal Marketplace](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2-preview)
+The latest offer version is in Partner Center certification. It is not yet the live Microsoft Marketplace listing. The current public listing can be installed. Until publishing finishes, **Get it now** on Microsoft Marketplace opens the previously published package.
 
-Two plans are available:
+The publisher and the preview audience can open the latest preview. Its Create form asks for Installation Name and Administrator Email. The live public Create form still asks for a license key and an initial admin password.
 
-1. **Solution Template (`Evaluate`)** — Deploy directly into your own resource group. The runtime starts with the built-in evaluation key.
-2. **Managed Application (`Enterprise`)** — Enterprise procurement with Azure MACC drawdown.
+- **Public listing (`ecosystemai-platform-2`)**: [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/ecogeneticllc1676924558438.ecosystemai-platform-2) · [Azure Portal](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2)
+- **Latest preview (`ecosystemai-platform-2-preview`)**: [Azure Portal preview](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2-preview). The public Microsoft Marketplace preview URL is available to the preview audience after Partner Center publishes the preview; a direct public URL currently returns 404.
+
+The published plan is the **Solution Template (`Evaluate`)** — deploy directly into your own resource group. The runtime starts with the built-in evaluation key.
 
 ---
 
@@ -30,7 +45,7 @@ Two plans are available:
 
 1. Open the offer in the Azure Portal and click **Create**.
 2. Select your **Subscription** and **Resource Group** (create a new resource group such as `ecosystem-rg` or select an existing group where your VNet/Storage resides), and choose an **Azure Region** that supports ARM64 `Standard_D4ps_v5` VMs (e.g., `East US`, `West Europe`, `North Europe`, `Central US`).
-3. Enter your **Installation Name** (prefix for Azure resources) and **Administrator Email** (used for Let's Encrypt TLS certificate notifications). The form does not ask for a license key, an admin password, or an embedded MongoDB password. Optionally supply an external MongoDB URI. After deploy, sign in and set keys in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+3. On the latest preview Create form, enter your **Installation Name** (prefix for Azure resources) and **Administrator Email** (used for Let's Encrypt TLS certificate notifications). That form does not ask for a license key, an admin password, or an embedded MongoDB password. The live public listing Create form still asks for a license key and an initial admin password. Optionally supply an external MongoDB URI. After deploy, sign in and set keys in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 
 ### Step 2: Cloud LLM defaults
 
@@ -86,4 +101,4 @@ Real-time scoring follows the closed-loop contract against `runtimeHttpsUrl`:
 
 ## Clean Uninstall
 
-Deleting the Azure Resource Group (Solution Template) or the Managed Application removes the AKS cluster, the managed `MC_*` node resource group, Application Gateway, Public IP, VNet, Storage Account, and Managed Identities.
+Deleting the Azure Resource Group removes the AKS cluster, the managed `MC_*` node resource group, Application Gateway, Public IP, VNet, Storage Account, and Managed Identities.

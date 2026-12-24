@@ -2,7 +2,7 @@
 
 This file consolidates the ecosystem.Ai developer documentation for search indexing, LLM RAG, and offline reference. Content is derived from the published docs at https://developer.ecosystem.ai. MDX frontmatter, imports, and presentation components have been removed; technical prose, code, tables, and structure are preserved.
 
-Corpus: 282 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
+Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
 
 ## Document index
 
@@ -72,12 +72,13 @@ Corpus: 282 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Index](#docs-frontend-python-index) — `docs/frontend/python/index.mdx` — https://developer.ecosystem.ai/docs/frontend/python
 - [Glossary](#docs-glossary) — `docs/glossary.mdx` — https://developer.ecosystem.ai/docs/glossary
 - [Get Started](#docs-index) — `docs/index.mdx` — https://developer.ecosystem.ai/docs
+- [After Install — Keys and Login](#docs-marketplace-after-install) — `docs/marketplace/after-install.mdx` — https://developer.ecosystem.ai/docs/marketplace/after-install
 - [AWS Marketplace](#docs-marketplace-aws) — `docs/marketplace/aws.mdx` — https://developer.ecosystem.ai/docs/marketplace/aws
 - [Azure Marketplace](#docs-marketplace-azure) — `docs/marketplace/azure.mdx` — https://developer.ecosystem.ai/docs/marketplace/azure
 - [GCP Marketplace](#docs-marketplace-gcp) — `docs/marketplace/gcp.mdx` — https://developer.ecosystem.ai/docs/marketplace/gcp
 - [Intro](#docs-marketplace-index) — `docs/marketplace/index.mdx` — https://developer.ecosystem.ai/docs/marketplace
 - [Marketplace Terms](#docs-marketplace-terms) — `docs/marketplace/terms.mdx` — https://developer.ecosystem.ai/docs/marketplace/terms
-- [Visual Tour & 10-Container Guide](#docs-marketplace-visual-tour) — `docs/marketplace/visual-tour.mdx` — https://developer.ecosystem.ai/docs/marketplace/visual-tour
+- [Visual Tour & 13-Container Guide](#docs-marketplace-visual-tour) — `docs/marketplace/visual-tour.mdx` — https://developer.ecosystem.ai/docs/marketplace/visual-tour
 - [Data Agents Analysis Views](#docs-modules-data-agents-analysis) — `docs/modules/data_agents/analysis.mdx` — https://developer.ecosystem.ai/docs/modules/data_agents/analysis
 - [Data Agents](#docs-modules-data-agents-index) — `docs/modules/data_agents/index.mdx` — https://developer.ecosystem.ai/docs/modules/data_agents
 - [Interactions Analytic](#docs-modules-data-agents-interactions) — `docs/modules/data_agents/interactions.mdx` — https://developer.ecosystem.ai/docs/modules/data_agents/interactions
@@ -7004,6 +7005,77 @@ BookOpen,
 
 ---
 
+## After Install — Keys and Login
+
+Source: `docs/marketplace/after-install.mdx`
+URL: https://developer.ecosystem.ai/docs/marketplace/after-install
+Summary: Sign in after ecosystem.Ai Platform 2.0 is running, then set the LLM key, API keys, and license in Workbench
+
+# After Install — Keys and Login
+
+Marketplace install forms do not ask for a license key, an admin password, or an embedded MongoDB password. Those values, and the generative-model API key, are set after the apps are running.
+
+Wait until Workbench is reachable, then complete this setup. Workbench is the generative-model master for the platform. Server, Notebooks, Data Agents, Custom GPTs, and Campaign Management call Workbench. Workbench then calls the provider you save.
+
+## 1. Sign in
+
+Open `https://workbench.<baseDomain>/` (or the Workbench URL from the install outputs).
+
+| Field    | Value                |
+| -------- | -------------------- |
+| Username | `admin@ecosystem.ai` |
+| Password | `password`           |
+
+Change the password immediately after the first login.
+
+Embedded MongoDB uses the default `ecosystem_user` credentials. The runtime starts with the built-in evaluation key.
+
+## 2. Set the generative model and LLM key
+
+Open **Administration → Generative Model**.
+
+1. Choose the provider (`openai`, `azure_openai`, `bedrock`, `anthropic`, `ollama`, `gemini`, or `vertex_ai`).
+2. Set the endpoint URL and model.
+3. Paste the provider API key.
+4. Save.
+
+Until that saved model exists, Workbench uses the cloud vendor fallback from the install:
+
+| Cloud            | Default provider                 | Default model      |
+| ---------------- | -------------------------------- | ------------------ |
+| Azure AKS        | OpenAI-compatible / Azure OpenAI | `gpt-6-luna`       |
+| AWS EKS          | OpenAI                           | `gpt-6-luna`       |
+| Google Cloud GKE | Gemini                           | `gemini-2.5-flash` |
+
+Install forms can still collect optional LLM provider, endpoint, and model defaults. The API key that generative features need is the key you save here after the app is running. On GKE, leave the Gemini key blank when Vertex AI Workload Identity is already in place, then confirm the same provider in **Administration → Generative Model**.
+
+See [Language Chat Models](/docs/workers/generative) and [Generative Models](/docs/configuration/generative/models).
+
+## 3. Create Workbench API keys
+
+Open **Administration → API Keys** after login.
+
+- **Public API Access** — scoped keys for the public gateway, notebooks, partner apps, and HTTP MCP.
+- **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services.
+
+The platform creates the in-cluster Workbench caller credential after Workbench is healthy. Operators do not paste that cluster key during install.
+
+See [API Keys](/docs/configuration/workbench_apis/keys).
+
+## 4. Add a license
+
+The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench.
+
+To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+
+## Related guides
+
+- [Marketplace overview](/docs/marketplace)
+- [Azure](/docs/marketplace/azure) · [AWS](/docs/marketplace/aws) · [Google Cloud](/docs/marketplace/gcp)
+- [Post Install](/docs/quick_start/post_install)
+
+---
+
 ## AWS Marketplace
 
 Source: `docs/marketplace/aws.mdx`
@@ -7012,22 +7084,64 @@ Summary: Deploy ecosystem.Ai Platform 2.0 on Amazon Elastic Kubernetes Service (
 
 # AWS Marketplace (Amazon EKS)
 
-**ecosystem.Ai Platform 2.0** (`prod-4nh6hedmim7vq`) is a multi-architecture (`ARM64` AWS Graviton & `AMD64` x86_64) **Container Product** on AWS Marketplace that deploys the complete 10-container platform into **Amazon EKS** using either our **1-Click AWS CloudFormation UI Installer** (zero CLI required) or standard **Helm** chart installation.
+**ecosystem.Ai Platform 2.0** (`prod-4nh6hedmim7vq`) is a multi-architecture (`ARM64` AWS Graviton & `AMD64` x86_64) listing on AWS Marketplace. The current public release is **2.0.17**, which installs Helm chart **2.0.31** into **Amazon EKS**. Install from the Marketplace UI, with the **1-Click AWS CloudFormation UI Installer**, or with the Helm commands on the Launch page.
 
 - **AWS Marketplace Product Page:** [https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau)
 - **AWS Marketplace Launch Page:** [https://aws.amazon.com/marketplace/launch?productId=prod-4nh6hedmim7vq](https://aws.amazon.com/marketplace/launch?productId=prod-4nh6hedmim7vq)
-- **1-Click AWS CloudFormation Browser UI Installer (Zero CLI):** [Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home#/stacks/create/review?templateURL=https://ecosystempredictors.s3.af-south-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)
-- **Visual Tour & 10-Container Architecture Guide:** [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour)
+- **1-Click AWS CloudFormation Browser UI Installer (Zero CLI):** [Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https://ecosystempredictors-marketplace-use1.s3.us-east-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)
+- **Visual Tour, approach, and screen clippings:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
+
+---
+
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+Operator screen clippings for Workbench 2, project generation, campaigns, ontology, Custom GPTs, personality analytics, and network graphs are on the [Visual Tour](/docs/marketplace/visual-tour). The install screens below are the current AWS Marketplace UI.
+
+---
+
+## Install from the AWS Marketplace UI
+
+The listing is public. Open the product page, click **View purchase options**, subscribe if AWS asks, then continue to Launch.
+
+![AWS Marketplace product page for ecosystem.Ai Platform 2.0](/images/marketplace/aws-install/01-product-page.png)
+
+On **Usage**, select **Helm chart** and version **2.0.17 - latest**. The release notes name Helm chart 2.0.31, Kubernetes 1.37, and default LLM `gpt-6-luna`.
+
+![Usage tab with Helm chart version 2.0.17 latest](/images/marketplace/aws-install/02-usage-helm-2.0.17.png)
+
+Usage instructions on that tab include the CloudFormation installer URL in `us-east-1` and the Helm path for an existing EKS cluster.
+
+![Usage instructions with the us-east-1 CloudFormation installer URL](/images/marketplace/aws-install/03-usage-instructions.png)
+
+On Launch, choose **EKS**.
+
+![Launch setup with ECS and EKS service choices](/images/marketplace/aws-install/04-launch-setup.png)
+
+Then choose **Helm chart** and version **2.0.17 (latest, stable)**. Launch then shows the vendor instructions, including the CloudFormation installer and Helm install path.
+
+![Launch page with EKS, Helm chart, and version 2.0.17](/images/marketplace/aws-install/05-launch-helm-2.0.17.png)
+
+Expand **General launch instructions** for the Marketplace Helm commands. Chart pull uses `--version 2.0.31`. Expand **Pull container images and Helm charts** for the ECR login and image list.
+
+![Launch vendor instructions and Helm chart pull for version 2.0.31](/images/marketplace/aws-install/06-launch-helm-instructions.png)
 
 ---
 
 ## Option A: 1-Click Browser UI Install via AWS CloudFormation (Zero CLI)
 
-The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or reuses your AWS landing zone and automatically installs the umbrella Helm chart into your EKS cluster:
+The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or reuses your AWS landing zone in **us-east-1** and automatically installs the umbrella Helm chart into your EKS cluster.
 
-1. Click **[Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home#/stacks/create/review?templateURL=https://ecosystempredictors.s3.af-south-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)**.
-2. **Licensing, Admin Security & LLM**: To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Enter the `MASTER_KEY` license key as `EcosystemMasterKey`, then set `InitialAdminPassword` (for `admin@ecosystem.ai`), `MongodbPassword` (or `ExternalMongodbUri`), and LLM settings (defaults to `LlmProvider = openai` and `LlmModel = gpt-6-luna`).
+1. Click **[Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https://ecosystempredictors-marketplace-use1.s3.us-east-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)**. Confirm the console region is **United States (N. Virginia)** / `us-east-1`.
+2. **Install options**: The form does not ask for a license key, an admin password, or an embedded MongoDB password. Optionally set `ExternalMongodbUri`. Optional LLM defaults are `LlmProvider = openai` and `LlmModel = gpt-6-luna`. After the stack is running, sign in as `admin@ecosystem.ai` with the default password and set the LLM key, API keys, and license in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 3. **Kubernetes 1.37, Architecture & Sizing**: `EksKubernetesVersion` defaults to **`1.37`**. Choose `NodeArchitecture` (`arm64` Graviton or `amd64` x86_64), instance type (e.g., `m7g.2xlarge`), and Runtime HPA max replicas.
 4. **Create New or Reuse Existing Infrastructure**:
    - Leave `ExistingVpcId`, `ExistingPublicSubnetIds`, `ExistingPrivateSubnetIds`, `ExistingEfsFileSystemId`, and `ExistingSecretsBundleArn` blank to create a new VPC, Amazon EFS ReadWriteMany filesystem, and AWS Secrets Manager bundle automatically, or populate any of them to reuse your existing resources.
@@ -7035,11 +7149,15 @@ The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or
    - Set `CustomDomainName` (e.g., `ai.mycompany.com` or `<ALB_IP>.nip.io`) and optional `AcmCertificateArn`.
 6. Click **Create stack**.
 
+![CloudFormation Quick create stack in us-east-1 with the Marketplace template URL](/images/marketplace/aws-install/07-cloudformation-quick-create.png)
+
+![CloudFormation parameters for LLM defaults, Kubernetes 1.37, and NodeArchitecture](/images/marketplace/aws-install/08-cloudformation-parameters.png)
+
 ---
 
 ## Option B: Install into an Existing Amazon EKS Cluster via Helm
 
-Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing and use the chart version it publishes for your subscription.
+Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing, subscribe, and use Helm chart **2.0.31** from release **2.0.17**. Chart versions: [Versions & Images](/docs/quick_start/versions).
 
 ```bash
 # 1. Authenticate Helm to AWS Marketplace ECR
@@ -7049,34 +7167,51 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
+  --version 2.0.31 \
   --namespace ecosystem --create-namespace \
-  --set-string global.masterKey="<YOUR_MASTER_KEY>" \
-  --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
-  --set-string global.mongodbPassword="<YOUR_MONGO_PASSWORD>" \
-  --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>" \
-  --set-string global.llm.provider="openai" \
-  --set-string global.llm.model="gpt-6-luna" \
-  --set-string global.openaiApiKey="<OPTIONAL_LLM_API_KEY>"
+  --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>"
 ```
+
+The Marketplace Launch page also publishes the equivalent pull-and-install sequence:
+
+```bash
+aws ecr get-login-password --region us-east-1 | \
+  helm registry login --username AWS --password-stdin 709825985650.dkr.ecr.us-east-1.amazonaws.com
+
+mkdir awsmp-chart && cd awsmp-chart
+helm pull oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform --version 2.0.31
+tar xf $(pwd)/* && find $(pwd) -maxdepth 1 -type f -delete
+
+helm install ecosystem \
+  --namespace ecosystem ./* \
+  --set global.sharedPvcName=shared-data \
+  --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>" \
+  --set global.llm.provider=openai \
+  --set global.llm.model=gpt-6-luna \
+  --set global.existingSecretName=ecosystem-secrets
+```
+
+After the release is running, sign in to Workbench and set the LLM provider, model, and API key in **Administration → Generative Model**. See [After Install — Keys and Login](/docs/marketplace/after-install). Score with `POST /invocations` (`params` is a JSON string) and send the outcome to `POST /response`.
 
 ---
 
 ## Subdomain Endpoints on AWS ALB Ingress
 
-The consolidated AWS ALB Ingress (`alb.ingress.kubernetes.io/group.name: ecosystem`) routes each of the 10 applications at root `path: /` on its own subdomain:
+The consolidated AWS ALB Ingress (`alb.ingress.kubernetes.io/group.name: ecosystem`) routes each application at root `path: /` on its own subdomain:
 
-| Subdomain Host | Service & Port | Health / Entry Path |
-|---|---|---|
-| `workbench.<baseDomain>` | `workbench2:5270` (UI) & `:8004` (`/public/v1`) | `/` |
-| `server.<baseDomain>` | `ecosystem-server:3001` | `/api/v1/health` |
-| `runtime.<baseDomain>` | `ecosystem-runtime-solo:8091` | `/ping`, `POST /invocations`, `POST /response`, `POST /mcp` |
-| `campaign.<baseDomain>` | `ecosystem-campaign:54310` | `/` |
-| `data-agents.<baseDomain>` | `ecosystem-data-agents:54325` | `/` |
-| `notebooks.<baseDomain>` | `ecosystem-notebooks:8010` | `/` |
-| `custom-gpts.<baseDomain>` | `ecosystem-custom-gpts:54320` | `/` |
-| `domain-catalog.<baseDomain>` | `ecosystem-domain-catalog:8080` | `/v1/health` |
-| `code.<baseDomain>` | `ecosystem-modeling:5174` | `/`, `/health` |
-| `builds.<baseDomain>` | `ecosystem-app-builds:9099` (`:15100–15299`, Mongo `:27017`, Postgres `:5432`) | `/health` |
+| Subdomain Host                 | Service & Port                                                                 | Health / Entry Path                                         |
+| ------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| `workbench.<baseDomain>`       | `workbench2:5270` (UI) & `:8004` (`/public/v1`)                                | `/`                                                         |
+| `server.<baseDomain>`          | `ecosystem-server:3001`                                                        | `/api/v1/health`                                            |
+| `runtime.<baseDomain>`         | `ecosystem-runtime-solo:8091`                                                  | `/ping`, `POST /invocations`, `POST /response`, `POST /mcp` |
+| `campaign.<baseDomain>`        | `ecosystem-campaign:54310`                                                     | `/`                                                         |
+| `data-agents.<baseDomain>`     | `ecosystem-data-agents:54325`                                                  | `/`                                                         |
+| `notebooks.<baseDomain>`       | `ecosystem-notebooks:8010`                                                     | `/`                                                         |
+| `custom-gpts.<baseDomain>`     | `ecosystem-custom-gpts:54320`                                                  | `/`                                                         |
+| `domain-catalog.<baseDomain>`  | `ecosystem-domain-catalog:8080`                                                | `/v1/health`                                                |
+| `operating-model.<baseDomain>` | `ecosystem-operating-model:8766`                                               | `/`, `/health`, `POST /mcp`                                 |
+| `code.<baseDomain>`            | `ecosystem-modeling:5174`                                                      | `/`, `/health`                                              |
+| `builds.<baseDomain>`          | `ecosystem-app-builds:9099` (`:15100–15299`, Mongo `:27017`, Postgres `:5432`) | `/health`                                                   |
 
 ---
 
@@ -7088,49 +7223,72 @@ Summary: Deploy ecosystem.Ai Platform 2.0 on Microsoft Azure Kubernetes Service 
 
 # Microsoft Azure Marketplace (AKS)
 
-**ecosystem.Ai Platform 2.0** on Microsoft Azure Marketplace is delivered as an **Azure Application** (Solution Template & Managed Application) that provisions or reuses an ARM64 **Azure Kubernetes Service (AKS)** cluster, **Application Gateway Ingress Controller (AGIC)**, **Let's Encrypt multi-SAN TLS**, and **Azure Files** shared storage inside your subscription.
+**ecosystem.Ai Platform 2.0** on Microsoft Azure Marketplace is delivered as an **Azure Application** that provisions or reuses an ARM64 **Azure Kubernetes Service (AKS)** cluster, **Application Gateway Ingress Controller (AGIC)**, **Let's Encrypt multi-SAN TLS**, and **Azure Files** shared storage inside your subscription.
 
-- **Visual Tour & 10-Container Architecture Guide:** [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour)
+- **Visual Tour, approach, and screen clippings:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
+
+---
+
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+Operator screen clippings for Workbench 2, project generation, campaigns, ontology, Custom GPTs, personality analytics, and network graphs are on the [Visual Tour](/docs/marketplace/visual-tour).
 
 ---
 
 ## Marketplace Listing in Azure Portal
 
-- **ecosystem.Ai Platform 2.0 (`ecosystemai-platform-2`)**:
-  [Open in Azure Portal Marketplace](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2-preview)
+The latest offer version is in Partner Center certification. It is not yet the live Microsoft Marketplace listing. The current public listing can be installed. Until publishing finishes, **Get it now** on Microsoft Marketplace opens the previously published package.
 
-Two plans are available:
-1. **Solution Template (`Evaluate`)** — Deploy directly into your own resource group using an evaluation or enterprise `MASTER_KEY`.
-2. **Managed Application (`Enterprise`)** — Enterprise procurement with Azure MACC drawdown.
+The publisher and the preview audience can open the latest preview. Its Create form asks for Installation Name and Administrator Email. The live public Create form still asks for a license key and an initial admin password.
+
+- **Public listing (`ecosystemai-platform-2`)**: [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/ecogeneticllc1676924558438.ecosystemai-platform-2) · [Azure Portal](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2)
+- **Latest preview (`ecosystemai-platform-2-preview`)**: [Azure Portal preview](https://portal.azure.com/#view/Microsoft_Azure_Marketplace/GalleryItemDetailsBladeNopdl/id/ecogeneticllc1676924558438.ecosystemai-platform-2-preview). The public Microsoft Marketplace preview URL is available to the preview audience after Partner Center publishes the preview; a direct public URL currently returns 404.
+
+The published plan is the **Solution Template (`Evaluate`)** — deploy directly into your own resource group. The runtime starts with the built-in evaluation key.
 
 ---
 
 ## Step-by-Step Deployment Guide
 
-### Step 1: Basics, Licensing & Initial Admin Credentials
+### Step 1: Basics, Licensing & Login
+
 1. Open the offer in the Azure Portal and click **Create**.
 2. Select your **Subscription** and **Resource Group** (create a new resource group such as `ecosystem-rg` or select an existing group where your VNet/Storage resides), and choose an **Azure Region** that supports ARM64 `Standard_D4ps_v5` VMs (e.g., `East US`, `West Europe`, `North Europe`, `Central US`).
-3. Enter your **Installation Name** (prefix for Azure resources), **Administrator Email** (used for Let's Encrypt TLS certificate notifications), **License Key (`MASTER_KEY`)**, **Initial Admin Password** (sets the first-boot password for `admin@ecosystem.ai`), and **Embedded MongoDB Password**. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Then paste the license key into the license key field.
+3. On the latest preview Create form, enter your **Installation Name** (prefix for Azure resources) and **Administrator Email** (used for Let's Encrypt TLS certificate notifications). That form does not ask for a license key, an admin password, or an embedded MongoDB password. The live public listing Create form still asks for a license key and an initial admin password. Optionally supply an external MongoDB URI. After deploy, sign in and set keys in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 
-### Step 2: Cloud LLM & Generative AI Settings
-Configure the default generative AI provider injected into all containers (`ecosystem-server`, `workbench2`, `ecosystem-notebooks`, `ecosystem-campaign-management`, `ecosystem-data-agents`, `ecosystem-custom-gpts`, and `ecosystem-domain-catalog`) before startup:
+### Step 2: Cloud LLM defaults
+
+The install form can collect optional generative-model defaults. Workbench is the generative-model master. After the apps are running, save the provider, model, and API key in **Administration → Generative Model**.
+
 - **LLM Provider**: `openai`, `azure_openai`, `bedrock`, `anthropic`, or `ollama`
-- **LLM Endpoint URL**: e.g., `https://api.openai.com/v1`
+- **LLM Endpoint URL**: e.g., `https://api.openai.com/v1` or `https://<resource>.openai.azure.com`
 - **Primary Model**: default `gpt-6-luna`
 - **Embedding Model**: default `text-embedding-3-small`
-- **API Key / Credential**, **Max Tokens** (`64000`), and **Read Timeout** (`600000` ms)
+- **Max Tokens** (`64000`) and **Read Timeout** (`600000` ms)
+
+The LLM API key is set after login. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 ### Step 3: Cluster Sizing (`T0` / `T1` / `T2`), Kubernetes 1.37 & ARM64 Node Pools
+
 - **Kubernetes Version**: Defaults to **Kubernetes `1.37`** (`1.37.1`).
 - Choose a deployment tier preset (`T0` Evaluate, `T1` Starter Production, or `T2` Enterprise) and ARM64 VM size (`Standard_D4ps_v5`, `Standard_D8ps_v5`, `Standard_D16ps_v5`, or `Standard_E8ps_v5`).
 - Set the **Runtime Instance Count** and **Runtime HPA Max Replicas**.
 
 ### Step 4: Networking, Storage & Subdomain Routing (Create New or Reuse Existing)
+
 - **Virtual Network & Subnets**: Create a new `/16` VNet with `/22` AKS and Application Gateway subnets, or select an existing VNet and subnets (including from another resource group).
 - **Storage Account & Azure File Share**: Create a new Storage Account and File Share for `/data`, `/modeling`, `/config`, and `/database`, or attach an existing Storage Account and File Share.
 - **Public IP & Domain Mode**:
-  - **Automatic Mode (`useCustomDomain = false`, default)**: No DNS zone required. The installer automatically provisions a multi-SAN Let's Encrypt TLS certificate and routes all 10 applications on dedicated `*.<PUBLIC_IP>.nip.io` subdomains at root `path: /`:
+  - **Automatic Mode (`useCustomDomain = false`, default)**: No DNS zone required. The installer automatically provisions a multi-SAN Let's Encrypt TLS certificate and routes each application on dedicated `*.<PUBLIC_IP>.nip.io` subdomains at root `path: /`:
     - `https://workbench.<PUBLIC_IP>.nip.io/` (and `https://<PUBLIC_FQDN>/`)
     - `https://server.<PUBLIC_IP>.nip.io/api/v1/health`
     - `https://runtime1.<PUBLIC_IP>.nip.io/ping` (`POST /invocations`, `POST /response`, `POST /mcp`)
@@ -7139,19 +7297,21 @@ Configure the default generative AI provider injected into all containers (`ecos
     - `https://notebooks.<PUBLIC_IP>.nip.io/`
     - `https://custom-gpts.<PUBLIC_IP>.nip.io/`
     - `https://domain-catalog.<PUBLIC_IP>.nip.io/v1/health`
+    - `https://operating-model.<PUBLIC_IP>.nip.io/` (Operating Model UI and `POST /mcp`)
     - `https://code.<PUBLIC_IP>.nip.io/` (EcosystemCode & Modeling UI)
     - `https://builds.<PUBLIC_IP>.nip.io/health` (App Builds Supervisor + `app-15100..15299.<PUBLIC_IP>.nip.io`)
-  - **Custom Domain Mode (`useCustomDomain = true`)**: Select your existing **Azure DNS Zone**; `external-dns` and `cert-manager` automatically create DNS records and issue a wildcard TLS certificate for `<hostName>.<dnsZone>`, `<hostName>server.<dnsZone>`, `<hostName>runtime1.<dnsZone>`, `<hostName>campaign.<dnsZone>`, `<hostName>dataagents.<dnsZone>`, `<hostName>notebooks.<dnsZone>`, `<hostName>customgpts.<dnsZone>`, `<hostName>domaincatalog.<dnsZone>`, `<hostName>code.<dnsZone>`, and `<hostName>builds.<dnsZone>`.
+  - **Custom Domain Mode (`useCustomDomain = true`)**: Select your existing **Azure DNS Zone**; `external-dns` and `cert-manager` automatically create DNS records and issue a wildcard TLS certificate for `<hostName>.<dnsZone>`, `<hostName>server.<dnsZone>`, `<hostName>runtime1.<dnsZone>`, `<hostName>campaign.<dnsZone>`, `<hostName>dataagents.<dnsZone>`, `<hostName>notebooks.<dnsZone>`, `<hostName>customgpts.<dnsZone>`, `<hostName>domaincatalog.<dnsZone>`, `<hostName>operatingmodel.<dnsZone>`, `<hostName>code.<dnsZone>`, and `<hostName>builds.<dnsZone>`.
 
 ---
 
 ## Verifying Your Deployment & Closed-Loop Scoring
 
-Once the deployment completes, open the **Outputs** tab in your Azure Deployment blade to view all 10 HTTPS URLs (`workbenchHttpsUrl`, `serverHttpsUrl`, `runtimeHttpsUrl`, `campaignHttpsUrl`, `dataAgentsHttpsUrl`, `notebooksHttpsUrl`, `customGptsHttpsUrl`, `domainCatalogHttpsUrl`, `codeHttpsUrl`, `buildsHttpsUrl`).
+Once the deployment completes, open the **Outputs** tab in your Azure Deployment blade to view the HTTPS URLs (`workbenchHttpsUrl`, `serverHttpsUrl`, `runtimeHttpsUrl`, `campaignHttpsUrl`, `dataAgentsHttpsUrl`, `notebooksHttpsUrl`, `customGptsHttpsUrl`, `domainCatalogHttpsUrl`, `operatingModelHttpsUrl`, `codeHttpsUrl`, `buildsHttpsUrl`).
 
-Sign in to Workbench 2 at `workbenchHttpsUrl` with username `admin@ecosystem.ai` and the Initial Admin Password you configured.
+Sign in to Workbench 2 at `workbenchHttpsUrl` as `admin@ecosystem.ai` with the default password, then set the LLM key, API keys, and license. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 Real-time scoring follows the closed-loop contract against `runtimeHttpsUrl`:
+
 1. `POST /invocations` (`params` is a JSON string)
 2. `POST /response` (pass the accepted offer's `uuid` and `offer_name`)
 
@@ -7159,7 +7319,7 @@ Real-time scoring follows the closed-loop contract against `runtimeHttpsUrl`:
 
 ## Clean Uninstall
 
-Deleting the Azure Resource Group (Solution Template) or the Managed Application removes the AKS cluster, the managed `MC_*` node resource group, Application Gateway, Public IP, VNet, Storage Account, and Managed Identities.
+Deleting the Azure Resource Group removes the AKS cluster, the managed `MC_*` node resource group, Application Gateway, Public IP, VNet, Storage Account, and Managed Identities.
 
 ---
 
@@ -7171,9 +7331,10 @@ Summary: Deploy ecosystem.Ai Platform 2.0 on Google Kubernetes Engine (GKE)
 
 # Google Cloud Marketplace (GKE)
 
-**ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) is a **Google Cloud Marketplace Kubernetes Application** that deploys the complete 10-container platform onto **Google Kubernetes Engine (GKE)** with a consolidated GCE External HTTP(S) Load Balancer, an 8-domain Google-managed TLS certificate (`ManagedCertificate`), HTTP-to-HTTPS redirect (`FrontendConfig`), and persistent shared storage (`standard-rwo` or Filestore).
+**ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) is a **Google Cloud Marketplace Kubernetes Application** that deploys the complete platform onto **Google Kubernetes Engine (GKE)** with a consolidated GCE External HTTP(S) Load Balancer, a Google-managed TLS certificate (`ManagedCertificate`), HTTP-to-HTTPS redirect (`FrontendConfig`), and persistent shared storage (`standard-rwo` or Filestore).
 
-- **Visual Tour & 10-Container Architecture Guide:** [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour)
+- **Google Cloud Marketplace listing:** [ecosystem.Ai Platform 2.0](https://console.cloud.google.com/marketplace/product/ecogenetic-public/ecosystemai-platform-2)
+- **Visual Tour & 13-Container Architecture Guide:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
 
 ---
@@ -7196,39 +7357,40 @@ gcloud container clusters create ecosystem-cluster \
 ## Step 2: Deploy via Google Cloud Marketplace UI or Helm
 
 ### Option A: Google Cloud Console Click-to-Deploy
+
 1. Select **ecosystem.Ai Platform 2.0** (`ecosystemai-platform-2`) in Google Cloud Marketplace and click **Configure**.
 2. Choose your **GKE Cluster**, **Namespace**, and **App Instance Name**.
-3. Enter your **ecosystem.Ai License Key (`MASTER_KEY`)**, **Initial Admin Password**, **Embedded MongoDB Password**, **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`), and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
+3. Enter the **Base Domain for Subdomain Routing** (`global.ingress.baseDomain`, e.g., `ai.mycompany.com` or `<GCE_STATIC_IP>.nip.io`) and optional **Cloud LLM Settings** (default model `gemini-2.5-flash`). The form does not ask for a license key, an admin password, or an embedded MongoDB password. Optionally supply an external MongoDB URI. Leave the Gemini / Vertex AI key blank on GKE when using Workload Identity. After deploy, sign in as `admin@ecosystem.ai` with the default password and set the LLM key, API keys, and license in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 4. Click **Deploy**.
 
 ### Option B: Direct Helm Install on GKE
 
 ```bash
 helm upgrade --install ecosystem oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform \
-  --version 2.0.7 \
+  --version 2.0.8 \
   --namespace default \
-  --set-string ecosystem-server.server.deployment.env.MASTER_KEY="<YOUR_MASTER_KEY>" \
-  --set-string global.initialAdminPassword="<YOUR_ADMIN_PASSWORD>" \
-  --set-string global.mongodbPassword="<YOUR_MONGO_PASSWORD>" \
   --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>"
 ```
+
+After the release is running, sign in to Workbench and set the Gemini or Vertex AI provider, model, and key in **Administration → Generative Model**. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 ---
 
 ## Subdomain Routing & Google-Managed TLS (`ManagedCertificate`)
 
-When `global.ingress.baseDomain` is set, the chart provisions a Google `ManagedCertificate` and GCE `Ingress` covering all 10 application subdomains at root `path: /`:
+When `global.ingress.baseDomain` is set, the chart provisions a Google `ManagedCertificate` and GCE `Ingress` covering each application subdomain at root `path: /`:
 
 - `https://workbench.<baseDomain>/` — Workbench 2 Operator UI (`:5270`) & Public API (`/public/v1` on `:8004`)
-- `https://server.<baseDomain>/api/v1/health` — Prediction Server (`:3001`) + Embedded MongoDB 9.0 (`:54445`) + H2O (`:54321`)
+- `https://server.<baseDomain>/api/v1/health` — Prediction Server (`:3001`) + Embedded MongoDB 9.0.9 (`:54445`) + H2O (`:54321`)
 - `https://runtime.<baseDomain>/ping` — Runtime 0.9.7 (`:8091` — `POST /invocations`, `POST /response`, `POST /mcp`)
 - `https://campaign.<baseDomain>/` — Agentic Campaign Management (`:54310`)
 - `https://data-agents.<baseDomain>/` — LangGraph Data Analysis Agents (`:54325`)
 - `https://notebooks.<baseDomain>/` — EcoGentic & Notebooks (`:8010`)
 - `https://custom-gpts.<baseDomain>/` — Custom GPTs / Managed Agents (`:54320`)
 - `https://domain-catalog.<baseDomain>/v1/health` — Domain Ontology Catalog (`:8080`)
+- `https://operating-model.<baseDomain>/` — Operating Model UI (`:8766`) and `POST /mcp`
 - `https://code.<baseDomain>/` — EcosystemCode & Modeling UI (`:5174`)
-- `https://builds.<baseDomain>/health` — App Builds Supervisor (`:9099` + generated apps `:15100–15299` + Mongo 9.0 `:27017` + Postgres 16 `:5432`)
+- `https://builds.<baseDomain>/health` — App Builds Supervisor (`:9099` + generated apps `:15100–15299` + Mongo 9.0.9 `:27017` + Postgres 18 `:5432`)
 
 ---
 
@@ -7256,43 +7418,61 @@ Summary: Deploying ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS EKS
 
 # Cloud Marketplace Deployment Overview
 
-**ecosystem.Ai Platform 2.0** deploys as a unified 10-container Kubernetes stack inside your own cloud perimeter across all three major cloud marketplaces:
+**ecosystem.Ai Platform 2.0** deploys as a unified Kubernetes stack inside your own cloud perimeter across all three major cloud marketplaces.
 
-- **[Visual Tour & 10-Container Architecture Guide](/docs/marketplace/visual-tour)** — Full 10-container breakdown, subdomain routing topology, and 10 live operator Workbench 2 screen clippings.
-- **[Microsoft Azure Marketplace (AKS — Kubernetes 1.37)](/docs/marketplace/azure)** — Azure Application Solution Template & Managed Application deploying onto ARM64 Azure Kubernetes Service (Kubernetes `1.37`, `Standard_D4ps_v5`+, default LLM model `gpt-6-luna`) with Application Gateway Ingress, Let's Encrypt TLS, and Azure Files shared storage.
-- **[AWS Marketplace (EKS — Kubernetes 1.37)](/docs/marketplace/aws)** — Multi-arch (`ARM64` Graviton & `AMD64` x86_64) Container Product (`prod-4nh6hedmim7vq`) with a 1-Click AWS CloudFormation UI installer (Kubernetes `1.37`, default LLM model `gpt-6-luna`) and umbrella Helm chart (`ecosystem-platform`).
-- **[Google Cloud Marketplace (GKE — Kubernetes 1.37)](/docs/marketplace/gcp)** — Kubernetes Application (`ecosystemai-platform-2`) deploying onto Google Kubernetes Engine (Kubernetes `1.37`, `c4a-standard-4` ARM64 or AMD64, default LLM model `gpt-6-luna`) with GKE `ManagedCertificate` HTTPS ingress.
-- **[Marketplace Terms](/docs/marketplace/terms)** — Standard marketplace contract hierarchy, license key (`MASTER_KEY`), data sovereignty, and resource cleanup guarantees.
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+Screen clippings of the operator Workbench and related modules are on the [Visual Tour](/docs/marketplace/visual-tour).
+
+Install from:
+
+- **[Visual Tour & 13-Container Architecture Guide](/docs/marketplace/visual-tour)** — Approach, 13-container breakdown, subdomain routing topology, and live operator Workbench 2 screen clippings.
+- **[Microsoft Azure Marketplace (AKS — Kubernetes 1.37)](/docs/marketplace/azure)** — Azure Application Solution Template deploying onto ARM64 Azure Kubernetes Service (Kubernetes `1.37`, `Standard_D4ps_v5`+, default LLM model `gpt-6-luna`) with Application Gateway Ingress, Let's Encrypt TLS, and Azure Files shared storage.
+- **[AWS Marketplace (EKS — Kubernetes 1.37)](/docs/marketplace/aws)** — Multi-arch (`ARM64` Graviton & `AMD64` x86_64) listing (`prod-4nh6hedmim7vq`), public release `2.0.17` with Helm chart `2.0.31`, a 1-Click AWS CloudFormation UI installer in `us-east-1` (Kubernetes `1.37`, default LLM model `gpt-6-luna`), and umbrella Helm chart (`ecosystem-platform`).
+- **[Google Cloud Marketplace (GKE — Kubernetes 1.37)](/docs/marketplace/gcp)** — Kubernetes Application (`ecosystemai-platform-2`) deploying onto Google Kubernetes Engine (Kubernetes `1.37`, `c4a-standard-4` ARM64 or AMD64, default LLM model `gemini-2.5-flash`) with GKE `ManagedCertificate` HTTPS ingress.
+- **[After Install — Keys and Login](/docs/marketplace/after-install)** — First login, then set the LLM key, Workbench API keys, and license after the apps are running.
+- **[Marketplace Terms](/docs/marketplace/terms)** — Standard marketplace contract hierarchy, license grace, data sovereignty, and resource cleanup guarantees.
 
 ---
 
 ## What Ships in Platform 2.0
 
-Every cloud marketplace install provisions the same 10-container stack with embedded MongoDB 9.0 (`ecosystem-server:54445`) and Trino SQL:
+Every cloud marketplace install provisions the same stack with embedded MongoDB 9.0.9 (`ecosystem-server:54445`) and Trino SQL. The latest Azure preview Create form, and the AWS and Google Cloud install forms, collect infrastructure, domain, sizing, and optional LLM defaults. They do not ask for a license key, an admin password, or an embedded MongoDB password. The live Azure public listing still asks for a license key and an initial admin password until the latest version finishes publishing.
 
-| Service | Subdomain (`<baseDomain>` = `.nip.io` or `<dnsZone>`) | Ports | Purpose |
-|---|---|---|---|
-| **Workbench 2** | `workbench.<baseDomain>` | `:5270` UI, `:8004` Public API, `:8001` Private API, `:9090` Scorer | Primary operator SPA, Ecosystem Agent, Simulations Lab, Analytics (`/analytics/`), Network Graph (`/networks/`) |
-| **Prediction Server** | `server.<baseDomain>` | `:3001` API, `:54445` MongoDB 9.0, `:27028` `mongot`, `:54321` H2O | Modeling server, embedded MongoDB 9.0 replica set, vector search, H2O AutoML |
-| **Runtime 0.9.7 (HPA)** | `runtime.<baseDomain>` / `runtime1.<baseDomain>` | `:8091` | Closed-loop scoring: `POST /invocations` -> `POST /response`, `POST /mcp`, `GET /ping` |
-| **Campaign Management** | `campaign.<baseDomain>` | `:54310` UI, `:54311` API | Agentic multi-stage campaign planning, governance, and execution |
-| **Data Analysis Agents** | `data-agents.<baseDomain>` | `:54325` UI, `:54324` FastAPI | LangGraph extraction, preparation, categorical, actuarial, personality, and financial analytics |
-| **EcoGentic & Notebooks** | `notebooks.<baseDomain>` | `:8010` EcoGentic API, `:8000` Notebooks | Multi-channel conversational agent journeys and interactive notebooks |
-| **Custom GPTs** | `custom-gpts.<baseDomain>` | `:54320` UI, `:54349` API | Specialist RAG and domain-grounded managed agents |
-| **Domain Catalog** | `domain-catalog.<baseDomain>` | `:8080` | Governed OWL/SKOS domain ontologies and SHACL validation shapes |
-| **EcosystemCode & Modeling UI (`code`)** | `code.<baseDomain>` | `:5174` | UML & domain-driven application modeling, PlantUML, and full-stack code generation |
-| **App Builds Supervisor (`builds`)** | `builds.<baseDomain>` + `app-15100..15299.<baseDomain>` | `:9099` (`:15100–15299`, Mongo `:27017`, Postgres `:5432`) | Python 3.14 supervisor hosting generated full-stack apps with sandboxed Mongo 9.0 & Postgres 16 |
-| **Trino SQL** | `trino.<baseDomain>` (internal `trino:8080`) | `:8080` | Distributed ANSI SQL federated over `ecosystem-server:54445` |
+After the apps are running, sign in to Workbench as `admin@ecosystem.ai` with the default password and change it. Set the generative-model provider, model, and API key in **Administration → Generative Model**. Create Workbench API keys in **Administration → API Keys**. The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. Full steps: [After Install — Keys and Login](/docs/marketplace/after-install).
+
+| Service                                  | Subdomain (`<baseDomain>` = `.nip.io` or `<dnsZone>`) | Ports                                                                | Purpose                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Workbench 2**                          | `workbench.<baseDomain>`                                  | `:5270` UI, `:8004` Public API, `:8001` Private API, `:9090` Scorer  | Primary operator SPA, Ecosystem Agent, Simulations Lab, Analytics (`/analytics/`), Network Graph (`/networks/`) |
+| **Prediction Server**                    | `server.<baseDomain>`                                     | `:3001` API, `:54445` MongoDB 9.0.9, `:27028` `mongot`, `:54321` H2O | Modeling server, embedded MongoDB 9.0.9 replica set, vector search, H2O AutoML                                  |
+| **Runtime 0.9.7 (HPA)**                  | `runtime.<baseDomain>` / `runtime1.<baseDomain>`          | `:8091`                                                              | Closed-loop scoring: `POST /invocations` -> `POST /response`, `POST /mcp`, `GET /ping`                          |
+| **Campaign Management**                  | `campaign.<baseDomain>`                                   | `:54310` UI, `:54311` API                                            | Agentic multi-stage campaign planning, governance, and execution                                                |
+| **Data Analysis Agents**                 | `data-agents.<baseDomain>`                                | `:54325` UI, `:54324` FastAPI                                        | LangGraph extraction, preparation, categorical, actuarial, personality, and financial analytics                 |
+| **EcoGentic & Notebooks**                | `notebooks.<baseDomain>`                                  | `:8010` EcoGentic API, `:8000` Notebooks                             | Multi-channel conversational agent journeys and interactive notebooks                                           |
+| **Custom GPTs**                          | `custom-gpts.<baseDomain>`                                | `:54320` UI, `:54349` API                                            | Specialist RAG and domain-grounded managed agents                                                               |
+| **Domain Catalog**                       | `domain-catalog.<baseDomain>`                             | `:8080`                                                              | Governed OWL/SKOS domain ontologies and SHACL validation shapes                                                 |
+| **Operating Model**                      | `operating-model.<baseDomain>`                            | `:8766` (`/`, `/health`, `POST /mcp`)                                | EcosystemWork org wall and progress MCP                                                                         |
+| **EcosystemCode & Modeling UI (`code`)** | `code.<baseDomain>`                                       | `:5174`                                                              | UML & domain-driven application modeling, PlantUML, and full-stack code generation                              |
+| **App Builds Supervisor (`builds`)**     | `builds.<baseDomain>` + `app-15100..15299.<baseDomain>`   | `:9099` (`:15100–15299`, Mongo `:27017`, Postgres `:5432`)           | Python 3.14 supervisor hosting generated full-stack apps with sandboxed Mongo 9.0.9 & Postgres 18               |
+| **Trino SQL**                            | `trino.<baseDomain>` (internal `trino:8080`)              | `:8080`                                                              | Distributed ANSI SQL federated over `ecosystem-server:54445`                                                    |
 
 ---
 
 ## Sizing Presets (`T0` / `T1` / `T2`)
 
-| Tier | Profile | Recommended Node Pool | Storage | Runtime HPA |
-|---|---|---|---|---|
-| **T0 — Evaluate** | Evaluation & sandbox testing | 2-3x 4 vCPU / 16 GiB RAM (`Standard_D4ps_v5` / `m7g.xlarge` / `c4a-standard-4`) | 100-250 GiB | `1..2` replicas |
-| **T1 — Starter Production** | Departmental & mid-scale production | 3-4x 8 vCPU / 32 GiB RAM (`Standard_D8ps_v5` / `m7g.2xlarge` / `c4a-standard-8`) | 250-500 GiB | `2..6` replicas |
-| **T2 — Enterprise** | High-throughput telco CVM & banking | Dedicated Base, Runtime & Notebooks node pools (`16+` vCPU / `64+` GiB RAM) | 1 TiB+ | `4..16` replicas |
+| Tier                        | Profile                             | Recommended Node Pool                                                            | Storage     | Runtime HPA      |
+| --------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- | ----------- | ---------------- |
+| **T0 — Evaluate**           | Evaluation & sandbox testing        | 2-3x 4 vCPU / 16 GiB RAM (`Standard_D4ps_v5` / `m7g.xlarge` / `c4a-standard-4`)  | 100-250 GiB | `1..2` replicas  |
+| **T1 — Starter Production** | Departmental & mid-scale production | 3-4x 8 vCPU / 32 GiB RAM (`Standard_D8ps_v5` / `m7g.2xlarge` / `c4a-standard-8`) | 250-500 GiB | `2..6` replicas  |
+| **T2 — Enterprise**         | High-throughput telco CVM & banking | Dedicated Base, Runtime & Notebooks node pools (`16+` vCPU / `64+` GiB RAM)      | 1 TiB+      | `4..16` replicas |
 
 ---
 
@@ -7300,13 +7480,13 @@ Every cloud marketplace install provisions the same 10-container stack with embe
 
 All marketplace installers support either creating new cloud infrastructure or attaching your existing enterprise resources:
 
-| Resource | Azure AKS | AWS EKS | Google Cloud GKE |
-|---|---|---|---|
-| **VPC / VNet & Subnets** | Create new `/16` VNet + `/22` subnets or reuse existing VNet/subnets (including cross-resource-group) | Create new VPC/subnets or pass `ExistingVpcId`, `ExistingPublicSubnetIds`, `ExistingPrivateSubnetIds` | Deploy into any new or existing GKE cluster & VPC |
-| **Shared Storage (`ReadWriteMany` / PVC)** | Create new Storage Account & Azure File Share or reuse existing | Create new Amazon EFS or pass `ExistingEfsFileSystemId` / `global.sharedPvcName` | Create new PVC (`standard-rwo` / Filestore) or reuse existing PVC |
-| **Secrets & Credentials** | Pre-startup `ecosystem-secrets` + `azure-secret` | AWS Secrets Manager + Kubernetes Secret (`ExistingSecretsBundleArn` / `existingSecretName`) | Pre-startup or existing Kubernetes Secret (`existingSecretName`) |
-| **Ingress, Subdomains & TLS** | Automatic `*.<PUBLIC_IP>.nip.io` or Custom Azure DNS Zone with Let's Encrypt TLS | Consolidated ALB Ingress (`<app>.<baseDomain>`) with ACM TLS | Consolidated GCE Ingress (`<app>.<baseDomain>`) with 8-domain `ManagedCertificate` |
-| **MongoDB** | Embedded MongoDB 9.0 (`ecosystem-server:54445`) or `externalMongodbUri` | Embedded MongoDB 9.0 (`ecosystem-server:54445`) or `ExternalMongodbUri` | Embedded MongoDB 9.0 (`ecosystem-server:54445`) or `global.externalMongodbUri` |
+| Resource                                   | Azure AKS                                                                                             | AWS EKS                                                                                               | Google Cloud GKE                                                                   |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **VPC / VNet & Subnets**                   | Create new `/16` VNet + `/22` subnets or reuse existing VNet/subnets (including cross-resource-group) | Create new VPC/subnets or pass `ExistingVpcId`, `ExistingPublicSubnetIds`, `ExistingPrivateSubnetIds` | Deploy into any new or existing GKE cluster & VPC                                  |
+| **Shared Storage (`ReadWriteMany` / PVC)** | Create new Storage Account & Azure File Share or reuse existing                                       | Create new Amazon EFS or pass `ExistingEfsFileSystemId` / `global.sharedPvcName`                      | Create new PVC (`standard-rwo` / Filestore) or reuse existing PVC                  |
+| **Secrets & Credentials**                  | Pre-startup `ecosystem-secrets` + `azure-secret`                                                      | AWS Secrets Manager + Kubernetes Secret (`ExistingSecretsBundleArn` / `existingSecretName`)           | Pre-startup or existing Kubernetes Secret (`existingSecretName`)                   |
+| **Ingress, Subdomains & TLS**              | Automatic `*.<PUBLIC_IP>.nip.io` or Custom Azure DNS Zone with Let's Encrypt TLS                      | Consolidated ALB Ingress (`<app>.<baseDomain>`) with ACM TLS                                          | Consolidated GCE Ingress (`<app>.<baseDomain>`) with 8-domain `ManagedCertificate` |
+| **MongoDB**                                | Embedded MongoDB 9.0.9 (`ecosystem-server:54445`) or `externalMongodbUri`                             | Embedded MongoDB 9.0.9 (`ecosystem-server:54445`) or `ExternalMongodbUri`                             | Embedded MongoDB 9.0.9 (`ecosystem-server:54445`) or `global.externalMongodbUri`   |
 
 ---
 
@@ -7328,9 +7508,9 @@ Purchases and deployments of **ecosystem.Ai Platform 2.0** on **Microsoft Azure 
 
 ## What You Agree to at Install Time
 
-- **License Key (`MASTER_KEY`)**: You supply an ecosystem.Ai license key at deployment time. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Evaluation keys are intended for the `T0` evaluation preset; production keys are issued by ecosystem.ai (sales@ecosystem.ai) or your certified partner.
-- **In-Perimeter Data Sovereignty**: All 10 containers deploy into **your** Azure subscription, AWS account, or Google Cloud project. Customer features, embedded MongoDB 9.0 databases (`ecosystem-server:54445`), H2O models, and interaction logs remain inside your cloud perimeter.
-- **Cloud LLM Configuration**: Outbound generative AI calls use the provider, endpoint URL, model, and credential you configure at install time or in Workbench 2 Administration.
+- **License**: The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact). Production keys are issued by ecosystem.ai (sales@ecosystem.ai) or your certified partner.
+- **In-Perimeter Data Sovereignty**: The platform deploys into **your** Azure subscription, AWS account, or Google Cloud project. Customer features, embedded MongoDB 9.0.9 databases (`ecosystem-server:54445`), H2O models, and interaction logs remain inside your cloud perimeter.
+- **Cloud LLM Configuration**: After the apps are running, outbound generative AI calls use the provider, endpoint URL, model, and API key saved in Workbench 2 **Administration → Generative Model**. Install forms may collect optional LLM defaults. The working API key is set after login.
 - **Clean Resource Deletion**: Deleting the Azure Resource Group / Managed Application, AWS CloudFormation stack / Helm release, or Google Cloud GKE application + PVC removes the Kubernetes workloads, load balancers, and managed storage created for that deployment.
 
 ---
@@ -7343,47 +7523,60 @@ Real-time scoring uses `POST /invocations` (`params` is a JSON string), followed
 
 ## Related Documentation & Support
 
-- **Visual Tour & 10-Container Architecture Guide**: [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour)
+- **Visual Tour & 13-Container Architecture Guide**: [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Cloud Guides**: [Azure Marketplace](/docs/marketplace/azure) · [AWS Marketplace](/docs/marketplace/aws) · [Google Cloud Marketplace](/docs/marketplace/gcp)
 - **Sales & Licensing**: `sales@ecosystem.ai`
 - **Enterprise Support**: `support@ecosystem.ai`
 
 ---
 
-## Visual Tour & 10-Container Guide
+## Visual Tour & 13-Container Guide
 
 Source: `docs/marketplace/visual-tour.mdx`
 URL: https://developer.ecosystem.ai/docs/marketplace/visual-tour
-Summary: Visual Tour and 10-Container Architecture Guide for ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS EKS, Google Cloud GKE, and Self-Hosted Kubernetes
+Summary: Visual Tour and 13-Container Architecture Guide for ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS EKS, Google Cloud GKE, and Self-Hosted Kubernetes
 
 # ecosystem.Ai Platform 2.0
 
 **Build Your Own Contextual Interactions — Inside Your Cloud Perimeter.**
 
-**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/quick_start/local_setup)** (supporting both ARM64 and x86_64 AMD64 worker nodes, with **`gpt-6-luna`** configured as the default generative model across all containers), subscriber features, models, and interaction data remain inside your cloud perimeter.
+**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/quick_start/local_setup)** (supporting both ARM64 and x86_64 AMD64 worker nodes), subscriber features, models, and interaction data remain inside your cloud perimeter. After the apps are running, set the generative model and API key in Workbench **Administration → Generative Model**. Cloud defaults are `gpt-6-luna` on Azure and AWS, and `gemini-2.5-flash` on Google Cloud. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 Purpose-built for telecommunications (CVM, next-best-offer, and MVNOs), retail and commercial banking, insurance, retail, and gaming, the platform covers Intelligent Discovery, Smart Engagement, Intelligent Activation, and Proactive Retention.
 
-![Platform 2.0 10-Container Architecture](/images/marketplace/00-platform-architecture-diagram.png)
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+**What you deploy.** The stack runs in the buyer's Kubernetes cluster, on ARM64 or AMD64. Subscriber features, models, and interaction data stay inside that cloud perimeter. Each cloud install form connects that provider's LLM service.
+
+![Platform 2.0 13-Container Architecture](/images/marketplace/00-platform-architecture-diagram.png)
 
 ---
 
-## Complete 10-Container Architecture Explained
+## Complete 13-Container Architecture Explained
 
-| # | Container / Service | Ports & Endpoints | Role in the Platform |
-|---|---|---|---|
-| **1** | **`ecosystem-workbench2`**<br/>`ecosystemai/ecosystem-workbench2` | `:5270` SPA & Networks UI<br/>`:8001` Private FastAPI<br/>`:8004` Public API Gateway<br/>`:9090` Offline Scorer | Primary operator workbench. Hosts Projects, Offer Matrices, Dynamic Engagement, Ontology-mapped data queries, Interactive Analytics Dashboards (`/analytics/`), Computational Social Science Network Graphs (`/networks/`), Spend & Money Personalities, Simulations Lab, Runtime Console, Runtime Testing, and the Ecosystem Agent. |
-| **2** | **`ecosystem-server`**<br/>`ecosystemai/ecosystem-server` | `:3001` Core Server API<br/>`:54445` Embedded MongoDB 9.0<br/>`:27028` `mongot` Vector Search<br/>`:54321` H2O AutoML Engine | Core Java/Spring modeling, feature engineering, PlantUML/EcosystemCode generation, and central persistence engine. Runs self-contained MongoDB 9.0 replica set (`ecosystem-server:54445`), `mongot` community vector search, and H2O 3.46 AutoML for static model training. |
-| **3** | **`ecosystem-runtime-solo`**<br/>`ecosystemai/ecosystem-runtime-solo` | `:8091` Real-Time Scorer<br/>`POST /invocations`<br/>`POST /response`<br/>`POST /mcp` | Horizontally autoscaled (HPA `1..N` replicas) Java 25 low-latency scoring engine. Executes pre-score feature lookups, real-time ML/bandit convergence (Epsilon Greedy, Bayesian Probabilistic, Ecosystem Rewards, Q-Learning, Two-Tower, Spend/Money/Interaction Personality), post-score eligibility plugins, closed-loop feedback via `POST /response`, and Model Context Protocol (`POST /mcp`). |
-| **4** | **`ecosystem-campaign-management`**<br/>`ecosystemai/ecosystem-campaign-management` | `:54310` Campaign UI<br/>`:54311` Express REST/MCP API | Agentic Campaign Management platform. Plans, governs, schedules, activates, and measures multi-stage customer outreach campaigns wired directly to Workbench 2 projects and real-time runtime scoring. |
-| **5** | **`ecosystem-data-agents`**<br/>`ecosystemai/ecosystem-data-agents` | `:54325` Data Agents SPA<br/>`:54324` FastAPI / LangGraph | Autonomous LangGraph Data Analysis Agents. Runs multi-stage extraction, preparation, categorical, actuarial risk, feature engineering, personality, recommender, time-series, marketing-mix, and financial analytics across MongoDB and Trino. |
-| **6** | **`ecosystem-notebooks`**<br/>`ecosystemai/ecosystem-notebooks` | `:8010` EcoGentic Journey API<br/>`:8000` JupyterHub | Agentic conversational journey server (EcoGentic) and interactive Python data-science notebook environment connected to the shared `/data` volume and LLM gateway. |
-| **7** | **`ecosystem-custom-gpts`**<br/>`ecosystemai/ecosystem-custom-gpts` | `:54320` Specialist Agents UI<br/>`:54349` Managed Agents API | Domain-grounded specialist GPT and RAG agents with dedicated knowledge bases, custom tools, and live runtime scoring integration. |
-| **8** | **`ecosystem-domain-catalog`**<br/>`ecosystemai/ecosystem-domain-catalog` | `:8080` Catalog Service | Authoritative semantic catalog serving OWL/SKOS domain ontologies, SHACL validation shapes, and industry overlays (Telecommunications CVM, Banking, Insurance, Retail, Gaming). |
-| **9** | **`ecosystem-modeling` (`code`)**<br/>`ecosystemai/ecosystem-modeling` | `:5174` EcosystemCode & Modeling UI<br/>`GET /health` | UML & domain-driven application modeling SPA (`code.<baseDomain>`). Supports PlantUML diagramming, domain ontology alignment, and full-stack application generation (React/Vue + Node TS/Python FastAPI/Java Spring/C# .NET + MongoDB/PostgreSQL). |
-| **10** | **`ecosystem-app-builds` (`builds`)**<br/>`ecosystemai/ecosystem-app-builds` | `:9099` Supervisor API (`GET /health`)<br/>`:15100–15299` Hosted Generated Apps (`app-<port>.<baseDomain>`)<br/>`:27017` Sandbox Mongo 9.0<br/>`:5432` Sandbox Postgres 16 | Python 3.14 + Node 22 + JDK 17 + .NET 10/9/8 local hosting runtime (`builds.<baseDomain>`). Unpacks, builds, and supervises up to 100 generated full-stack applications on ports `15100–15299` backed by co-located `ecosystem-app-builds-mongo` (`mongo:9.0.8`) and `ecosystem-app-builds-postgres` (`postgres:16-alpine`) sandbox databases. |
-| **11** | **`trino`**<br/>`ecosystemai/trino` | `:8080` Distributed SQL Engine | Distributed ANSI SQL query engine pre-configured with the MongoDB connector pointing to `ecosystem-server:54445` for high-speed analytical and ontology-mapped SQL queries. |
-| **12** | **`busybox`**<br/>`busybox:1.36` | Kubernetes `initContainer` | Lightweight startup dependency gate that waits for `ecosystem-server:3001` and embedded MongoDB `ecosystem-server:54445` to accept TCP connections before dependent pods start. |
+| #      | Container / Service                                                                 | Ports & Endpoints                                                                                                                                                            | Role in the Platform                                                                                                                                                                                                                                                                                                                                                                                |
+| ------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1**  | **`ecosystem-workbench2`**<br/>`ecosystemai/ecosystem-workbench2`                   | `:5270` SPA & Networks UI<br/>`:8001` Private FastAPI<br/>`:8004` Public API Gateway<br/>`:9090` Offline Scorer                                                              | Primary operator workbench. Hosts Projects, Offer Matrices, Dynamic Engagement, Ontology-mapped data queries, Interactive Analytics Dashboards (`/analytics/`), Computational Social Science Network Graphs (`/networks/`), Spend & Money Personalities, Simulations Lab, Runtime Console, Runtime Testing, and the Ecosystem Agent.                                                                |
+| **2**  | **`ecosystem-server`**<br/>`ecosystemai/ecosystem-server`                           | `:3001` Core Server API<br/>`:54445` Embedded MongoDB 9.0.9<br/>`:27028` `mongot` Vector Search<br/>`:54321` H2O AutoML Engine                                               | Core Java/Spring modeling, feature engineering, PlantUML/EcosystemCode generation, and central persistence engine. Runs self-contained MongoDB 9.0.9 replica set (`ecosystem-server:54445`), `mongot` community vector search, and H2O 3.46 AutoML for static model training.                                                                                                                       |
+| **3**  | **`ecosystem-runtime-solo`**<br/>`ecosystemai/ecosystem-runtime-solo`               | `:8091` Real-Time Scorer<br/>`POST /invocations`<br/>`POST /response`<br/>`POST /mcp`                                                                                        | Horizontally autoscaled (HPA `1..N` replicas) Java 25 low-latency scoring engine. Executes pre-score feature lookups, real-time ML/bandit convergence (Epsilon Greedy, Bayesian Probabilistic, Ecosystem Rewards, Q-Learning, Two-Tower, Spend/Money/Interaction Personality), post-score eligibility plugins, closed-loop feedback via `POST /response`, and Model Context Protocol (`POST /mcp`). |
+| **4**  | **`ecosystem-campaign-management`**<br/>`ecosystemai/ecosystem-campaign-management` | `:54310` Campaign UI<br/>`:54311` Express REST/MCP API                                                                                                                       | Agentic Campaign Management platform. Plans, governs, schedules, activates, and measures multi-stage customer outreach campaigns wired directly to Workbench 2 projects and real-time runtime scoring.                                                                                                                                                                                              |
+| **5**  | **`ecosystem-data-agents`**<br/>`ecosystemai/ecosystem-data-agents`                 | `:54325` Data Agents SPA<br/>`:54324` FastAPI / LangGraph                                                                                                                    | Autonomous LangGraph Data Analysis Agents. Runs multi-stage extraction, preparation, categorical, actuarial risk, feature engineering, personality, recommender, time-series, marketing-mix, and financial analytics across MongoDB and Trino.                                                                                                                                                      |
+| **6**  | **`ecosystem-notebooks`**<br/>`ecosystemai/ecosystem-notebooks`                     | `:8010` EcoGentic Journey API<br/>`:8000` JupyterHub                                                                                                                         | Agentic conversational journey server (EcoGentic) and interactive Python data-science notebook environment connected to the shared `/data` volume and LLM gateway.                                                                                                                                                                                                                                  |
+| **7**  | **`ecosystem-custom-gpts`**<br/>`ecosystemai/ecosystem-custom-gpts`                 | `:54320` Specialist Agents UI<br/>`:54349` Managed Agents API                                                                                                                | Domain-grounded specialist GPT and RAG agents with dedicated knowledge bases, custom tools, and live runtime scoring integration.                                                                                                                                                                                                                                                                   |
+| **8**  | **`ecosystem-domain-catalog`**<br/>`ecosystemai/ecosystem-domain-catalog`           | `:8080` Catalog Service                                                                                                                                                      | Authoritative semantic catalog serving OWL/SKOS domain ontologies, SHACL validation shapes, and industry overlays (Telecommunications CVM, Banking, Insurance, Retail, Gaming).                                                                                                                                                                                                                     |
+| **9**  | **`ecosystem-operating-model`**<br/>`ecosystemai/ecosystem-operating-model`         | `:8766` EcosystemWork UI<br/>`GET /health`<br/>`POST /mcp`                                                                                                                   | Operating-model wall (`operating-model.<baseDomain>`). External clients reach the UI on `:8766` and the progress MCP at `POST /mcp` on that same host.                                                                                                                                                                                                                                              |
+| **10** | **`ecosystem-modeling` (`code`)**<br/>`ecosystemai/ecosystem-modeling`              | `:5174` EcosystemCode & Modeling UI<br/>`GET /health`                                                                                                                        | UML & domain-driven application modeling SPA (`code.<baseDomain>`). Supports PlantUML diagramming, domain ontology alignment, and full-stack application generation (React/Vue + Node TS/Python FastAPI/Java Spring/C# .NET + MongoDB/PostgreSQL).                                                                                                                                                  |
+| **11** | **`ecosystem-app-builds` (`builds`)**<br/>`ecosystemai/ecosystem-app-builds`        | `:9099` Supervisor API (`GET /health`)<br/>`:15100–15299` Hosted Generated Apps (`app-<port>.<baseDomain>`)<br/>`:27017` Sandbox Mongo 9.0.9<br/>`:5432` Sandbox Postgres 18 | Python 3.14 local hosting runtime (`builds.<baseDomain>`). Unpacks, builds, and supervises generated full-stack applications on ports `15100–15299` backed by co-located `ecosystem-app-builds-mongo` (`mongo:9.0.9`) and `ecosystem-app-builds-postgres` (`postgres:18-alpine`) sandbox databases.                                                                                                 |
+| **12** | **`trino`**<br/>`ecosystemai/trino`                                                 | `:8080` Distributed SQL Engine                                                                                                                                               | Distributed ANSI SQL query engine pre-configured with the MongoDB connector pointing to `ecosystem-server:54445` for high-speed analytical and ontology-mapped SQL queries.                                                                                                                                                                                                                         |
+| **13** | **`busybox`**<br/>`busybox:1.37`                                                    | Kubernetes `initContainer`                                                                                                                                                   | Lightweight startup dependency gate that waits for `ecosystem-server:3001` and embedded MongoDB `ecosystem-server:54445` to accept TCP connections before dependent pods start.                                                                                                                                                                                                                     |
 
 ---
 
@@ -7391,66 +7584,78 @@ Purpose-built for telecommunications (CVM, next-best-offer, and MVNOs), retail a
 
 Every application in **ecosystem.Ai Platform 2.0** runs at root `path: /` on its own dedicated subdomain (`https://<app>.<baseDomain>/` on Azure AKS, AWS EKS, and Google Cloud GKE, or `http://<app>.localhost/` locally). No sub-path prefixes are used, ensuring SPAs, static assets (`/assets/...`), OAuth callbacks, and API routes resolve cleanly at `/`:
 
-| Service | Subdomain Host (`<baseDomain>` = `.nip.io`, `<dnsZone>`, or `localhost`) | Pure Origin Env Var | Internal Container-to-Container DNS |
-|---|---|---|---|
-| **Workbench 2 (Operator UI & Public API)** | `workbench.<baseDomain>` (`/`, `/public/v1`) | `WORKBENCH_PUBLIC_URL`, `WORKBENCH_UI_URL`, `PUBLIC_BASE_URL` | `http://workbench2:5270`, `http://workbench2:8004/public/v1`, `http://workbench2:8001/api/v1` |
-| **Prediction Server & Modeling API** | `server.<baseDomain>` (`/`, `/api/v1/health`) | `SERVER_PUBLIC_URL`, `IP` | `http://ecosystem-server:3001`, MongoDB `ecosystem-server:54445`, H2O `http://ecosystem-server:54321` |
-| **Runtime 0.9.7 (Real-Time Scoring)** | `runtime.<baseDomain>` / `runtime1.<baseDomain>` (`/invocations`, `/response`, `/mcp`, `/ping`) | `RUNTIME_PUBLIC_URL` | `http://ecosystem-runtime-solo:8091` |
-| **Campaign Management** | `campaign.<baseDomain>` (`/`) | `CAMPAIGN_PUBLIC_URL` | `http://ecosystem-campaign:54310` |
-| **Data Analysis Agents** | `data-agents.<baseDomain>` (`/`) | `DATA_AGENTS_PUBLIC_URL` | `http://ecosystem-data-agents:54325` |
-| **EcoGentic & Notebooks** | `notebooks.<baseDomain>` (`/`) | `NOTEBOOKS_PUBLIC_URL`, `VITE_ECOGENTIC_AGENT_URL` | `http://ecosystem-notebooks:8010` |
-| **Custom GPTs / Managed Agents** | `custom-gpts.<baseDomain>` (`/`) | `CUSTOM_GPTS_PUBLIC_URL` | `http://ecosystem-custom-gpts:54320` |
-| **Domain Catalog** | `domain-catalog.<baseDomain>` (`/`, `/v1/health`) | `DOMAIN_CATALOG_PUBLIC_URL` | `http://ecosystem-domain-catalog:8080` |
-| **EcosystemCode & Modeling UI (`code`)** | `code.<baseDomain>` (`/`, `/health`) | `CODE_PUBLIC_URL`, `VITE_MAIN_SITE_URL` | `http://ecosystem-modeling:5174` |
-| **App Builds Supervisor (`builds`)** | `builds.<baseDomain>` (`/health`) + `app-15100..15299.<baseDomain>` | `BUILDS_PUBLIC_URL`, `MODELING_LOCAL_RUNTIME_URL` | `http://ecosystem-app-builds:9099` (`ecosystem-app-builds-mongo:27017`, `ecosystem-app-builds-postgres:5432`) |
-| **Trino SQL Engine** | `trino.<baseDomain>` (`/v1/info`) | — | `trino:8080` |
+| Service                                    | Subdomain Host (`<baseDomain>` = `.nip.io`, `<dnsZone>`, or `localhost`)                    | Pure Origin Env Var                                           | Internal Container-to-Container DNS                                                                           |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Workbench 2 (Operator UI & Public API)** | `workbench.<baseDomain>` (`/`, `/public/v1`)                                                    | `WORKBENCH_PUBLIC_URL`, `WORKBENCH_UI_URL`, `PUBLIC_BASE_URL` | `http://workbench2:5270`, `http://workbench2:8004/public/v1`, `http://workbench2:8001/api/v1`                 |
+| **Prediction Server & Modeling API**       | `server.<baseDomain>` (`/`, `/api/v1/health`)                                                   | `SERVER_PUBLIC_URL`, `IP`                                     | `http://ecosystem-server:3001`, MongoDB `ecosystem-server:54445`, H2O `http://ecosystem-server:54321`         |
+| **Runtime 0.9.7 (Real-Time Scoring)**      | `runtime.<baseDomain>` / `runtime1.<baseDomain>` (`/invocations`, `/response`, `/mcp`, `/ping`) | `RUNTIME_PUBLIC_URL`                                          | `http://ecosystem-runtime-solo:8091`                                                                          |
+| **Campaign Management**                    | `campaign.<baseDomain>` (`/`)                                                                   | `CAMPAIGN_PUBLIC_URL`                                         | `http://ecosystem-campaign:54310`                                                                             |
+| **Data Analysis Agents**                   | `data-agents.<baseDomain>` (`/`)                                                                | `DATA_AGENTS_PUBLIC_URL`                                      | `http://ecosystem-data-agents:54325`                                                                          |
+| **EcoGentic & Notebooks**                  | `notebooks.<baseDomain>` (`/`)                                                                  | `NOTEBOOKS_PUBLIC_URL`, `VITE_ECOGENTIC_AGENT_URL`            | `http://ecosystem-notebooks:8010`                                                                             |
+| **Custom GPTs / Managed Agents**           | `custom-gpts.<baseDomain>` (`/`)                                                                | `CUSTOM_GPTS_PUBLIC_URL`                                      | `http://ecosystem-custom-gpts:54320`                                                                          |
+| **Domain Catalog**                         | `domain-catalog.<baseDomain>` (`/`, `/v1/health`)                                               | `DOMAIN_CATALOG_PUBLIC_URL`                                   | `http://ecosystem-domain-catalog:8080`                                                                        |
+| **Operating Model**                        | `operating-model.<baseDomain>` (`/`, `/health`, `/mcp`)                                         | `OPERATING_MODEL_PUBLIC_URL`                                  | `http://ecosystem-operating-model:8766`                                                                       |
+| **EcosystemCode & Modeling UI (`code`)**   | `code.<baseDomain>` (`/`, `/health`)                                                            | `CODE_PUBLIC_URL`, `VITE_MAIN_SITE_URL`                       | `http://ecosystem-modeling:5174`                                                                              |
+| **App Builds Supervisor (`builds`)**       | `builds.<baseDomain>` (`/health`) + `app-15100..15299.<baseDomain>`                             | `BUILDS_PUBLIC_URL`, `MODELING_LOCAL_RUNTIME_URL`             | `http://ecosystem-app-builds:9099` (`ecosystem-app-builds-mongo:27017`, `ecosystem-app-builds-postgres:5432`) |
+| **Trino SQL Engine**                       | `trino.<baseDomain>` (`/v1/info`)                                                               | —                                                             | `trino:8080`                                                                                                  |
 
 ---
 
-## Operator Workbench & Container Modules — Visual Tour
+## Operator Workbench & Container Modules — Screen Clippings
 
-### 1. Workbench 2 — Unified Operator Dashboard (Project, Data, Static & Dynamic Models)
-Central launchpad across all 523+ configurations: Projects, Network Selector, Offer Matrix, Contacts, Channels, Ontology, Data Management, Files, Data Connections, Prompt Enrichment, Static Model Frames/Predictions, and Dynamic Engagement.
+These screen clippings are the current `me.ecosystem.ai` captures used on the marketplace listings.
+
+### 1. Workbench 2 — Unified Operator Dashboard
+
+Central launchpad across Projects, Network Selector, Offer Matrix, Contacts, Channels, Ontology, Data Management, Static Models, and Dynamic Engagement.
 
 ![Workbench 2 Operator Dashboard](/images/marketplace/01-workbench-dashboard-project-data-models.png)
 
 ### 2. Workbench 2 — Solutions, Deployment & Development Hub
-Guided solution workflows for Spend & Money Personalities, Interaction Personality, Sentimental Equilibrium, Two-Tower Recommender, and LoRA Recommender alongside Runtime Console, Runtime Testing, Simulation, MLRun, Responder API Config, Custom Forms, and Notebooks.
+
+Guided workflows for Spend & Money Personalities, Interaction Personality, Sentimental Equilibrium, Two-Tower, LoRA, Runtime Console, Runtime Testing, Simulation, MLRun, and Notebooks.
 
 ![Workbench 2 Solutions Deployment and Development Hub](/images/marketplace/02-workbench-solutions-deployment-development.png)
 
 ### 3. AI Project Generation & Architecture Planner
-Describe your business goal in natural language — the Ecosystem Agent proposes the complete project configuration, linking feature store lookups, static/dynamic/generative models, offer matrices, and network of recommenders.
+
+Natural-language project generator linking feature store lookups, static/dynamic/generative models, offer matrices, and network of recommenders.
 
 ![AI Project Generation and Architecture Planner](/images/marketplace/03-generate-project-agent-plan.png)
 
 ### 4. Interactive Project Setup & Configuration Notebooks
-Inspect, rerun, and patch live project configurations, deployment steps, pre/post-score Java plugins (`DefaultPreScore.java`, `PlatformDynamicEngagement.java`, `DefaultReward.java`), dynamic engagements, and offer matrices directly from Workbench Notebooks.
+
+Inspect, rerun, and patch live project configurations, deployment plugins, dynamic engagements, and offer matrices directly from Workbench Notebooks.
 
 ![Interactive Project Setup Notebook](/images/marketplace/04-project-setup-interactive-notebook.png)
 
 ### 5. Agentic Campaign Process Flow Designer
-Design and govern multi-stage customer outreach and decisioning pipelines on an interactive process canvas (e.g., `Load bank customers` → `Spend Personality 0.09.9` → `Dynamic message recommender`) with built-in GDPR/CASL/CAN-SPAM compliance controls.
+
+Visual multi-stage campaign pipeline (`Load bank customers` → `Spend Personality 0.09.9` → `Dynamic message recommender`) with built-in GDPR/CASL/CAN-SPAM compliance controls.
 
 ![Agentic Campaign Process Flow Designer](/images/marketplace/05-campaign-process-flow-designer.png)
 
 ### 6. Domain Ontology Hierarchy & Systems-of-Record Mapping
-Explore governed OWL/SKOS/SHACL domain ontologies (`CRM`, `CVM`, `Banking`, `Insurance`, `Retail`, `Gaming`), subclass/alignment graphs, and physical table/collection mappings (`owl:equivalentClass`) in `ecosystem-domain-catalog`.
+
+Interactive OWL/SKOS/SHACL ontology hierarchy (`CRM — Customer Relationship Management`) showing class alignments and physical table/collection mappings (`owl:equivalentClass`).
 
 ![Domain Ontology Hierarchy and Systems-of-Record Mapping](/images/marketplace/06-domain-ontology-hierarchy-graph.png)
 
 ### 7. Custom GPTs & Domain-Grounded Managed Agents
-Interact with specialist RAG and domain-grounded managed agents (such as `AI Posture Archetypes`) backed by custom knowledge bases and live runtime context.
+
+Specialist RAG and domain-grounded managed agents (`AI Posture Archetypes`) backed by custom knowledge bases and live runtime context.
 
 ![Custom GPTs and Managed Agents](/images/marketplace/07-custom-gpts-managed-agents.png)
 
 ### 8. Spend & Money Personality Behavioral Drift Analytics (`/analytics/`)
-Track customer personality archetypes (`Intentional`, `Industrious`, `Experiential`, `Enthusiastic`), behavioral drift magnitude, label/trait transitions, and biggest movers across time windows.
+
+Multi-dashlet behavioral analytics tracking customer personality archetypes, drift magnitude, label/trait transitions, and biggest movers.
 
 ![Spend and Money Personality Analytics](/images/marketplace/08-spend-money-personality-analytics.png)
 
 ### 9. Computational Social Science Network Graph Analysis (`/networks/`)
-Run PageRank, Betweenness/Closeness/Degree/Eigenvector/Katz centrality, and Louvain community detection over customer segments, credit bureau bands, and runtime interaction topologies.
+
+Interactive network graph topology explorer running PageRank, centrality measures, and Louvain community detection over customer credit segments and score transitions.
 
 ![Computational Social Science Network Graph Analysis](/images/marketplace/09-computational-social-science-network-graph.png)
 
@@ -12412,7 +12617,7 @@ Summary: AWS Spend Personality
 
 This guide will walk you through the process of setting up the ecosystem.Ai Spend Personality in AWS.
 
-Spend Personality is built directly into **ecosystem.Ai Platform 2.0** (`ecosystem-workbench2` and `ecosystem-runtime-solo`). Deploy the unified platform on Amazon EKS via the [AWS Marketplace Guide](/docs/marketplace/aws) (see also the [Visual Tour & 10-Container Architecture Guide](/docs/marketplace/visual-tour)).
+Spend Personality is built directly into **ecosystem.Ai Platform 2.0** (`ecosystem-workbench2` and `ecosystem-runtime-solo`). Deploy the unified platform on Amazon EKS via the [AWS Marketplace Guide](/docs/marketplace/aws) (see also the [Visual Tour & 13-Container Architecture Guide](/docs/marketplace/visual-tour)).
 
 ### Step 1: Search for the Spend Personality App in Marketplace
 - Go to the AWS Marketplace and search for the ecosystem.Ai Spend Personality app.
@@ -12469,7 +12674,7 @@ Summary: Azure Spend Personality
 
 This guide will walk you through the process of setting up the ecosystem.Ai Spend Personality in Azure.
 
-Spend Personality is built directly into **ecosystem.Ai Platform 2.0** (`ecosystem-workbench2` and `ecosystem-runtime-solo`). Deploy the unified platform on Azure Kubernetes Service (AKS) via the [Azure Marketplace Guide](/docs/marketplace/azure) (see also the [Visual Tour & 10-Container Architecture Guide](/docs/marketplace/visual-tour)).
+Spend Personality is built directly into **ecosystem.Ai Platform 2.0** (`ecosystem-workbench2` and `ecosystem-runtime-solo`). Deploy the unified platform on Azure Kubernetes Service (AKS) via the [Azure Marketplace Guide](/docs/marketplace/azure) (see also the [Visual Tour & 13-Container Architecture Guide](/docs/marketplace/visual-tour)).
 
 ### Step 1: Search for the Spend Personality App in Marketplace
 - Go to the Azure Marketplace and search for the ecosystem.Ai Spend Personality app.
@@ -15966,7 +16171,7 @@ The YAML file is a Docker Compose configuration file which defines multiple Dock
 
 - [`ecosystem-grafana`](https://hub.docker.com/r/ecosystemai/ecosystem-grafana): This service runs the `ecosystemai/ecosystem-grafana:arm64` Docker image. Grafana is a tool for visualizing data, and this service exposes port 3000.
 
-- **Optional Platform 2.0 images (not in this compose file):** [`ecosystemai/ecosystem-modeling`](https://hub.docker.com/r/ecosystemai/ecosystem-modeling) (EcosystemCode & Modeling UI, port `5174`) and [`ecosystemai/ecosystem-app-builds`](https://hub.docker.com/r/ecosystemai/ecosystem-app-builds) (App Builds supervisor, port `9099`) are published on Docker Hub with tags `latest` (arm64) and `amd64`. The marketplace stacks run them as `code.<baseDomain>` and `builds.<baseDomain>`. See the [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour).
+- **Optional Platform 2.0 images (not in this compose file):** [`ecosystemai/ecosystem-modeling`](https://hub.docker.com/r/ecosystemai/ecosystem-modeling) (EcosystemCode & Modeling UI, port `5174`) and [`ecosystemai/ecosystem-app-builds`](https://hub.docker.com/r/ecosystemai/ecosystem-app-builds) (App Builds supervisor, port `9099`) are published on Docker Hub with tags `latest` (arm64) and `amd64`. The marketplace stacks run them as `code.<baseDomain>` and `builds.<baseDomain>`. See the [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour).
 
 All services use the environment variable `ECOSYSTEM_API_KEY`, which has to be provided when you start the Docker Compose stack. Other environment variables are contextual to each service.
 
@@ -16296,7 +16501,7 @@ Compose detail: [Docker Compose](/docs/quick_start/docker). OpenShift: [OpenShif
 
 ## Step 2. Log in
 
-Open Workbench on port **5270** (local) or your Workbench URL (Marketplace). A local Docker Compose install starts with `admin@ecosystem.ai` / `password`; change it immediately. Platform 2.0 installs use the initial admin password you set at install. Then follow [Post Install](/docs/quick_start/post_install) to set up Notebooks and Grafana.
+Open Workbench on port **5270** (local) or your Workbench URL (Marketplace). Docker Compose and Platform 2.0 Marketplace installs start with `admin@ecosystem.ai` / `password`; change it immediately. Marketplace install forms do not ask for an admin password. After login, set the LLM key and API keys in Workbench. Then follow [Post Install](/docs/quick_start/post_install) and [After Install — Keys and Login](/docs/marketplace/after-install).
 
 ## Step 3. Create a project and push a deployment
 
@@ -16429,7 +16634,7 @@ Summary: Install ecosystem.Ai Platform 2.0 on Kubernetes with Helm or Kustomize 
 
 MongoDB 9.0 is embedded in the Prediction Server. Every other application uses `ecosystem-server:54445`. Do not deploy a second MongoDB for this release. Set `MONGO_RS_HOST=ecosystem-server:54445` and leave `NO_MONGODB` unset on the server container so the replica set starts. Runtime sets `NO_MONGODB=true` because it does not host the database.
 
-Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). License key, initial admin password, and Cloud LLM settings are injected before the pods start.
+Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). Install forms do not ask for a license key or an admin password. After the apps are running, sign in to Workbench and set the LLM key, API keys, and license. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 After the ingress is ready, each service runs at root `/` on its own dedicated subdomain (`<app>.<baseDomain>`):
 
@@ -16440,7 +16645,7 @@ After the ingress is ready, each service runs at root `/` on its own dedicated s
 - Learn: `POST https://runtime.<baseDomain>/response` using that recommendation’s `uuid` and `offer_name`
 - MCP: `POST https://runtime.<baseDomain>/mcp`
 
-Marketplace install steps: [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
+Marketplace install steps: [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
 
 The manifests below are component examples for a local cluster such as Minikube. For Platform 2.0 (app version 2.0.1), use the `ecosystem-platform` Helm chart for your cloud instead of assembling these samples by hand. Chart versions and image tags: [Versions & Images](/docs/quick_start/versions).
 
@@ -17797,7 +18002,7 @@ After login, open the [Runtime Dashboard](/docs/runtime/dashboard) (Runtime **80
 
 ### Step 1. Log in to the App Workbench
 
-The default username and password for a local Docker Compose install is `admin@ecosystem.ai` and `password`. Change the password immediately after install. Platform 2.0 Marketplace and Helm installs use `admin@ecosystem.ai` with the initial admin password you set at install. See [First login](/docs/quick_start/versions#first-login).
+The default username and password is `admin@ecosystem.ai` and `password` for Docker Compose and for Platform 2.0 Marketplace and Helm installs. Change the password immediately after install. Marketplace install forms do not ask for an admin password. After login, set the LLM key in **Administration → Generative Model** and create API keys in **Administration → API Keys**. See [First login](/docs/quick_start/versions#first-login) and [After Install — Keys and Login](/docs/marketplace/after-install).
 
 If a Workbench API call returns **401** or **403**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue.
 
@@ -17854,16 +18059,18 @@ Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and AR
 
 Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
 
-**Last checked:** Values were checked on 18 December 2026 against the install repository [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub, the platform Helm charts, and the Workbench release manifest.
+**Last checked:** Values were checked on 18 December 2026 against the install repository
+  [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub,
+  the platform Helm charts, and the Workbench release manifest.
 
 ## Current release
 
-| Component | Version | Notes |
-| --- | --- | --- |
-| **Workbench** | **2.0.3** | Operator UI and Workbench API |
-| **Runtime** | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP |
-| **Server** | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
-| **Notebooks** | **0.3** | Processing and generative workers |
+| Component     | Version     | Notes                                                              |
+| ------------- | ----------- | ------------------------------------------------------------------ |
+| **Workbench** | **2.0.3**   | Operator UI and Workbench API                                      |
+| **Runtime**   | **0.9.7.0** | Java 25 scoring engine: `/invocations`, `/response`, builtin MCP   |
+| **Server**    | **0.7.9.0** | Modeling, corpora, push to Runtime; embeds MongoDB on port `54445` |
+| **Notebooks** | **0.3**     | Processing and generative workers                                  |
 
 Release notes: [Changelog](/changelog).
 
@@ -17871,24 +18078,24 @@ Release notes: [Changelog](/changelog).
 
 The [install repository](https://github.com/ecogenetic/ecosystem) has one folder per platform: `docker-x86`, `docker-windows` and `docker-arm`. The x86 and Windows files use the `latest` tags (Workbench: `amd64`); the ARM64 file uses the `arm64` tags (Workbench: `latest`). Workbench 2 is `ecosystem-workbench2`.
 
-| Service | x86 / Windows image | ARM64 image | Host ports |
-| --- | --- | --- | --- |
-| Workbench | `ecosystemai/ecosystem-workbench2:amd64` | `ecosystemai/ecosystem-workbench2:latest` | `5270` |
-| Server (with MongoDB) | `ecosystemai/ecosystem-server:latest` | `ecosystemai/ecosystem-server:arm64` | `3001`, `54445`, `54321` |
-| Runtime | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
-| Notebooks | `ecosystemai/ecosystem-notebooks:latest` | `ecosystemai/ecosystem-notebooks:arm64` | `5111` (→ 8000), `8010` |
-| Grafana | `ecosystemai/ecosystem-grafana:latest` | `ecosystemai/ecosystem-grafana:arm64` | `3000` |
-| Manager | `ecosystemai/ecosystem-manager` | `ecosystemai/ecosystem-manager` | — |
+| Service               | x86 / Windows image                         | ARM64 image                                | Host ports                                           |
+| --------------------- | ------------------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| Workbench             | `ecosystemai/ecosystem-workbench2:amd64`    | `ecosystemai/ecosystem-workbench2:latest`  | `5270`                                               |
+| Server (with MongoDB) | `ecosystemai/ecosystem-server:latest`       | `ecosystemai/ecosystem-server:arm64`       | `3001`, `54445`, `54321`                             |
+| Runtime               | `ecosystemai/ecosystem-runtime-solo:latest` | `ecosystemai/ecosystem-runtime-solo:arm64` | `8091`–`8093` (x86 / Windows), `8091`–`8097` (ARM64) |
+| Notebooks             | `ecosystemai/ecosystem-notebooks:latest`    | `ecosystemai/ecosystem-notebooks:arm64`    | `5111` (→ 8000), `8010`                              |
+| Grafana               | `ecosystemai/ecosystem-grafana:latest`      | `ecosystemai/ecosystem-grafana:arm64`      | `3000`                                               |
+| Manager               | `ecosystemai/ecosystem-manager`             | `ecosystemai/ecosystem-manager`            | —                                                    |
 
 Environment variables for these files: [Docker Compose → Environment variables](/docs/quick_start/docker#environment-variables).
 
 ### Runtime image tags
 
-| Tag | Architecture | Version |
-| --- | --- | --- |
-| `latest` | amd64 | 0.9.7.0 (same image as `0.9.7.0`) |
-| `arm64` | arm64 | 0.9.7.0 (same image as `0.9.7.0-arm`) |
-| `0.9.7.0` / `0.9.7.0-arm` | amd64 / arm64 | Pinned 0.9.7.0 |
+| Tag                        | Architecture  | Version                                         |
+| -------------------------- | ------------- | ----------------------------------------------- |
+| `latest`                   | amd64         | 0.9.7.0 (same image as `0.9.7.0`)               |
+| `arm64`                    | arm64         | 0.9.7.0 (same image as `0.9.7.0-arm`)           |
+| `0.9.7.0` / `0.9.7.0-arm`  | amd64 / arm64 | Pinned 0.9.7.0                                  |
 | `097-latest` / `097-arm64` | amd64 / arm64 | 0.9.7 line, rebuilt more recently than `latest` |
 
 Pin a version tag (for example `0.9.7.0`) in production so a re-pushed `latest` does not change a running deployment.
@@ -17899,22 +18106,22 @@ Legacy tags: `0.9.5.0` and `0.9.5.0-arm` are legacy Runtime tags. Do not use the
 
 **ecosystem.Ai Platform 2.0** is application version **2.0.1**. Each cloud publishes its own chart version:
 
-| Target | Chart | Chart version | App version |
-| --- | --- | --- | --- |
-| AWS EKS | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | Set by the Marketplace listing | 2.0.1 |
-| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform` | **2.0.7** | 2.0.1 |
-| Azure AKS | Installed by the Azure Marketplace application | — | 2.0.1 |
+| Target           | Chart                                                                                           | Chart version | App version |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| AWS EKS          | [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) | **2.0.31**    | 2.0.1       |
+| Google Cloud GKE | `oci://gcr.io/ecogenetic-public/ecosystemai-platform-2/chart/ecosystem-platform`                | **2.0.8**     | 2.0.1       |
+| Azure AKS        | Installed by the Azure Marketplace application                                                  | —             | 2.0.1       |
 
 Install steps: [AWS](/docs/marketplace/aws), [Google Cloud](/docs/marketplace/gcp), [Azure](/docs/marketplace/azure), and [Kubernetes](/docs/quick_start/kubernetes) for local clusters.
 
-Data services bundled with the AWS chart: MongoDB `9.0.8` (App Builds sandbox), PostgreSQL `16-alpine`, nginx `1.31.10-alpine`. The platform's main MongoDB is embedded in the Server (`ecosystem-server:54445`); do not deploy a second MongoDB for it.
+Data services bundled with the AWS chart: MongoDB `9.0.9` (App Builds sandbox), PostgreSQL `18-alpine`, nginx `1.31.11-alpine`. The platform's main MongoDB is embedded in the Server (`ecosystem-server:54445`); do not deploy a second MongoDB for it.
 
 ## First login
 
-| Install | Username | Password |
-| --- | --- | --- |
+| Install                                    | Username             | Password                           |
+| ------------------------------------------ | -------------------- | ---------------------------------- |
 | Docker Compose from the install repository | `admin@ecosystem.ai` | `password` — change it immediately |
-| Platform 2.0 (Marketplace, Helm) | `admin@ecosystem.ai` | The initial admin password you set at install (`global.initialAdminPassword` or the Marketplace **Initial Admin Password** field) |
+| Platform 2.0 (Marketplace, Helm)           | `admin@ecosystem.ai` | `password` — change it immediately |
 
 See [Post Install](/docs/quick_start/post_install).
 

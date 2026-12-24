@@ -5,21 +5,63 @@ description: Deploy ecosystem.Ai Platform 2.0 on Amazon Elastic Kubernetes Servi
 
 # AWS Marketplace (Amazon EKS)
 
-**ecosystem.Ai Platform 2.0** (`prod-4nh6hedmim7vq`) is a multi-architecture (`ARM64` AWS Graviton & `AMD64` x86_64) **Container Product** on AWS Marketplace that deploys the complete platform into **Amazon EKS** using either our **1-Click AWS CloudFormation UI Installer** (zero CLI required) or standard **Helm** chart installation.
+**ecosystem.Ai Platform 2.0** (`prod-4nh6hedmim7vq`) is a multi-architecture (`ARM64` AWS Graviton & `AMD64` x86_64) listing on AWS Marketplace. The current public release is **2.0.17**, which installs Helm chart **2.0.31** into **Amazon EKS**. Install from the Marketplace UI, with the **1-Click AWS CloudFormation UI Installer**, or with the Helm commands on the Launch page.
 
 - **AWS Marketplace Product Page:** [https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau)
 - **AWS Marketplace Launch Page:** [https://aws.amazon.com/marketplace/launch?productId=prod-4nh6hedmim7vq](https://aws.amazon.com/marketplace/launch?productId=prod-4nh6hedmim7vq)
-- **1-Click AWS CloudFormation Browser UI Installer (Zero CLI):** [Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home#/stacks/create/review?templateURL=https://ecosystempredictors.s3.af-south-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)
-- **Visual Tour & 13-Container Architecture Guide:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
+- **1-Click AWS CloudFormation Browser UI Installer (Zero CLI):** [Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https://ecosystempredictors-marketplace-use1.s3.us-east-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)
+- **Visual Tour, approach, and screen clippings:** [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour)
 - **Marketplace Terms:** [Marketplace Terms](/docs/marketplace/terms)
+
+---
+
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+Operator screen clippings for Workbench 2, project generation, campaigns, ontology, Custom GPTs, personality analytics, and network graphs are on the [Visual Tour](/docs/marketplace/visual-tour). The install screens below are the current AWS Marketplace UI.
+
+---
+
+## Install from the AWS Marketplace UI
+
+The listing is public. Open the product page, click **View purchase options**, subscribe if AWS asks, then continue to Launch.
+
+![AWS Marketplace product page for ecosystem.Ai Platform 2.0](/images/marketplace/aws-install/01-product-page.png)
+
+On **Usage**, select **Helm chart** and version **2.0.17 - latest**. The release notes name Helm chart 2.0.31, Kubernetes 1.37, and default LLM `gpt-6-luna`.
+
+![Usage tab with Helm chart version 2.0.17 latest](/images/marketplace/aws-install/02-usage-helm-2.0.17.png)
+
+Usage instructions on that tab include the CloudFormation installer URL in `us-east-1` and the Helm path for an existing EKS cluster.
+
+![Usage instructions with the us-east-1 CloudFormation installer URL](/images/marketplace/aws-install/03-usage-instructions.png)
+
+On Launch, choose **EKS**.
+
+![Launch setup with ECS and EKS service choices](/images/marketplace/aws-install/04-launch-setup.png)
+
+Then choose **Helm chart** and version **2.0.17 (latest, stable)**. Launch then shows the vendor instructions, including the CloudFormation installer and Helm install path.
+
+![Launch page with EKS, Helm chart, and version 2.0.17](/images/marketplace/aws-install/05-launch-helm-2.0.17.png)
+
+Expand **General launch instructions** for the Marketplace Helm commands. Chart pull uses `--version 2.0.31`. Expand **Pull container images and Helm charts** for the ECR login and image list.
+
+![Launch vendor instructions and Helm chart pull for version 2.0.31](/images/marketplace/aws-install/06-launch-helm-instructions.png)
 
 ---
 
 ## Option A: 1-Click Browser UI Install via AWS CloudFormation (Zero CLI)
 
-The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or reuses your AWS landing zone and automatically installs the umbrella Helm chart into your EKS cluster:
+The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or reuses your AWS landing zone in **us-east-1** and automatically installs the umbrella Helm chart into your EKS cluster.
 
-1. Click **[Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home#/stacks/create/review?templateURL=https://ecosystempredictors.s3.af-south-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)**.
+1. Click **[Launch CloudFormation Stack](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https://ecosystempredictors-marketplace-use1.s3.us-east-1.amazonaws.com/marketplace/2.0.1/aws-eks-cloudformation-2.0.1.yaml&stackName=ecosystem-platform)**. Confirm the console region is **United States (N. Virginia)** / `us-east-1`.
 2. **Install options**: The form does not ask for a license key, an admin password, or an embedded MongoDB password. Optionally set `ExternalMongodbUri`. Optional LLM defaults are `LlmProvider = openai` and `LlmModel = gpt-6-luna`. After the stack is running, sign in as `admin@ecosystem.ai` with the default password and set the LLM key, API keys, and license in Workbench. See [After Install — Keys and Login](/docs/marketplace/after-install). The runtime starts with the built-in evaluation key. The modeling server runs 48 hours of license grace, then stays read-only until a license is added in Workbench. To get a trial license or a usage license, contact sales at [sales@ecosystem.ai](mailto:sales@ecosystem.ai) or use the [contact form](https://ecosystem.ai/contact).
 3. **Kubernetes 1.37, Architecture & Sizing**: `EksKubernetesVersion` defaults to **`1.37`**. Choose `NodeArchitecture` (`arm64` Graviton or `amd64` x86_64), instance type (e.g., `m7g.2xlarge`), and Runtime HPA max replicas.
 4. **Create New or Reuse Existing Infrastructure**:
@@ -28,11 +70,15 @@ The CloudFormation installer (`aws-eks-cloudformation-2.0.1.yaml`) provisions or
    - Set `CustomDomainName` (e.g., `ai.mycompany.com` or `<ALB_IP>.nip.io`) and optional `AcmCertificateArn`.
 6. Click **Create stack**.
 
+![CloudFormation Quick create stack in us-east-1 with the Marketplace template URL](/images/marketplace/aws-install/07-cloudformation-quick-create.png)
+
+![CloudFormation parameters for LLM defaults, Kubernetes 1.37, and NodeArchitecture](/images/marketplace/aws-install/08-cloudformation-parameters.png)
+
 ---
 
 ## Option B: Install into an Existing Amazon EKS Cluster via Helm
 
-Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing and use the chart version it publishes for your subscription.
+Start from the [ecosystem.Ai on AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-v3nxr6ziemwau) listing, subscribe, and use Helm chart **2.0.31** from release **2.0.17**. Chart versions: [Versions & Images](/docs/quick_start/versions).
 
 ```bash
 # 1. Authenticate Helm to AWS Marketplace ECR
@@ -42,12 +88,31 @@ aws ecr get-login-password --region us-east-1 | \
 # 2. Install ecosystem.Ai Platform 2.0 (ARM64 default; add --set global.arch=amd64 or -f values-amd64.yaml on x86_64 nodes)
 helm upgrade --install ecosystem \
   oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform \
-  --version 2.0.29 \
+  --version 2.0.31 \
   --namespace ecosystem --create-namespace \
   --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>"
 ```
 
-After the release is running, sign in to Workbench and set the LLM provider, model, and API key in **Administration → Generative Model**. See [After Install — Keys and Login](/docs/marketplace/after-install).
+The Marketplace Launch page also publishes the equivalent pull-and-install sequence:
+
+```bash
+aws ecr get-login-password --region us-east-1 | \
+  helm registry login --username AWS --password-stdin 709825985650.dkr.ecr.us-east-1.amazonaws.com
+
+mkdir awsmp-chart && cd awsmp-chart
+helm pull oci://709825985650.dkr.ecr.us-east-1.amazonaws.com/ecosystem-ai/ecosystem-platform --version 2.0.31
+tar xf $(pwd)/* && find $(pwd) -maxdepth 1 -type f -delete
+
+helm install ecosystem \
+  --namespace ecosystem ./* \
+  --set global.sharedPvcName=shared-data \
+  --set-string global.ingress.baseDomain="<YOUR_BASE_DOMAIN>" \
+  --set global.llm.provider=openai \
+  --set global.llm.model=gpt-6-luna \
+  --set global.existingSecretName=ecosystem-secrets
+```
+
+After the release is running, sign in to Workbench and set the LLM provider, model, and API key in **Administration → Generative Model**. See [After Install — Keys and Login](/docs/marketplace/after-install). Score with `POST /invocations` (`params` is a JSON string) and send the outcome to `POST /response`.
 
 ---
 
