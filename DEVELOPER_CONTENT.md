@@ -2,7 +2,7 @@
 
 This file consolidates the ecosystem.Ai developer documentation for search indexing, LLM RAG, and offline reference. Content is derived from the published docs at https://developer.ecosystem.ai. MDX frontmatter, imports, and presentation components have been removed; technical prose, code, tables, and structure are preserved.
 
-Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
+Corpus: 286 documents. Regenerate with `python3.14 scripts/generate_developer_content.py`.
 
 ## Document index
 
@@ -63,6 +63,7 @@ Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Agents](#docs-configuration-workbench-apis-agents) — `docs/configuration/workbench_apis/agents.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/agents
 - [Public APIs, Agents & MCP](#docs-configuration-workbench-apis-index) — `docs/configuration/workbench_apis/index.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis
 - [API Keys](#docs-configuration-workbench-apis-keys) — `docs/configuration/workbench_apis/keys.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/keys
+- [License status](#docs-configuration-workbench-apis-license) — `docs/configuration/workbench_apis/license.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/license
 - [MCP](#docs-configuration-workbench-apis-mcp) — `docs/configuration/workbench_apis/mcp.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/mcp
 - [Private APIs](#docs-configuration-workbench-apis-private) — `docs/configuration/workbench_apis/private.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/private
 - [Public APIs](#docs-configuration-workbench-apis-public) — `docs/configuration/workbench_apis/public.mdx` — https://developer.ecosystem.ai/docs/configuration/workbench_apis/public
@@ -222,6 +223,7 @@ Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Pre-Score Lookup Plugin](#docs-runtime-prepredict-prescorelookup) — `docs/runtime/prepredict/prescorelookup.mdx` — https://developer.ecosystem.ai/docs/runtime/prepredict/prescorelookup
 - [Runtime release history](#docs-runtime-runtimeversion) — `docs/runtime/runtimeversion.mdx` — https://developer.ecosystem.ai/docs/runtime/runtimeversion
 - [Campaign Testing](#docs-runtime-testing) — `docs/runtime/testing.mdx` — https://developer.ecosystem.ai/docs/runtime/testing
+- [Behavioral Analyst](#docs-user-guides-behavioral-analyst) — `docs/user_guides/behavioral_analyst.mdx` — https://developer.ecosystem.ai/docs/user_guides/behavioral_analyst
 - [Campaign delivery](#docs-user-guides-campaigns-index) — `docs/user_guides/campaigns/index.mdx` — https://developer.ecosystem.ai/docs/user_guides/campaigns
 - [Deployment](#docs-user-guides-dynamic-deployment) — `docs/user_guides/dynamic/deployment.mdx` — https://developer.ecosystem.ai/docs/user_guides/dynamic/deployment
 - [Manage Files & Feature Engineering](#docs-user-guides-dynamic-files-features) — `docs/user_guides/dynamic/files_features.mdx` — https://developer.ecosystem.ai/docs/user_guides/dynamic/files_features
@@ -279,6 +281,7 @@ Corpus: 283 documents. Regenerate with `python3.14 scripts/generate_developer_co
 - [Workbench 2.0.3 (build 3536)](#changelog-workbench-2-0-3-build-3536) — `changelog/workbench-2.0.3-build-3536.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3536
 - [Workbench 2.0.3 (build 3590)](#changelog-workbench-2-0-3-build-3590) — `changelog/workbench-2.0.3-build-3590.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3590
 - [Workbench 2.0.3 (build 3607)](#changelog-workbench-2-0-3-build-3607) — `changelog/workbench-2.0.3-build-3607.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3607
+- [Workbench 2.0.3 (build 3793)](#changelog-workbench-2-0-3-build-3793) — `changelog/workbench-2.0.3-build-3793.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3793
 - [Workbench 2.0.3 (build 3216)](#changelog-workbench-2-0-3) — `changelog/workbench-2.0.3.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0.3
 - [Workbench 2.0](#changelog-workbench-2-0) — `changelog/workbench-2.0.mdx` — https://developer.ecosystem.ai/changelog/workbench-2.0
 - [Three essential steps to detect customer happiness](#blog-2024-06-29-happiness) — `blog/2024-06-29_happiness.mdx` — https://developer.ecosystem.ai/blog/2024-06-29_happiness
@@ -2721,7 +2724,7 @@ Summary: Enrichment Processes
 Enrichment options are used to perform feature engineering related actions.
 ![image](/images/configuration/data/enrichments.png)
 
-Open them from **Data → Enrichment Modules** in the Workbench sidebar (`/data/enrich`). The built-in modules, saved Mongo pipelines, and saved Python scripts are all created and run on that screen. It is separate from **Prompt Enrichment**. When a saved pipeline or script is open, the [Ecosystem Agent](/docs/configuration/workbench_apis/agents#ecosystem-agent-assistant) can review and explain it.
+Open them from **Data → Enrichment Modules** in the Workbench sidebar (`/data/enrich`). The built-in modules, saved Mongo pipelines, and saved Python scripts are all created and run on that screen. It is separate from **Prompt Enrichment** (`/prompt-enrichment`). Prompt Enrichment substitutes any `{{variable}}` that matches a source field, including dotted paths such as `{{traits.spend_personality}}`. `{{text}}` remains the selected source text. See [Behavioral Analyst](/docs/user_guides/behavioral_analyst#prompt-enrichment-source-fields). When a saved pipeline or script is open, the [Ecosystem Agent](/docs/configuration/workbench_apis/agents#ecosystem-agent-assistant) can review and explain it.
 
 ## Data Cleaning
 - **Zero Fill**: Fill column with zero if empty, use =force for double convert.
@@ -4445,6 +4448,18 @@ Summary: Generative Models
 
 Generative models are a class of models that generate data. They are used in a variety of applications, including image generation, text generation, and data augmentation. Generative models are typically trained on a large dataset and learn to generate new data that is similar to the training data. This page provides an overview of generative models and how they can be used in ecosystem.Ai.
 
+## Current provider defaults
+
+When a saved Generative Model or environment default names one of these families, use the current id for that tier:
+
+| Provider | Fast | Standard | Reasoning |
+| --- | --- | --- | --- |
+| Anthropic | `claude-haiku-5-5` | `claude-sonnet-5-5` | `claude-opus-5-5` |
+| OpenAI | `gpt-6-luna` | `gpt-6.2-sol` | `gpt-6.3-astra` |
+| Bedrock Qwen coder | `qwen.qwen3-coder-next` | `qwen.qwen3-coder-next` | `qwen.qwen3-coder-next` |
+
+On Bedrock, GPT-6.3 Astra uses the global inference id `global.openai.gpt-6.3-astra`. Gemini, Vertex AI, and Ollama keep their own defaults. See [Language Chat Models](/docs/workers/generative).
+
 ## Custom OpenAI-Compatible Model Gateways
 
 ecosystem-server and Workbench2 can route generative model calls through a client-owned OpenAI-compatible gateway. Configure the model connection on the server side so browser and Workbench callers do not send upstream LLM secrets.
@@ -5957,9 +5972,10 @@ Create public credentials with an owner (user, service account, organization, or
 ## Pages in this section
 
 - [Active Directory & SSO](/docs/configuration/workbench_apis/active_directory) — Microsoft Entra ID (Azure AD) OIDC, On-Premises AD (LDAP/LDAPS), corporate Auto-SSO, and group-to-role mapping
-- [API Keys](/docs/configuration/workbench_apis/keys) — issue, rotate, revoke
+- [API Keys](/docs/configuration/workbench_apis/keys) — issue, rotate, revoke, and MCP tool scoping
 - [Public APIs](/docs/configuration/workbench_apis/public) — gateway routes and scopes
 - [Private APIs](/docs/configuration/workbench_apis/private) — `:8001/api/v1` routers
+- [License status](/docs/configuration/workbench_apis/license) — grace, read-only writes, and admin install
 - [Agents](/docs/configuration/workbench_apis/agents) — product catalog and Ecosystem Agent
 - [MCP](/docs/configuration/workbench_apis/mcp) — Workbench vs Runtime vs sidecar
 
@@ -5978,7 +5994,9 @@ Summary: Issue Workbench public API credentials and private ecosystem JWTs from 
 Admins manage credentials at **Administration → API Keys**. The page has two access modes:
 
 1. **Public API Access** — scoped keys for the public gateway and HTTP MCP
-2. **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services
+2. **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services, listed as **User keys**
+
+Each mode shows a table first. **New** or a row click opens that key in an editor. **Back to List** returns to the table. Secrets stay off the list.
 
 ![Create Public Credential — name, owner, expiry, scopes](/images/configuration/api-keys-public.png)
 
@@ -5990,8 +6008,10 @@ Use this tab for notebooks, partner apps, Campaign Management, and MCP clients t
 
 | Sub-tab | What it shows |
 | --- | --- |
-| **Credentials** | Issued keys: name, owner, status (`active` / `revoked` / `expired`), internal key, last used, copy/rotate/revoke |
+| **Credentials** | Issued keys: name, secret prefix, owner, status (`active` / `revoked` / `expired`), internal key, last used. The full secret is not on this list |
 | **Public APIs** | Live catalog from `GET /api/v1/admin/public-api-credentials/catalog`. **Accessible** / **Locked** badges follow the scopes on the selected credential |
+
+Open a row to edit that credential, rotate or revoke it, or reveal the secret. Copy, rotate, and revoke live on the editor.
 
 ### Create Public Credential
 
@@ -6005,9 +6025,10 @@ Use this tab for notebooks, partner apps, Campaign Management, and MCP clients t
 | Owner ID / name / email | Who owns the key. `created_by` stays the acting admin |
 | Expires on | Optional. Empty means no expiry |
 | Scopes | Checkboxes. Only grant what the integration needs |
+| Allowed MCP tools | Optional. Empty allows every MCP tool. When set, this key lists and calls only those tools on HTTP `/mcp` |
 | Linked internal key | Optional. When callers use **only** a public key on `:8004` or HTTP `/mcp`, private backend calls use this linked **internal API key** (Administration → API Keys → Public API Access → edit credential). Only the key id is stored server-side |
 
-The raw secret is shown **once** on create or rotate. Prefix is `ewb_public_`. If the owner loses it, **rotate** — do not expect reveal after the one-time display unless the admin uses the reveal endpoint while the hashed secret is still recoverable.
+The raw secret is shown on create or rotate, and an admin can reveal it later from the editor. The list keeps only `secret_prefix`. Prefix is `ewb_public_`. If the owner loses it, **reveal** or **rotate**.
 
 Status:
 
@@ -6067,6 +6088,17 @@ Optional limits on a credential (`resource_bindings`):
 
 `public_api_credentials` and `public_api_audit_events` are never exposed as entity collections.
 
+### MCP tool scoping
+
+Admins can restrict which MCP tools a public API key may use. On the credential editor, **Allowed MCP tools** writes `resource_bindings.mcp_tool_names`.
+
+- An empty list allows every MCP tool, including built-in platform tools and operator-published tools.
+- When the list is set, `tools/list` and `tools/call` for that key return only those tools. A call to any other tool fails, and the denial is audited.
+- A Workbench login JWT carries no key restriction. The signed-in user's roles apply.
+- **User keys** (Private Ecosystem Keys) can carry the same optional `mcp_tool_names` list. When a public key and a user key both restrict tools, the request may use only tools both allow.
+
+See [MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+
 ### Admin HTTP (private API)
 
 These routes sit on the **private** API (`:8001`) and require an admin JWT. They issue public credentials; they are not public-gateway routes.
@@ -6086,11 +6118,13 @@ Audit events land in `ecosystem_meta.public_api_audit_events` (credential lifecy
 
 Switch to **Private Ecosystem Keys** for Grafana, ecosystem-server, and other services that expect a **generated ecosystem JWT**.
 
+The list shows name, `key_prefix`, and metadata. `GET /admin/api-keys` omits the stored secret. Open a row to edit that key.
+
 | Action | Behaviour |
 | --- | --- |
-| Create New | Name, description, validity in days |
-| Generate | Workbench posts to ecosystem-server `POST /api/generate-api-key` and stores metadata in `ecosystem_meta.api_keys` |
-| Copy / hide | Reveal the stored key in the form |
+| Create New | Name, description, validity in days, optional **Allowed MCP tools** |
+| Generate | Workbench posts to ecosystem-server `POST /api/generate-api-key` and stores metadata in `ecosystem_meta.api_keys`. The secret is returned once |
+| Reveal | An admin can reveal a stored key later with `GET /admin/api-keys/{id}/secret` |
 | Delete | Removes the Mongo document |
 
 **Not a public gateway key:** A private ecosystem key is **not** `ewb_public_…`. Do not put it in `X-API-Key` for `:8004`. Do not hand it to partners. The Public API Access copy on this screen exists so you can issue scoped external credentials **without exposing private ecosystem JWTs**.
@@ -6118,6 +6152,84 @@ Env for the public client:
 ```bash
 # JWT from login, or let the MCP harness mint from EWB_ADMIN_EMAIL / EWB_ADMIN_PASSWORD
 ```
+
+---
+
+## License status
+
+Source: `docs/configuration/workbench_apis/license.mdx`
+URL: https://developer.ecosystem.ai/docs/configuration/workbench_apis/license
+Summary: Workbench license status, the login and layout banner, admin license install, and the read-only write gate during offline grace
+
+# License status
+
+ecosystem-server checks the license locally. Workbench does not decide the mode. It asks the server and shows that answer on the login screen and in the signed-in layout.
+
+Marketplace installs already describe the same 48-hour grace: the modeling server keeps running, then stays read-only until a license is added in Workbench. See [Marketplace](/docs/marketplace).
+
+## Status
+
+`GET /api/v1/license/status` is public. The login screen and the Workbench banner both use it. No JWT is required.
+
+```http
+GET http://localhost:8001/api/v1/license/status
+```
+
+Workbench proxies ecosystem-server `GET /api/license/status`. The response includes:
+
+| Field | Meaning |
+| --- | --- |
+| `mode` | `licensed`, `grace`, `read_only`, or `unknown` when Workbench cannot reach the server |
+| `message` | Operator text for the current mode. Empty when licensed |
+| `licenseRequired` | `true` unless the server is licensed |
+| `graceEndsAt` | When grace ends, if the server is in grace |
+| `expiresAt` | License expiry when the server reports one |
+| `reachable` | `true` when Workbench received a status payload from the server |
+| `failedAt` | When the current grace clock started |
+| `customer`, `edition`, `seats` | Present when a signed license supplies them |
+
+The status payload never includes key material.
+
+## Banner
+
+When the mode is not `licensed`, Workbench shows a license banner:
+
+- On **login**, above the sign-in form
+- On the **signed-in layout**, across the top of the app
+
+The banner cannot be dismissed. During grace it says the server keeps running until the grace end time. After grace it says a license needs to be added and the server is read-only. If status is unavailable, the banner says license status is unavailable.
+
+An admin on the signed-in layout can use **Add license**. The modal accepts a pasted developer key, pasted signed license JSON, or a loaded license file, and sends one `POST /api/v1/license`.
+
+## Install a license
+
+`POST /api/v1/license` requires an admin Workbench JWT. The body is the signed license JSON or the plain developer key. The server applies it without a restart.
+
+```http
+POST http://localhost:8001/api/v1/license
+Authorization: Bearer <admin-jwt>
+Content-Type: text/plain
+
+<license-json-or-developer-key>
+```
+
+A rejected license returns `license_rejected`. After a successful install, Workbench refreshes status and the banner clears when the server is licensed.
+
+## Read-only write gate
+
+During the 48-hour offline grace the server stays running and writes still succeed. After grace, `mode` is `read_only`:
+
+- Reads (`GET`, `HEAD`, `OPTIONS`) stay available
+- Login and license routes stay available (`/api/v1/auth/…` and `/api/v1/license`)
+- Other Workbench writes return **HTTP 403** with `error: license_required` and `mode: read_only`
+
+ecosystem-server applies the same rule on its own API: mutating calls stop after grace, while login and license install stay available. The process keeps running.
+
+If Workbench cannot reach license status, it does **not** freeze writes. The banner still reports that status is unavailable.
+
+**Add a license from Workbench:** An admin can clear grace or read-only from the banner with the key or signed license they already have. Contact [sales@ecosystem.ai](mailto:sales@ecosystem.ai) for a trial or usage license.
+
+Related: [Post Install](/docs/quick_start/post_install), [Private APIs](/docs/configuration/workbench_apis/private), [Public APIs, Agents & MCP](/docs/configuration/workbench_apis).
 
 ---
 
@@ -6176,7 +6288,7 @@ Public key only:
 
 Alternatively use `"Authorization": "Bearer <user-jwt>"` instead of `X-API-Key`.
 
-Mint the key under **Administration → API Keys → Public API Access**. For Claude Code, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/messages` uses the Workbench default LLM.
+Mint the key under **Administration → API Keys → Public API Access**. An admin can limit that key to chosen MCP tools; see [MCP tool access](#mcp-tool-access). For Claude Code, set `ANTHROPIC_BASE_URL` to the Workbench host root so `POST /v1/messages` uses the Workbench default LLM.
 
 ### HTTP MCP tools
 
@@ -6235,7 +6347,25 @@ Networks job tools are documented with the [Networks API](/docs/modules/networks
 
 **Administration → MCP Tools** publishes operator-defined tools backed by an entity collection, a saved Custom Pipeline, or a saved Python enrichment script. Definitions are stored in `mcp_tools` (`:McpTool` in the platform ontology). **MCP Prompts** exposes saved prompt templates alongside built-in tools.
 
-Each row on the **MCP Tools** list has a **Test** button (administrators only). It opens a short chat in which the Workbench default LLM can answer directly or call that one tool, then summarises the result. The tool call is shown in the chat with **Detail** and **JSON** views of the result. A tool can be tested before it is enabled. The test still asks for `confirm=true` before it writes data or runs a pipeline or script, and the model only sets it when you ask it to write or run.
+Each row on the **MCP Tools** list has **Test**, **Connect**, **Clients**, and **Call** (administrators only).
+
+- **Test** opens a short chat in which the Workbench default LLM can answer directly or call that one tool, then summarises the result. The tool call is shown in the chat with **Detail** and **JSON** views of the result. A tool can be tested before it is enabled. The test still asks for `confirm=true` before it writes data or runs a pipeline or script, and the model only sets it when you ask it to write or run. Test also shows the Workbench host path, the public MCP path, a placeholder public key, and which host each call uses.
+- **Connect** opens the access modal with the public MCP URL, accepted keys, and headers.
+- **Clients** shows setup snippets for Claude Code, OpenAI, Grok Bot, and OpenBot.
+- **Call** shows the tool arguments and a `tools/call` example.
+
+Access snippets come from `GET /api/v1/admin/mcp-tools/access?name=`. Every credential in that payload is a placeholder. Create a real key under **Administration → API Keys**. The table also shows which credential works on which host.
+
+### MCP tool access
+
+Admins control MCP tool access in two places:
+
+1. **Administration → MCP Tools** — publish operator tools, test them, and open **Connect**, **Clients**, or **Call** for the public gateway path.
+2. **Administration → API Keys** — on a public credential or a user key, set **Allowed MCP tools**. Empty allows every tool. When the list is set, that key lists and calls only those tools.
+
+A Workbench session JWT is not limited by a key allowlist. HTTP `/mcp` still requires one credential: a public key or a Workbench JWT. See [API Keys — MCP tool scoping](/docs/configuration/workbench_apis/keys#mcp-tool-scoping).
+
+Campaign Workspace tools on `/mcp` follow Campaign RBAC. External clients can read campaigns, readiness, calendar, approvals, and results, and they can propose drafts or run Conversational Generate turns. They cannot confirm their own writes with `confirm=true`. A person confirms in Campaign Workspace. See [Campaign delivery](/docs/user_guides/campaigns#campaign-workspace).
 
 ### Audit
 
@@ -6316,6 +6446,7 @@ Grouped the way `app.main` mounts them. Paths are relative to `/api/v1` unless n
 | Area | Typical prefix | Purpose |
 | --- | --- | --- |
 | Auth | `/auth` | Login, session |
+| License | `/license/status`, `POST /license` | Public status; admin install. See [License status](/docs/configuration/workbench_apis/license) |
 | Users / roles / profiles | `/users`, `/roles`, `/profiles` | RBAC |
 | Admin utilities | `/admin` | Server utilities |
 | Private API keys | `/admin/api-keys` | Generate ecosystem JWTs |
@@ -18004,7 +18135,11 @@ After login, open the [Runtime Dashboard](/docs/runtime/dashboard) (Runtime **80
 
 The default username and password is `admin@ecosystem.ai` and `password` for Docker Compose and for Platform 2.0 Marketplace and Helm installs. Change the password immediately after install. Marketplace install forms do not ask for an admin password. After login, set the LLM key in **Administration → Generative Model** and create API keys in **Administration → API Keys**. See [First login](/docs/quick_start/versions#first-login) and [After Install — Keys and Login](/docs/marketplace/after-install).
 
-If a Workbench API call returns **401** or **403**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue.
+If the modeling server is in license grace or read-only, Workbench shows a license banner on the login screen and in the signed-in layout. An admin can add a license from that banner. See [License status](/docs/configuration/workbench_apis/license).
+
+Login and API errors use operator-facing messages. A failed sign-in stays on the login form.
+
+If a Workbench API call returns **401**, Workbench ends your session and sends you back to the login page (`/login`). Sign in again to continue. A **403** stays a permission or license error and does not by itself end the session.
 
 ### Step 2. Log in to Notebooks
 
@@ -18059,7 +18194,7 @@ Summary: Current ecosystem.Ai release versions, Docker image tags for x86 and AR
 
 Use this page as the single reference for version numbers, image tags, and chart versions. Install pages link here instead of repeating the numbers.
 
-**Last checked:** Values were checked on 18 December 2026 against the install repository
+**Last checked:** Values were checked on 23 December 2026 against the install repository
   [ecogenetic/ecosystem](https://github.com/ecogenetic/ecosystem), Docker Hub,
   the platform Helm charts, and the Workbench release manifest.
 
@@ -22797,6 +22932,49 @@ Do not change `/test/campaign*` contracts or plugin signatures to support that W
 
 ---
 
+## Behavioral Analyst
+
+Source: `docs/user_guides/behavioral_analyst.mdx`
+URL: https://developer.ecosystem.ai/docs/user_guides/behavioral_analyst
+Summary: Workbench Behavioral Analyst dashboard — scale-aware recommender wizards, Investigate, and presentation copy through Prompt Enrichment
+
+# Behavioral Analyst
+
+**Solutions → Behavioral Analyst** (`/behavioral-analyst`) is the Workbench home for choosing how to rank, retrieve, score traits, pace contact, and write presentation copy. It maps the job and catalog scale onto existing algorithms. It does not add a new scorer.
+
+The dashboard has three tabs: **Investigate**, **Methods & wizards**, and **Assets**.
+
+## Scale-aware recommender wizards
+
+**Methods & wizards** lists the guided paths:
+
+| Wizard | Use when |
+| --- | --- |
+| **Few offers to many customers** | A campaign can show a handful to a few hundred offers. Dynamic Engagement learns from accepts on each offer. If the catalog is larger than 200 offers, the wizard hands off to **Many offers to many customers** |
+| **Many offers to many customers** | Thousands of offers and a large customer base. Two-Tower or LoRA retrieve a shortlist; Dynamic Engagement can then learn on that shortlist |
+| **Trait pipeline** | Score Spend, Money, or Interaction Personality, then write those traits onto the customer lookup |
+| **Contact-rate pipeline** | Run the Sentimental Equilibrium contact-rate job, then let the recommender choose the offer |
+
+Each wizard binds customer lookup data, writes a notebook, and calls the existing train, export, or process APIs. Open a specialist editor from the method card when you already know the algorithm.
+
+## Investigate
+
+**Investigate** is the analysis loop. Choose a project and a question, then **Define lookups** (comparison, outcome, unit, and period) before Workbench recommends a method. Apply the lookups to load evidence. After the evidence is in, **Recommended methods** lists the matching algorithms and wizards.
+
+Use Investigate to decide how to approach the question. Presentation copy is a later step.
+
+## Presentation copy
+
+`/behavioral-analyst/messages` looks up a customer collection and a segment or trait field and value, such as spend personality. It suggests intervention principles, generates one message per principle, then hands off to Prompt Enrichment. Ranking still uses the chosen dynamic, static, or generative model.
+
+## Prompt Enrichment source fields
+
+Prompt Enrichment substitutes any `{{variable}}` whose name matches a source field. `{{text}}` remains the selected source text. Nested values use a dotted path, for example `{{traits.spend_personality}}`. Choose a source collection to list the variables that enrichment can inject.
+
+Related: [Recommender](/docs/user_guides/recommender), [Two-Tower](/docs/modules/two_tower), [LoRA Recommender](/docs/modules/lora), [Spend Personality](/docs/modules/spend_personality), [Enrichment](/docs/configuration/data/enrichment).
+
+---
+
 ## Campaign delivery
 
 Source: `docs/user_guides/campaigns/index.mdx`
@@ -22821,6 +22999,7 @@ Runtime `channel` values such as `app`, `web`, or `api` describe the scoring con
 | Surface | Use for |
 | --- | --- |
 | **Workbench campaigns** (`/entities/campaigns`) | Master record: **Generate**, new campaign, **import/export** (campaign JSON), graph editor (**Extract**, **Recommend**, **Python**, **Branch**, **Defer**, **Write**, **Dispatch**, **State**, …), **Compile** vs **Trigger/Run**, **Versions**, **Runs** |
+| **Campaign Workspace** (`/campaign-workspace`) | Role-gated business workspace: Conversational Generate, Email Mailbox, approvals, results, and `/mcp` governance. See [Campaign Workspace](#campaign-workspace) |
 | **Campaign Platform** (Campaign Management) | Overlay on Workbench: portfolio, campaigns, design, operations, calendar, analytics, work queue, **Approvals**, **Campaign Agent** — see [Claude Agent — Campaign Management](/docs/workers/agent_framework/claude-agent#campaign-management) |
 | **Campaign manager** (Intelligent Sales) | Edit campaign documents, channels, schedules, and triggers inside Workbench |
 | **Custom Forms** | Capture structured inputs linked to campaign workflows |
@@ -22828,6 +23007,22 @@ Runtime `channel` values such as `app`, `web`, or `api` describe the scoring con
 | **Time Process Campaign** | Time-based process steps on a campaign graph |
 | **Campaign Management service** | Agentic campaign ops when `ecosystem-campaign-management` is deployed — see [Claude Agent — Campaign Management](/docs/workers/agent_framework/claude-agent#campaign-management) |
 | **Campaign Outreach Agent** | Build/configure/run outreach via MCP tools (`sample_run`, `test_target_email`) — [Workbench MCP](/docs/configuration/workbench_apis/mcp) |
+
+## Campaign Workspace
+
+**Dashboard → Engagement → Campaign Workspace** (`/campaign-workspace`) is a role-gated Workbench surface next to **Campaigns**. Access follows Campaign Workspace roles such as `campaign_manager`, `campaign_approver`, `campaign_operator`, and `campaign_executive`.
+
+- **Home** lists campaigns on the left, the conversation in the middle, and a campaign snapshot on the right.
+- **Conversational Generate** starts a multi-turn design thread with a live draft. A person must **Confirm**. Confirm writes a campaign in review with a process graph. It does not skip technical or business approval.
+- **Campaigns** holds the portfolio, calendar, and **Email Mailbox**.
+- **Approvals** records Gate 1 technical approval and Gate 2 business approval.
+- **Results** shows campaign results.
+
+Live launches require both approval gates, messaging compliance, and drift preconditions (`expected_version` and `expected_config_hash`). Sample runs may skip the business gate only when test targets are set. Separation of Duties is off unless a technical reviewer forces it on that campaign.
+
+Campaign Management mutations require explicit human confirmation. External `/mcp` clients can read campaigns, readiness, calendar, approvals, and results, and they can propose drafts or run Conversational Generate turns under Campaign RBAC. They cannot confirm their own writes. See [MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+
+The Campaign Management overlay at **campaign.ecosystem.ai** is unchanged: it still pulls campaigns from Workbench for portfolio, design, operations, calendar, analytics, work queue, and two-gate approvals.
 
 ## Campaign process workflow
 
@@ -23855,6 +24050,8 @@ Summary: Collection of "user guides" providing an overview of various features o
 Whether you're a new user or looking to explore more advanced features, this comprehensive collection is designed to help you navigate through the various functionalities of ecosystem.Ai seamlessly. We discuss business, data science and technological concepts.
 
 - [**Recommender**](/docs/user_guides/recommender): This guide provides an overview of a Recommender implementation in ecosystem.Ai.
+- [**Behavioral Analyst**](/docs/user_guides/behavioral_analyst): Scale-aware recommender wizards, Investigate, and presentation copy in Workbench.
+- [**Campaign delivery**](/docs/user_guides/campaigns): Workbench campaigns, Campaign Workspace, and Campaign Management.
 - [**Dynamic Recommender**](/docs/user_guides/dynamic): Implement the Dynamic Recommender configuration and parameters in ecosystem.Ai.
 - [**Runtime Plugin Development**](/docs/user_guides/runtime_plugin_development): This guide provides an overview of how to set up your local environment for pre and post scoring logic development and includes guidelines on developing the logic.
 - [**Exploration Using Epsilon**](/docs/user_guides/epsilon_exploration): Provides an overview of the different ways in which $\epsilon$ exploration can be implemented in ecosystem.Ai.
@@ -26471,7 +26668,7 @@ ecosystem.Ai Chat Server serves chat completions from a prompt. Customer-facing 
 
 **Embeddings.** ecosystem-server's OpenAI-compatible `POST /v1/embeddings` normally forwards to Ollama. When `OLLAMA_BASE_URL` is **not** set and `CHAT_SERVER` points at an OpenAI-compatible gateway (Gemini, Vertex AI, or OpenAI), the request is forwarded to that gateway's `/embeddings` endpoint instead. On a Gemini or Vertex AI backend the default embedding model is **`gemini-embedding-001`**. Override it with `EMBEDDING_SERVER_MODEL` or `GEMINI_EMBEDDING_MODEL`.
 
-**Generated agent apps.** The agent settings page in applications generated by [Modeling & Code Generation](/docs/configuration/modeling_generation) lists Gemini presets: `gemini-3-flash-preview`, `gemini-3.1-pro-preview`, `gemini-3.1-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.5-flash-lite`, and `gemini-flash-latest`.
+**Generated agent apps.** The agent settings page in applications generated by [Modeling & Code Generation](/docs/configuration/modeling_generation) lists Gemini presets: `gemini-3-flash-preview`, `gemini-3.1-pro-preview`, `gemini-3.1-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.5-flash-lite`, and `gemini-flash-latest`. Anthropic presets are `claude-haiku-5-5`, `claude-sonnet-5-5`, and `claude-opus-5-5`. OpenAI presets are `gpt-6-luna`, `gpt-6.2-sol`, and `gpt-6.3-astra`. Bedrock Qwen coder examples use `qwen.qwen3-coder-next`.
 
 Keep provider keys in server-side settings or secrets. See [Generative Models](/docs/configuration/generative/models) for OpenAI-compatible gateway headers (`CHAT_SERVER_KEY` formats).
 
@@ -26524,13 +26721,14 @@ ecosystem.Ai exposes MCP on the path `/mcp` in more than one place. The surfaces
 
 Replace `{WORKBENCH_API}` with your Workbench API base URL (local default `http://localhost:8001`) and `{RUNTIME_URL}` with your Runtime base URL (default port `8091`).
 
-**Mutating tools:** Workbench MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from a discovery client without an explicit operator request.
+**Mutating tools:** Workbench MCP tools that change data require **`confirm=true`**. Do not run live campaign or outreach sends from a discovery client without an explicit operator request. Campaign Workspace `/mcp` tools also refuse agent self-confirmation: a person confirms in Campaign Workspace.
 
 ## Workbench MCP
 
 - **Endpoint:** `POST {WORKBENCH_API}/mcp`. Local default: `POST http://localhost:8001/mcp`.
 - **Transport:** Streamable HTTP. The legacy SSE endpoints (`GET /mcp/sse/`, `POST /mcp/messages/`) are removed.
-- **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer `. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. See [API Keys](/docs/configuration/workbench_apis/keys).
+- **Auth:** HTTP headers only, never a query parameter. Send one credential: `X-API-Key: ewb_public_…`, `Authorization: Bearer ewb_public_…`, or `Authorization: Bearer `. If `Authorization` already holds the public key, a JWT may be sent as `X-User-Token`. Create keys under **Administration → API Keys → Public API Access**. An admin can limit a public key or a user key to chosen MCP tools; an empty allowlist allows every tool. See [API Keys](/docs/configuration/workbench_apis/keys) and [MCP tool access](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+- **Admin access:** **Administration → MCP Tools** has **Connect**, **Clients**, and **Call** for each saved operator tool. Those views show the public URL, client snippets, and `tools/call` example with placeholder keys only.
 - **Missing credential:** HTTP 401 with a JSON `detail` message that names the accepted headers.
 - **Resources:** `ecosystem://deployments`, `ecosystem://deployment/{name}`, `ecosystem://agents`. Per-deployment client snippets: `GET /api/v1/deployments/{name}/mcp`.
 - **Catalog agents:** with no catalog agent selected, every tool is available. Use `list_catalog_agents`, `select_catalog_agent` and `clear_catalog_agent` to limit a session to one [catalog agent](/docs/configuration/workbench_apis/agents); `explain_catalog_agent` answers how-to questions for the selected agent.
@@ -27211,6 +27409,60 @@ Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docke
 ## Workbench session
 
 - **403 ends the session.** When a Workbench API call returns **403**, Workbench clears the session and returns to `/login`, the same as for **401** ([Post Install](/docs/quick_start/post_install#step-1-log-in-to-the-app-workbench)).
+
+### What to pin
+```json
+{ "runtime": "0.9.7.0", "workbench": "2.0.3", "server": "0.7.9.0" }
+```
+
+Feedback endpoint is **`POST /response`**, not `/responses`.
+
+## Contributors
+- [@jayvanzyl](https://github.com/jayvanzyl)
+- [@eric](https://github.com/ericnewby)
+- [@ecosystem](https://github.com/ecogenetic)
+
+---
+
+## Workbench 2.0.3 (build 3793)
+
+Source: `changelog/workbench-2.0.3-build-3793.mdx`
+URL: https://developer.ecosystem.ai/changelog/workbench-2.0.3-build-3793
+Summary: API keys editor, MCP tool access and key scoping, license status and read-only offline grace, Behavioral Analyst, Campaign Workspace governance, friendly login errors, and refreshed model defaults. Pins Runtime 0.9.7.0.
+Date: 2026/12/22
+
+---
+
+Workbench **`2.0.3`** pinning Runtime **`0.9.7.0`**, Server **`0.7.9.0`**, Notebooks **`0.3`**. These notes cover Workbench and Server updates from 18–22 December 2026. Earlier 2.0.3 notes: [Workbench 2.0.3 (build 3607)](/changelog/workbench-2.0.3-build-3607).
+
+## Images
+
+- **`ecosystem-workbench2`** `latest` / `amd64`
+- **`ecosystem-server`** `latest` and `arm64`
+
+Pin by tag or digest in production. See [Docker Compose](/docs/quick_start/docker).
+
+## API keys and MCP
+
+- **API keys open in an editor.** **Administration → API Keys** shows a table first. New or a row click opens that key. Secrets stay off the list ([API Keys](/docs/configuration/workbench_apis/keys)).
+- **MCP tool access.** **Administration → MCP Tools** adds **Connect**, **Clients**, and **Call** for each saved operator tool. Snippets use placeholder keys only ([MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access)).
+- **Per-key MCP tool scoping.** Admins can limit a public API key or a user key to chosen MCP tools. An empty list allows every tool ([API Keys](/docs/configuration/workbench_apis/keys#mcp-tool-scoping)).
+
+## License status and offline grace
+
+- **License status.** Public `GET /api/v1/license/status` returns `mode`, `licenseRequired`, `graceEndsAt`, `expiresAt`, `reachable`, and related fields. Workbench shows a license banner on login and in the signed-in layout. An admin installs a license with `POST /api/v1/license` ([License status](/docs/configuration/workbench_apis/license)).
+- **Read-only after grace.** During the 48-hour offline grace the server keeps running. After grace, non-auth and non-license writes return **HTTP 403** while the server stays up.
+
+## Behavioral Analyst and campaigns
+
+- **Behavioral Analyst.** **Solutions → Behavioral Analyst** adds scale-aware recommender wizards, an Investigate loop that defines lookups and evidence before recommending methods, and presentation copy for a segment or trait ([Behavioral Analyst](/docs/user_guides/behavioral_analyst)).
+- **Prompt Enrichment source fields.** Enrichment substitutes `{{variable}}` from source fields, including dotted paths. `{{text}}` stays the selected source text.
+- **Campaign Workspace.** Role-gated workspace with Conversational Generate, Email Mailbox, and `/mcp` governance. Live launches require both approval gates, drift preconditions, and compliance. Campaign Management mutations need explicit human confirmation ([Campaign delivery](/docs/user_guides/campaigns#campaign-workspace)).
+
+## Login, errors, and models
+
+- **Friendly login and API errors.** Workbench shows operator-facing messages instead of HTTP status text.
+- **Refreshed model defaults.** Bedrock Qwen coder uses `qwen.qwen3-coder-next`. Anthropic defaults are Claude Haiku, Sonnet, and Opus 5.5. OpenAI defaults are `gpt-6-luna`, `gpt-6.2-sol`, and `gpt-6.3-astra` ([Generative Models](/docs/configuration/generative/models#current-provider-defaults)).
 
 ### What to pin
 ```json

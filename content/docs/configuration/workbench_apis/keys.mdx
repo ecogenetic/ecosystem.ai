@@ -10,7 +10,9 @@ import { Callout } from 'nextra/components'
 Admins manage credentials at **Administration → API Keys**. The page has two access modes:
 
 1. **Public API Access** — scoped keys for the public gateway and HTTP MCP
-2. **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services
+2. **Private Ecosystem Keys** — generated ecosystem JWTs for internal platform services, listed as **User keys**
+
+Each mode shows a table first. **New** or a row click opens that key in an editor. **Back to List** returns to the table. Secrets stay off the list.
 
 ![Create Public Credential — name, owner, expiry, scopes](/images/configuration/api-keys-public.png)
 
@@ -22,8 +24,10 @@ Use this tab for notebooks, partner apps, Campaign Management, and MCP clients t
 
 | Sub-tab | What it shows |
 | --- | --- |
-| **Credentials** | Issued keys: name, owner, status (`active` / `revoked` / `expired`), internal key, last used, copy/rotate/revoke |
+| **Credentials** | Issued keys: name, secret prefix, owner, status (`active` / `revoked` / `expired`), internal key, last used. The full secret is not on this list |
 | **Public APIs** | Live catalog from `GET /api/v1/admin/public-api-credentials/catalog`. **Accessible** / **Locked** badges follow the scopes on the selected credential |
+
+Open a row to edit that credential, rotate or revoke it, or reveal the secret. Copy, rotate, and revoke live on the editor.
 
 ### Create Public Credential
 
@@ -37,9 +41,10 @@ Use this tab for notebooks, partner apps, Campaign Management, and MCP clients t
 | Owner ID / name / email | Who owns the key. `created_by` stays the acting admin |
 | Expires on | Optional. Empty means no expiry |
 | Scopes | Checkboxes. Only grant what the integration needs |
+| Allowed MCP tools | Optional. Empty allows every MCP tool. When set, this key lists and calls only those tools on HTTP `/mcp` |
 | Linked internal key | Optional. When callers use **only** a public key on `:8004` or HTTP `/mcp`, private backend calls use this linked **internal API key** (Administration → API Keys → Public API Access → edit credential). Only the key id is stored server-side |
 
-The raw secret is shown **once** on create or rotate. Prefix is `ewb_public_`. If the owner loses it, **rotate** — do not expect reveal after the one-time display unless the admin uses the reveal endpoint while the hashed secret is still recoverable.
+The raw secret is shown on create or rotate, and an admin can reveal it later from the editor. The list keeps only `secret_prefix`. Prefix is `ewb_public_`. If the owner loses it, **reveal** or **rotate**.
 
 Status:
 
@@ -99,6 +104,17 @@ Optional limits on a credential (`resource_bindings`):
 
 `public_api_credentials` and `public_api_audit_events` are never exposed as entity collections.
 
+### MCP tool scoping
+
+Admins can restrict which MCP tools a public API key may use. On the credential editor, **Allowed MCP tools** writes `resource_bindings.mcp_tool_names`.
+
+- An empty list allows every MCP tool, including built-in platform tools and operator-published tools.
+- When the list is set, `tools/list` and `tools/call` for that key return only those tools. A call to any other tool fails, and the denial is audited.
+- A Workbench login JWT carries no key restriction. The signed-in user's roles apply.
+- **User keys** (Private Ecosystem Keys) can carry the same optional `mcp_tool_names` list. When a public key and a user key both restrict tools, the request may use only tools both allow.
+
+See [MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+
 ### Admin HTTP (private API)
 
 These routes sit on the **private** API (`:8001`) and require an admin JWT. They issue public credentials; they are not public-gateway routes.
@@ -118,11 +134,13 @@ Audit events land in `ecosystem_meta.public_api_audit_events` (credential lifecy
 
 Switch to **Private Ecosystem Keys** for Grafana, ecosystem-server, and other services that expect a **generated ecosystem JWT**.
 
+The list shows name, `key_prefix`, and metadata. `GET /admin/api-keys` omits the stored secret. Open a row to edit that key.
+
 | Action | Behaviour |
 | --- | --- |
-| Create New | Name, description, validity in days |
-| Generate | Workbench posts to ecosystem-server `POST /api/generate-api-key` and stores metadata in `ecosystem_meta.api_keys` |
-| Copy / hide | Reveal the stored key in the form |
+| Create New | Name, description, validity in days, optional **Allowed MCP tools** |
+| Generate | Workbench posts to ecosystem-server `POST /api/generate-api-key` and stores metadata in `ecosystem_meta.api_keys`. The secret is returned once |
+| Reveal | An admin can reveal a stored key later with `GET /admin/api-keys/{id}/secret` |
 | Delete | Removes the Mongo document |
 
 <Callout type="warning" title="Not a public gateway key">

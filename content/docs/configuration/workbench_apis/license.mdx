@@ -1,0 +1,78 @@
+---
+title: License status
+description: Workbench license status, the login and layout banner, admin license install, and the read-only write gate during offline grace
+---
+
+import { Callout } from 'nextra/components'
+
+# License status
+
+ecosystem-server checks the license locally. Workbench does not decide the mode. It asks the server and shows that answer on the login screen and in the signed-in layout.
+
+Marketplace installs already describe the same 48-hour grace: the modeling server keeps running, then stays read-only until a license is added in Workbench. See [Marketplace](/docs/marketplace).
+
+## Status
+
+`GET /api/v1/license/status` is public. The login screen and the Workbench banner both use it. No JWT is required.
+
+```http
+GET http://localhost:8001/api/v1/license/status
+```
+
+Workbench proxies ecosystem-server `GET /api/license/status`. The response includes:
+
+| Field | Meaning |
+| --- | --- |
+| `mode` | `licensed`, `grace`, `read_only`, or `unknown` when Workbench cannot reach the server |
+| `message` | Operator text for the current mode. Empty when licensed |
+| `licenseRequired` | `true` unless the server is licensed |
+| `graceEndsAt` | When grace ends, if the server is in grace |
+| `expiresAt` | License expiry when the server reports one |
+| `reachable` | `true` when Workbench received a status payload from the server |
+| `failedAt` | When the current grace clock started |
+| `customer`, `edition`, `seats` | Present when a signed license supplies them |
+
+The status payload never includes key material.
+
+## Banner
+
+When the mode is not `licensed`, Workbench shows a license banner:
+
+- On **login**, above the sign-in form
+- On the **signed-in layout**, across the top of the app
+
+The banner cannot be dismissed. During grace it says the server keeps running until the grace end time. After grace it says a license needs to be added and the server is read-only. If status is unavailable, the banner says license status is unavailable.
+
+An admin on the signed-in layout can use **Add license**. The modal accepts a pasted developer key, pasted signed license JSON, or a loaded license file, and sends one `POST /api/v1/license`.
+
+## Install a license
+
+`POST /api/v1/license` requires an admin Workbench JWT. The body is the signed license JSON or the plain developer key. The server applies it without a restart.
+
+```http
+POST http://localhost:8001/api/v1/license
+Authorization: Bearer <admin-jwt>
+Content-Type: text/plain
+
+<license-json-or-developer-key>
+```
+
+A rejected license returns `license_rejected`. After a successful install, Workbench refreshes status and the banner clears when the server is licensed.
+
+## Read-only write gate
+
+During the 48-hour offline grace the server stays running and writes still succeed. After grace, `mode` is `read_only`:
+
+- Reads (`GET`, `HEAD`, `OPTIONS`) stay available
+- Login and license routes stay available (`/api/v1/auth/…` and `/api/v1/license`)
+- Other Workbench writes return **HTTP 403** with `error: license_required` and `mode: read_only`
+
+ecosystem-server applies the same rule on its own API: mutating calls stop after grace, while login and license install stay available. The process keeps running.
+
+If Workbench cannot reach license status, it does **not** freeze writes. The banner still reports that status is unavailable.
+
+<Callout type="info" title="Add a license from Workbench">
+An admin can clear grace or read-only from the banner with the key or signed license they already have. Contact [sales@ecosystem.ai](mailto:sales@ecosystem.ai) for a trial or usage license.
+</Callout>
+
+Related: [Post Install](/docs/quick_start/post_install), [Private APIs](/docs/configuration/workbench_apis/private), [Public APIs, Agents & MCP](/docs/configuration/workbench_apis).

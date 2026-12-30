@@ -5,6 +5,7 @@ export default {
     type: 'separator',
   },
   recommender: 'Recommender',
+  behavioral_analyst: 'Behavioral Analyst',
   campaigns: 'Campaign delivery',
   dynamic: 'Dynamic Recommender',
   contributing: {

@@ -23,6 +23,7 @@ Runtime `channel` values such as `app`, `web`, or `api` describe the scoring con
 | Surface | Use for |
 | --- | --- |
 | **Workbench campaigns** (`/entities/campaigns`) | Master record: **Generate**, new campaign, **import/export** (campaign JSON), graph editor (**Extract**, **Recommend**, **Python**, **Branch**, **Defer**, **Write**, **Dispatch**, **State**, …), **Compile** vs **Trigger/Run**, **Versions**, **Runs** |
+| **Campaign Workspace** (`/campaign-workspace`) | Role-gated business workspace: Conversational Generate, Email Mailbox, approvals, results, and `/mcp` governance. See [Campaign Workspace](#campaign-workspace) |
 | **Campaign Platform** (Campaign Management) | Overlay on Workbench: portfolio, campaigns, design, operations, calendar, analytics, work queue, **Approvals**, **Campaign Agent** — see [Claude Agent — Campaign Management](/docs/workers/agent_framework/claude-agent#campaign-management) |
 | **Campaign manager** (Intelligent Sales) | Edit campaign documents, channels, schedules, and triggers inside Workbench |
 | **Custom Forms** | Capture structured inputs linked to campaign workflows |
@@ -30,6 +31,22 @@ Runtime `channel` values such as `app`, `web`, or `api` describe the scoring con
 | **Time Process Campaign** | Time-based process steps on a campaign graph |
 | **Campaign Management service** | Agentic campaign ops when `ecosystem-campaign-management` is deployed — see [Claude Agent — Campaign Management](/docs/workers/agent_framework/claude-agent#campaign-management) |
 | **Campaign Outreach Agent** | Build/configure/run outreach via MCP tools (`sample_run`, `test_target_email`) — [Workbench MCP](/docs/configuration/workbench_apis/mcp) |
+
+## Campaign Workspace
+
+**Dashboard → Engagement → Campaign Workspace** (`/campaign-workspace`) is a role-gated Workbench surface next to **Campaigns**. Access follows Campaign Workspace roles such as `campaign_manager`, `campaign_approver`, `campaign_operator`, and `campaign_executive`.
+
+- **Home** lists campaigns on the left, the conversation in the middle, and a campaign snapshot on the right.
+- **Conversational Generate** starts a multi-turn design thread with a live draft. A person must **Confirm**. Confirm writes a campaign in review with a process graph. It does not skip technical or business approval.
+- **Campaigns** holds the portfolio, calendar, and **Email Mailbox**.
+- **Approvals** records Gate 1 technical approval and Gate 2 business approval.
+- **Results** shows campaign results.
+
+Live launches require both approval gates, messaging compliance, and drift preconditions (`expected_version` and `expected_config_hash`). Sample runs may skip the business gate only when test targets are set. Separation of Duties is off unless a technical reviewer forces it on that campaign.
+
+Campaign Management mutations require explicit human confirmation. External `/mcp` clients can read campaigns, readiness, calendar, approvals, and results, and they can propose drafts or run Conversational Generate turns under Campaign RBAC. They cannot confirm their own writes. See [MCP](/docs/configuration/workbench_apis/mcp#mcp-tool-access).
+
+The Campaign Management overlay at **campaign.ecosystem.ai** is unchanged: it still pulls campaigns from Workbench for portfolio, design, operations, calendar, analytics, work queue, and two-gate approvals.
 
 ## Campaign process workflow
 

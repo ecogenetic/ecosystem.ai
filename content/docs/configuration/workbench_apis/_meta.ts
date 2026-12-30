@@ -4,6 +4,7 @@ export default {
   keys: 'API Keys',
   public: 'Public APIs',
   private: 'Private APIs',
+  license: 'License status',
   agents: 'Agents',
   mcp: 'MCP',
 }

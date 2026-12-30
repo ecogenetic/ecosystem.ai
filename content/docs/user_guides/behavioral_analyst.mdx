@@ -1,0 +1,39 @@
+---
+title: Behavioral Analyst
+description: Workbench Behavioral Analyst dashboard — scale-aware recommender wizards, Investigate, and presentation copy through Prompt Enrichment
+---
+
+# Behavioral Analyst
+
+**Solutions → Behavioral Analyst** (`/behavioral-analyst`) is the Workbench home for choosing how to rank, retrieve, score traits, pace contact, and write presentation copy. It maps the job and catalog scale onto existing algorithms. It does not add a new scorer.
+
+The dashboard has three tabs: **Investigate**, **Methods & wizards**, and **Assets**.
+
+## Scale-aware recommender wizards
+
+**Methods & wizards** lists the guided paths:
+
+| Wizard | Use when |
+| --- | --- |
+| **Few offers to many customers** | A campaign can show a handful to a few hundred offers. Dynamic Engagement learns from accepts on each offer. If the catalog is larger than 200 offers, the wizard hands off to **Many offers to many customers** |
+| **Many offers to many customers** | Thousands of offers and a large customer base. Two-Tower or LoRA retrieve a shortlist; Dynamic Engagement can then learn on that shortlist |
+| **Trait pipeline** | Score Spend, Money, or Interaction Personality, then write those traits onto the customer lookup |
+| **Contact-rate pipeline** | Run the Sentimental Equilibrium contact-rate job, then let the recommender choose the offer |
+
+Each wizard binds customer lookup data, writes a notebook, and calls the existing train, export, or process APIs. Open a specialist editor from the method card when you already know the algorithm.
+
+## Investigate
+
+**Investigate** is the analysis loop. Choose a project and a question, then **Define lookups** (comparison, outcome, unit, and period) before Workbench recommends a method. Apply the lookups to load evidence. After the evidence is in, **Recommended methods** lists the matching algorithms and wizards.
+
+Use Investigate to decide how to approach the question. Presentation copy is a later step.
+
+## Presentation copy
+
+`/behavioral-analyst/messages` looks up a customer collection and a segment or trait field and value, such as spend personality. It suggests intervention principles, generates one message per principle, then hands off to Prompt Enrichment. Ranking still uses the chosen dynamic, static, or generative model.
+
+## Prompt Enrichment source fields
+
+Prompt Enrichment substitutes any `{{variable}}` whose name matches a source field. `{{text}}` remains the selected source text. Nested values use a dotted path, for example `{{traits.spend_personality}}`. Choose a source collection to list the variables that enrichment can inject.
+
+Related: [Recommender](/docs/user_guides/recommender), [Two-Tower](/docs/modules/two_tower), [LoRA Recommender](/docs/modules/lora), [Spend Personality](/docs/modules/spend_personality), [Enrichment](/docs/configuration/data/enrichment).
