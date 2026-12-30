@@ -10,7 +10,7 @@ description: "Install ecosystem.Ai Platform 2.0 on Kubernetes with Helm or Kusto
 
 MongoDB 9.0 is embedded in the Prediction Server. Every other application uses `ecosystem-server:54445`. Do not deploy a second MongoDB for this release. Set `MONGO_RS_HOST=ecosystem-server:54445` and leave `NO_MONGODB` unset on the server container so the replica set starts. Runtime sets `NO_MONGODB=true` because it does not host the database.
 
-Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). License key, initial admin password, and Cloud LLM settings are injected before the pods start.
+Shared files use a ReadWriteMany volume (Amazon EFS, Azure Files, or GKE storage). Install forms do not ask for a license key or an admin password. After the apps are running, sign in to Workbench and set the LLM key, API keys, and license. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 After the ingress is ready, each service runs at root `/` on its own dedicated subdomain (`<app>.<baseDomain>`):
 
@@ -21,7 +21,7 @@ After the ingress is ready, each service runs at root `/` on its own dedicated s
 - Learn: `POST https://runtime.<baseDomain>/response` using that recommendation’s `uuid` and `offer_name`
 - MCP: `POST https://runtime.<baseDomain>/mcp`
 
-Marketplace install steps: [Visual Tour & 10-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
+Marketplace install steps: [Visual Tour & 13-Container Guide](/docs/marketplace/visual-tour), [Azure](/docs/marketplace/azure), [AWS](/docs/marketplace/aws), and [Google Cloud](/docs/marketplace/gcp).
 
 The manifests below are component examples for a local cluster such as Minikube. For Platform 2.0 (app version 2.0.1), use the `ecosystem-platform` Helm chart for your cloud instead of assembling these samples by hand. Chart versions and image tags: [Versions & Images](/docs/quick_start/versions).
 

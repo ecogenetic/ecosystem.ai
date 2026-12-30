@@ -1,21 +1,33 @@
 ---
-title: Visual Tour & 10-Container Guide
-description: Visual Tour and 10-Container Architecture Guide for ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS EKS, Google Cloud GKE, and Self-Hosted Kubernetes
+title: Visual Tour & 13-Container Guide
+description: Visual Tour and 13-Container Architecture Guide for ecosystem.Ai Platform 2.0 across Microsoft Azure AKS, AWS EKS, Google Cloud GKE, and Self-Hosted Kubernetes
 ---
 
 # ecosystem.Ai Platform 2.0
 
 **Build Your Own Contextual Interactions — Inside Your Cloud Perimeter.**
 
-**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/quick_start/local_setup)** (supporting both ARM64 and x86_64 AMD64 worker nodes, with **`gpt-6-luna`** configured as the default generative model across all containers), subscriber features, models, and interaction data remain inside your cloud perimeter.
+**ecosystem.Ai Platform 2.0** combines behavioral social science with real-time machine learning and agentic operations so enterprises can score, personalize, and learn from every customer interaction in the moment. Deployed entirely inside your **Kubernetes 1.37** cluster on **[Microsoft Azure AKS](/docs/marketplace/azure)**, **[Amazon EKS](/docs/marketplace/aws)**, **[Google Cloud GKE](/docs/marketplace/gcp)**, or **[Self-Hosted Kubernetes / Docker Compose](/docs/quick_start/local_setup)** (supporting both ARM64 and x86_64 AMD64 worker nodes), subscriber features, models, and interaction data remain inside your cloud perimeter. After the apps are running, set the generative model and API key in Workbench **Administration → Generative Model**. Cloud defaults are `gpt-6-luna` on Azure and AWS, and `gemini-2.5-flash` on Google Cloud. See [After Install — Keys and Login](/docs/marketplace/after-install).
 
 Purpose-built for telecommunications (CVM, next-best-offer, and MVNOs), retail and commercial banking, insurance, retail, and gaming, the platform covers Intelligent Discovery, Smart Engagement, Intelligent Activation, and Proactive Retention.
 
-![Platform 2.0 10-Container Architecture](/images/marketplace/00-platform-architecture-diagram.png)
+## Approach
+
+**Outcomes.** ecosystem.Ai Platform 2.0 helps enterprises understand each customer, analyze what is changing, and score the next interaction in the moment. Predictions run in under 50 milliseconds. The platform is built for production scale, including more than 10 billion daily predictions.
+
+**Who it is for.** Built for banking, telecommunications, retail, insurance, and gaming. Buyer roles include customer-value and marketing operations, data science, and platform engineering.
+
+**How a decision works.** The platform observes what each person actually does, interprets that history with behavioral science, predicts what they are likely to do next, and adapts the next offer or conversation. Learning from the response improves the following decision.
+
+**Use case.** A bank or telco can score a next-best offer from spend or usage history, present it in the channel the customer is using, and learn from accept, reject, or ignore. Campaigns, analytics, and runtime scoring stay in the same governed loop.
+
+**What you deploy.** The stack runs in the buyer's Kubernetes cluster, on ARM64 or AMD64. Subscriber features, models, and interaction data stay inside that cloud perimeter. Each cloud install form connects that provider's LLM service.
+
+![Platform 2.0 13-Container Architecture](/images/marketplace/00-platform-architecture-diagram.png)
 
 ---
 
-## Complete 10-Container Architecture Explained
+## Complete 13-Container Architecture Explained
 
 | #      | Container / Service                                                                 | Ports & Endpoints                                                                                                                                                            | Role in the Platform                                                                                                                                                                                                                                                                                                                                                                                |
 | ------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,11 +39,11 @@ Purpose-built for telecommunications (CVM, next-best-offer, and MVNOs), retail a
 | **6**  | **`ecosystem-notebooks`**<br/>`ecosystemai/ecosystem-notebooks`                     | `:8010` EcoGentic Journey API<br/>`:8000` JupyterHub                                                                                                                         | Agentic conversational journey server (EcoGentic) and interactive Python data-science notebook environment connected to the shared `/data` volume and LLM gateway.                                                                                                                                                                                                                                  |
 | **7**  | **`ecosystem-custom-gpts`**<br/>`ecosystemai/ecosystem-custom-gpts`                 | `:54320` Specialist Agents UI<br/>`:54349` Managed Agents API                                                                                                                | Domain-grounded specialist GPT and RAG agents with dedicated knowledge bases, custom tools, and live runtime scoring integration.                                                                                                                                                                                                                                                                   |
 | **8**  | **`ecosystem-domain-catalog`**<br/>`ecosystemai/ecosystem-domain-catalog`           | `:8080` Catalog Service                                                                                                                                                      | Authoritative semantic catalog serving OWL/SKOS domain ontologies, SHACL validation shapes, and industry overlays (Telecommunications CVM, Banking, Insurance, Retail, Gaming).                                                                                                                                                                                                                     |
-| **8b** | **`ecosystem-operating-model`**<br/>`ecosystemai/ecosystem-operating-model`         | `:8766` EcosystemWork UI<br/>`GET /health`<br/>`POST /mcp`                                                                                                                   | Operating-model wall (`operating-model.<baseDomain>`). External clients reach the UI on `:8766` and the progress MCP at `POST /mcp` on that same host.                                                                                                                                                                                                                                              |
-| **9**  | **`ecosystem-modeling` (`code`)**<br/>`ecosystemai/ecosystem-modeling`              | `:5174` EcosystemCode & Modeling UI<br/>`GET /health`                                                                                                                        | UML & domain-driven application modeling SPA (`code.<baseDomain>`). Supports PlantUML diagramming, domain ontology alignment, and full-stack application generation (React/Vue + Node TS/Python FastAPI/Java Spring/C# .NET + MongoDB/PostgreSQL).                                                                                                                                                  |
-| **10** | **`ecosystem-app-builds` (`builds`)**<br/>`ecosystemai/ecosystem-app-builds`        | `:9099` Supervisor API (`GET /health`)<br/>`:15100–15299` Hosted Generated Apps (`app-<port>.<baseDomain>`)<br/>`:27017` Sandbox Mongo 9.0.9<br/>`:5432` Sandbox Postgres 18 | Python 3.14 local hosting runtime (`builds.<baseDomain>`). Unpacks, builds, and supervises generated full-stack applications on ports `15100–15299` backed by co-located `ecosystem-app-builds-mongo` (`mongo:9.0.9`) and `ecosystem-app-builds-postgres` (`postgres:18-alpine`) sandbox databases.                                                                                                 |
-| **11** | **`trino`**<br/>`ecosystemai/trino`                                                 | `:8080` Distributed SQL Engine                                                                                                                                               | Distributed ANSI SQL query engine pre-configured with the MongoDB connector pointing to `ecosystem-server:54445` for high-speed analytical and ontology-mapped SQL queries.                                                                                                                                                                                                                         |
-| **12** | **`busybox`**<br/>`busybox:1.37`                                                    | Kubernetes `initContainer`                                                                                                                                                   | Lightweight startup dependency gate that waits for `ecosystem-server:3001` and embedded MongoDB `ecosystem-server:54445` to accept TCP connections before dependent pods start.                                                                                                                                                                                                                     |
+| **9**  | **`ecosystem-operating-model`**<br/>`ecosystemai/ecosystem-operating-model`         | `:8766` EcosystemWork UI<br/>`GET /health`<br/>`POST /mcp`                                                                                                                   | Operating-model wall (`operating-model.<baseDomain>`). External clients reach the UI on `:8766` and the progress MCP at `POST /mcp` on that same host.                                                                                                                                                                                                                                              |
+| **10** | **`ecosystem-modeling` (`code`)**<br/>`ecosystemai/ecosystem-modeling`              | `:5174` EcosystemCode & Modeling UI<br/>`GET /health`                                                                                                                        | UML & domain-driven application modeling SPA (`code.<baseDomain>`). Supports PlantUML diagramming, domain ontology alignment, and full-stack application generation (React/Vue + Node TS/Python FastAPI/Java Spring/C# .NET + MongoDB/PostgreSQL).                                                                                                                                                  |
+| **11** | **`ecosystem-app-builds` (`builds`)**<br/>`ecosystemai/ecosystem-app-builds`        | `:9099` Supervisor API (`GET /health`)<br/>`:15100–15299` Hosted Generated Apps (`app-<port>.<baseDomain>`)<br/>`:27017` Sandbox Mongo 9.0.9<br/>`:5432` Sandbox Postgres 18 | Python 3.14 local hosting runtime (`builds.<baseDomain>`). Unpacks, builds, and supervises generated full-stack applications on ports `15100–15299` backed by co-located `ecosystem-app-builds-mongo` (`mongo:9.0.9`) and `ecosystem-app-builds-postgres` (`postgres:18-alpine`) sandbox databases.                                                                                                 |
+| **12** | **`trino`**<br/>`ecosystemai/trino`                                                 | `:8080` Distributed SQL Engine                                                                                                                                               | Distributed ANSI SQL query engine pre-configured with the MongoDB connector pointing to `ecosystem-server:54445` for high-speed analytical and ontology-mapped SQL queries.                                                                                                                                                                                                                         |
+| **13** | **`busybox`**<br/>`busybox:1.37`                                                    | Kubernetes `initContainer`                                                                                                                                                   | Lightweight startup dependency gate that waits for `ecosystem-server:3001` and embedded MongoDB `ecosystem-server:54445` to accept TCP connections before dependent pods start.                                                                                                                                                                                                                     |
 
 ---
 
@@ -56,58 +68,60 @@ Every application in **ecosystem.Ai Platform 2.0** runs at root `path: /` on its
 
 ---
 
-## Operator Workbench & Container Modules — Visual Tour
+## Operator Workbench & Container Modules — Screen Clippings
 
-### 1. Workbench 2 — Unified Operator Dashboard (Project, Data, Static & Dynamic Models)
+These screen clippings are the current `me.ecosystem.ai` captures used on the marketplace listings.
 
-Central launchpad across all 523+ configurations: Projects, Network Selector, Offer Matrix, Contacts, Channels, Ontology, Data Management, Files, Data Connections, Prompt Enrichment, Static Model Frames/Predictions, and Dynamic Engagement.
+### 1. Workbench 2 — Unified Operator Dashboard
+
+Central launchpad across Projects, Network Selector, Offer Matrix, Contacts, Channels, Ontology, Data Management, Static Models, and Dynamic Engagement.
 
 ![Workbench 2 Operator Dashboard](/images/marketplace/01-workbench-dashboard-project-data-models.png)
 
 ### 2. Workbench 2 — Solutions, Deployment & Development Hub
 
-Guided solution workflows for Spend & Money Personalities, Interaction Personality, Sentimental Equilibrium, Two-Tower Recommender, and LoRA Recommender alongside Runtime Console, Runtime Testing, Simulation, MLRun, Responder API Config, Custom Forms, and Notebooks.
+Guided workflows for Spend & Money Personalities, Interaction Personality, Sentimental Equilibrium, Two-Tower, LoRA, Runtime Console, Runtime Testing, Simulation, MLRun, and Notebooks.
 
 ![Workbench 2 Solutions Deployment and Development Hub](/images/marketplace/02-workbench-solutions-deployment-development.png)
 
 ### 3. AI Project Generation & Architecture Planner
 
-Describe your business goal in natural language — the Ecosystem Agent proposes the complete project configuration, linking feature store lookups, static/dynamic/generative models, offer matrices, and network of recommenders.
+Natural-language project generator linking feature store lookups, static/dynamic/generative models, offer matrices, and network of recommenders.
 
 ![AI Project Generation and Architecture Planner](/images/marketplace/03-generate-project-agent-plan.png)
 
 ### 4. Interactive Project Setup & Configuration Notebooks
 
-Inspect, rerun, and patch live project configurations, deployment steps, pre/post-score Java plugins (`DefaultPreScore.java`, `PlatformDynamicEngagement.java`, `DefaultReward.java`), dynamic engagements, and offer matrices directly from Workbench Notebooks.
+Inspect, rerun, and patch live project configurations, deployment plugins, dynamic engagements, and offer matrices directly from Workbench Notebooks.
 
 ![Interactive Project Setup Notebook](/images/marketplace/04-project-setup-interactive-notebook.png)
 
 ### 5. Agentic Campaign Process Flow Designer
 
-Design and govern multi-stage customer outreach and decisioning pipelines on an interactive process canvas (e.g., `Load bank customers` → `Spend Personality 0.09.9` → `Dynamic message recommender`) with built-in GDPR/CASL/CAN-SPAM compliance controls.
+Visual multi-stage campaign pipeline (`Load bank customers` → `Spend Personality 0.09.9` → `Dynamic message recommender`) with built-in GDPR/CASL/CAN-SPAM compliance controls.
 
 ![Agentic Campaign Process Flow Designer](/images/marketplace/05-campaign-process-flow-designer.png)
 
 ### 6. Domain Ontology Hierarchy & Systems-of-Record Mapping
 
-Explore governed OWL/SKOS/SHACL domain ontologies (`CRM`, `CVM`, `Banking`, `Insurance`, `Retail`, `Gaming`), subclass/alignment graphs, and physical table/collection mappings (`owl:equivalentClass`) in `ecosystem-domain-catalog`.
+Interactive OWL/SKOS/SHACL ontology hierarchy (`CRM — Customer Relationship Management`) showing class alignments and physical table/collection mappings (`owl:equivalentClass`).
 
 ![Domain Ontology Hierarchy and Systems-of-Record Mapping](/images/marketplace/06-domain-ontology-hierarchy-graph.png)
 
 ### 7. Custom GPTs & Domain-Grounded Managed Agents
 
-Interact with specialist RAG and domain-grounded managed agents (such as `AI Posture Archetypes`) backed by custom knowledge bases and live runtime context.
+Specialist RAG and domain-grounded managed agents (`AI Posture Archetypes`) backed by custom knowledge bases and live runtime context.
 
 ![Custom GPTs and Managed Agents](/images/marketplace/07-custom-gpts-managed-agents.png)
 
 ### 8. Spend & Money Personality Behavioral Drift Analytics (`/analytics/`)
 
-Track customer personality archetypes (`Intentional`, `Industrious`, `Experiential`, `Enthusiastic`), behavioral drift magnitude, label/trait transitions, and biggest movers across time windows.
+Multi-dashlet behavioral analytics tracking customer personality archetypes, drift magnitude, label/trait transitions, and biggest movers.
 
 ![Spend and Money Personality Analytics](/images/marketplace/08-spend-money-personality-analytics.png)
 
 ### 9. Computational Social Science Network Graph Analysis (`/networks/`)
 
-Run PageRank, Betweenness/Closeness/Degree/Eigenvector/Katz centrality, and Louvain community detection over customer segments, credit bureau bands, and runtime interaction topologies.
+Interactive network graph topology explorer running PageRank, centrality measures, and Louvain community detection over customer credit segments and score transitions.
 
 ![Computational Social Science Network Graph Analysis](/images/marketplace/09-computational-social-science-network-graph.png)
